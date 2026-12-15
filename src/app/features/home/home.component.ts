@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ElementRef, ViewChild } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterModule } from '@angular/router';
 import { EventsService, Event } from '../events/events.service';
@@ -32,6 +32,27 @@ export class HomeComponent implements OnInit {
   programs: ActivityCard[] = [];
   programsTitle = '';
   readonly activityIcon = activityIcon;
+
+  /* "Ny ataonay" slider */
+  @ViewChild('eventsTrack') eventsTrack?: ElementRef<HTMLElement>;
+  eventsCanPrev = false;
+  eventsCanNext = true;
+
+  scrollEvents(dir: 1 | -1) {
+    const el = this.eventsTrack?.nativeElement;
+    if (!el) return;
+    const card = el.querySelector('a') as HTMLElement | null;
+    const gap = parseFloat(getComputedStyle(el).columnGap) || 0;
+    const step = card ? card.offsetWidth + gap : el.clientWidth * 0.8;
+    el.scrollBy({ left: dir * step, behavior: 'smooth' });
+  }
+
+  updateEventsArrows() {
+    const el = this.eventsTrack?.nativeElement;
+    if (!el) return;
+    this.eventsCanPrev = el.scrollLeft > 4;
+    this.eventsCanNext = el.scrollLeft + el.clientWidth < el.scrollWidth - 4;
+  }
 
   constructor(
     private newsService: NewsService,
@@ -77,6 +98,7 @@ export class HomeComponent implements OnInit {
     this.eventsService.getEvents().subscribe({
       next: (data) => {
         this.events = data.sort((a,b) => a.title.localeCompare(b.title));
+        setTimeout(() => this.updateEventsArrows());
         const traikefa = data.find(e => e.slug === 'traikefa-mampitombo-talenta');
         this.programsTitle = traikefa?.title ?? '';
         this.programs = parseCards(traikefa?.content).filter(c => !!c.image);
