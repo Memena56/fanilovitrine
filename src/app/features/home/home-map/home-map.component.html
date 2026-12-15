@@ -1,0 +1,71 @@
+<section *ngIf="data as d" class="relative overflow-hidden bg-ink text-white" aria-labelledby="home-map-title">
+  <div class="container-x grid items-center gap-12 py-16 lg:grid-cols-[1.1fr_1fr] lg:gap-16 lg:py-24">
+
+    <!-- Text, dioceses, numbers -->
+    <div>
+      <span class="eyebrow">{{ d.totals.dioceses }} Diosezy</span>
+      <h2 id="home-map-title" class="h-section mt-4 text-white">Fanilon’I Madagasikara manerana ny Diosezy</h2>
+      <p class="text-lead mt-4 max-w-xl text-[#CECBF6]">Fantaro ireo diosezy samihafa misy Fanilo manerana an’i Madagasikara.</p>
+
+      <h3 class="mt-8 hidden text-sm font-semibold uppercase tracking-[.12em] text-sun sm:block">Diosezy</h3>
+      <ul class="mt-3 hidden flex-wrap gap-2 sm:flex">
+        <li *ngFor="let x of d.dioceses">
+          <a [routerLink]="['/mombamomba/diosezy']" [queryParams]="{ diosezy: x.name }"
+             (mouseenter)="hovered = x.name" (mouseleave)="hovered = null"
+             (focus)="hovered = x.name" (blur)="hovered = null"
+             class="inline-block rounded-md px-3 py-1.5 text-sm font-semibold transition-colors"
+             [ngClass]="hovered === x.name ? 'bg-sun text-ink' : 'bg-white/10 text-white hover:bg-white/20'">
+            {{ x.name }}
+          </a>
+        </li>
+      </ul>
+
+      <!-- Numbers, as cards -->
+      <div class="mt-10 grid grid-cols-2 gap-3 xl:grid-cols-4">
+        <div class="rounded-2xl bg-sun px-4 py-4 text-ink">
+          <div class="text-2xl font-bold sm:text-3xl">{{ d.totals.dioceses }}</div><div class="text-sm font-semibold">Diosezy</div>
+        </div>
+        <div class="rounded-2xl bg-sun px-4 py-4 text-ink">
+          <div class="text-2xl font-bold sm:text-3xl">{{ d.totals.faritra }}</div><div class="text-sm font-semibold">Faritra</div>
+        </div>
+        <div class="rounded-2xl bg-sun px-4 py-4 text-ink">
+          <div class="text-2xl font-bold sm:text-3xl">{{ d.totals.fivondronana }}</div><div class="text-sm font-semibold">Fivondronana</div>
+        </div>
+        <div *ngIf="members" class="rounded-2xl bg-sun px-4 py-4 text-ink">
+          <div class="text-2xl font-bold sm:text-3xl">{{ members | number:'1.0-0' }}</div><div class="text-sm font-semibold">Mpikambana</div>
+        </div>
+      </div>
+
+      <a routerLink="/mombamomba/diosezy" class="btn mt-8 bg-white text-ink hover:bg-sun">
+        Jereo ny sarintany <i class="ti ti-arrow-right" aria-hidden="true"></i>
+      </a>
+    </div>
+
+    <!-- Map with a pin per diocese -->
+    <div class="relative mx-auto w-full max-w-[19rem] sm:max-w-sm lg:max-w-md"
+         [style.aspect-ratio]="d.width + ' / ' + d.height">
+      <a routerLink="/mombamomba/diosezy" class="absolute inset-0" aria-label="Jereo ny sarintanin'ny diosezy">
+      <svg [attr.viewBox]="'0 0 ' + d.width + ' ' + d.height" class="h-full w-full transition-opacity hover:opacity-90" aria-hidden="true">
+        <path [attr.d]="d.land" fill="#4b44b0" stroke="#4b44b0" stroke-width="1" stroke-linejoin="round" />
+        <path [attr.d]="d.fanilo" fill="#7b6cf2" stroke="#7b6cf2" stroke-width="1" stroke-linejoin="round" />
+        <path [attr.d]="d.borders" fill="none" stroke="#2A255E" stroke-width="2" stroke-linejoin="round" />
+      </svg>
+      </a>
+
+      <a *ngFor="let x of d.dioceses; let i = index"
+         [routerLink]="['/mombamomba/diosezy']" [queryParams]="{ diosezy: x.name }"
+         [attr.aria-label]="'Diosezy ' + x.name"
+         (mouseenter)="hovered = x.name" (mouseleave)="hovered = null"
+         class="home-map-pin absolute"
+         [class.is-in]="inView" [class.is-on]="hovered === x.name"
+         [style.left]="pct(x.x, d.width)" [style.top]="pct(x.y, d.height)"
+         [style.animation-delay]="(i * 60) + 'ms'"
+         [style.z-index]="hovered === x.name ? 20 : 1">
+        <i class="ti ti-map-pin-filled" aria-hidden="true"></i>
+        <span class="home-map-label" *ngIf="hovered === x.name">
+          {{ x.name }}<small *ngIf="x.faritra"> · {{ x.faritra }} faritra</small>
+        </span>
+      </a>
+    </div>
+  </div>
+</section>

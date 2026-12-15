@@ -1,6 +1,7 @@
 import { Component, AfterViewInit, OnDestroy, ElementRef, ViewChild, NgZone } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { HttpClient } from '@angular/common/http';
+import { ActivatedRoute } from '@angular/router';
 import { forkJoin } from 'rxjs';
 import * as L from 'leaflet';
 
@@ -50,7 +51,7 @@ export class DiocesesMapComponent implements AfterViewInit, OnDestroy {
   private pins = new Map<Faritra, L.Marker>();
   private homeBounds?: L.LatLngBounds;
 
-  constructor(private http: HttpClient, private zone: NgZone) {}
+  constructor(private http: HttpClient, private zone: NgZone, private route: ActivatedRoute) {}
 
   get totalFaritra(): number { return this.dioceses.reduce((n, d) => n + d.faritra.length, 0); }
   get totalFivondronana(): number {
@@ -90,6 +91,10 @@ export class DiocesesMapComponent implements AfterViewInit, OnDestroy {
         this.dioceses = dioceses;
         this.loading = false;
         this.zone.runOutsideAngular(() => this.draw(districts, borders));
+        // Open a diocese directly, e.g. /mombamomba/diosezy?diosezy=Mahajanga (from the home page map)
+        const wanted = this.route.snapshot.queryParamMap.get('diosezy');
+        const d = wanted && this.dioceses.find(x => x.name === wanted);
+        if (d) setTimeout(() => this.selectDiocese(d), 300);
       },
       error: () => { this.loading = false; this.failed = true; },
     });
