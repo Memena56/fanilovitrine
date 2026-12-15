@@ -25,6 +25,14 @@ export class AboutLeadersComponent implements OnInit {
   get others(): Gouvernance[] { return this.list.slice(1); }
   animationClass = 'page-enter';
 
+  /** Portrait version of a photo, cropped around the face by Cloudinary
+   *  (so heads are never cut) and resized so phones don't download huge files. */
+  portrait(url: string | undefined, width = 600): string {
+    if (!url) return '';
+    if (!url.includes('res.cloudinary.com') || !url.includes('/upload/')) return url;
+    return url.replace('/upload/', `/upload/c_fill,g_face,ar_4:5,w_${width},q_auto,f_auto/`);
+  }
+
   constructor(private aboutService: AboutService) {}
 
   ngOnInit(): void {
