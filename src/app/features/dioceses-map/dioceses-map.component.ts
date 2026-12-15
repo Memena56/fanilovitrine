@@ -74,12 +74,9 @@ export class DiocesesMapComponent implements AfterViewInit, OnDestroy {
     this.zone.runOutsideAngular(() => {
       this.map = L.map(this.mapEl.nativeElement, {
         zoomSnap: 0.25, zoomDelta: 0.5, minZoom: 5, maxZoom: 12,
-        attributionControl: true, scrollWheelZoom: false, zoomControl: false,
+        attributionControl: false, scrollWheelZoom: false, zoomControl: false,
       });
       L.control.zoom({ position: 'topright' }).addTo(this.map);
-      this.map.attributionControl.setPrefix(false);
-      this.map.attributionControl.addAttribution(
-        'Sisintany: <a href="https://www.geoboundaries.org" target="_blank" rel="noopener">geoBoundaries</a> (BNGRC, OCHA · CC BY 3.0 IGO)');
       this.map.setView([-19, 47], 5);
       this.pinLayer.addTo(this.map);
     });
