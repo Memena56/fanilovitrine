@@ -20,54 +20,90 @@
 
   <!-- Form -->
   <div class="bg-lav-soft">
-    <form (ngSubmit)="onSubmit()" #contactForm="ngForm" class="container-x py-12 lg:max-w-2xl lg:py-16 lg:pl-10">
-      <fieldset>
-        <legend class="field-label">Antony</legend>
-        <div class="grid grid-cols-1 gap-3 sm:grid-cols-3">
-          <label *ngFor="let f of faits" class="card flex cursor-pointer flex-col items-center gap-2 p-4 text-center transition-colors"
+    <form (ngSubmit)="step < 3 ? next() : onSubmit()" #contactForm="ngForm" class="container-x py-12 lg:max-w-2xl lg:py-16 lg:pl-10">
+      <!-- Progress -->
+      <div class="text-sm font-medium text-mute">Dingana {{ step }} amin'ny 3 · {{ steps[step - 1] }}</div>
+      <div class="mt-3 h-1.5 rounded-full bg-line">
+        <div class="h-1.5 rounded-full bg-ink-soft transition-all duration-300" [style.width.%]="step / 3 * 100"></div>
+      </div>
+      <ol class="mt-4 flex flex-wrap gap-x-6 gap-y-2 text-sm">
+        <li *ngFor="let label of steps; let i = index" class="flex items-center gap-2"
+            [ngClass]="i + 1 <= step ? 'text-ink font-semibold' : 'text-mute'">
+          <span class="inline-flex h-6 w-6 items-center justify-center rounded-full text-xs"
+                [ngClass]="i + 1 < step ? 'bg-ink text-white' : i + 1 === step ? 'bg-sun text-ink' : 'bg-line text-mute'">
+            <i *ngIf="i + 1 < step" class="ti ti-check" aria-hidden="true"></i>
+            <ng-container *ngIf="i + 1 >= step">{{ i + 1 }}</ng-container>
+          </span>
+          {{ label }}
+        </li>
+      </ol>
+
+      <!-- Step 1: Antony -->
+      <fieldset *ngIf="step === 1" class="mt-8 fade-in-up">
+        <legend class="mb-4 text-2xl font-bold">Antony</legend>
+        <div class="flex flex-col gap-3">
+          <label *ngFor="let f of faits" class="card flex cursor-pointer items-center gap-4 p-5 transition-colors"
                  [ngClass]="contactData.fait === f.value ? '!border-2 !border-ink' : 'hover:border-ink/40'">
             <input type="radio" name="fait" class="sr-only" [value]="f.value" [(ngModel)]="contactData.fait" />
-            <i class="ti text-2xl" [ngClass]="f.icon" aria-hidden="true"></i>
-            <span class="font-semibold">{{ f.label }}</span>
+            <span class="icon-box" [ngClass]="contactData.fait === f.value ? '!bg-ink !text-white' : ''">
+              <i class="ti" [ngClass]="f.icon" aria-hidden="true"></i>
+            </span>
+            <span class="flex-1 text-lg font-semibold">{{ f.label }}</span>
+            <i *ngIf="contactData.fait === f.value" class="ti ti-circle-check-filled text-2xl" aria-hidden="true"></i>
           </label>
         </div>
       </fieldset>
 
-      <div class="mt-7 grid gap-5 sm:grid-cols-2">
-        <fieldset>
-          <legend class="field-label">Lahy/Vavy</legend>
-          <div class="flex flex-wrap gap-2">
-            <label *ngFor="let g of genres" class="chip" [class.chip-on]="contactData.genre === g.value">
-              <input type="radio" name="genre" class="sr-only" [value]="g.value" [(ngModel)]="contactData.genre" />
-              {{ g.label }}
-            </label>
+      <!-- Step 2: Mombamomba -->
+      <div *ngIf="step === 2" class="mt-8 fade-in-up">
+        <h2 class="mb-4 text-2xl font-bold">Mombamomba</h2>
+        <div class="grid gap-5 sm:grid-cols-2">
+          <fieldset class="sm:col-span-2">
+            <legend class="field-label">Lahy/Vavy</legend>
+            <div class="flex flex-wrap gap-2">
+              <label *ngFor="let g of genres" class="chip" [class.chip-on]="contactData.genre === g.value">
+                <input type="radio" name="genre" class="sr-only" [value]="g.value" [(ngModel)]="contactData.genre" />
+                {{ g.label }}
+              </label>
+            </div>
+          </fieldset>
+          <div>
+            <label class="field-label" for="age">Taona</label>
+            <input id="age" type="number" name="age" [(ngModel)]="contactData.age" min="0" max="120" class="field" />
           </div>
-        </fieldset>
-        <div>
-          <label class="field-label" for="age">Taona</label>
-          <input id="age" type="number" name="age" [(ngModel)]="contactData.age" min="0" max="120" class="field" />
-        </div>
-        <div>
-          <label class="field-label" for="fivondronana">Fivondronana</label>
-          <input id="fivondronana" type="text" name="fivondronana" [(ngModel)]="contactData.fivondronana" maxlength="150" class="field" />
-        </div>
-        <div>
-          <label class="field-label" for="faritra">Faritra</label>
-          <input id="faritra" type="text" name="faritra" [(ngModel)]="contactData.faritra" maxlength="150" class="field" />
-        </div>
-        <div class="sm:col-span-2">
-          <label class="field-label" for="diosezy">Diosezy</label>
-          <input id="diosezy" type="text" name="diosezy" [(ngModel)]="contactData.diosezy" maxlength="150" class="field" />
-        </div>
-        <div class="sm:col-span-2">
-          <label class="field-label" for="message">Zava-nitranga</label>
-          <textarea id="message" name="message" [(ngModel)]="contactData.message" rows="6" maxlength="5000" required class="field"></textarea>
+          <div>
+            <label class="field-label" for="fivondronana">Fivondronana</label>
+            <input id="fivondronana" type="text" name="fivondronana" [(ngModel)]="contactData.fivondronana" maxlength="150" class="field" />
+          </div>
+          <div>
+            <label class="field-label" for="faritra">Faritra</label>
+            <input id="faritra" type="text" name="faritra" [(ngModel)]="contactData.faritra" maxlength="150" class="field" />
+          </div>
+          <div>
+            <label class="field-label" for="diosezy">Diosezy</label>
+            <input id="diosezy" type="text" name="diosezy" [(ngModel)]="contactData.diosezy" maxlength="150" class="field" />
+          </div>
         </div>
       </div>
 
-      <button type="submit" class="btn btn-ink mt-7 w-full !py-4" [disabled]="sending || !contactData.message.trim()">
-        Alefa <i class="ti ti-send" aria-hidden="true"></i>
-      </button>
+      <!-- Step 3: Zava-nitranga -->
+      <div *ngIf="step === 3" class="mt-8 fade-in-up">
+        <label class="mb-4 block text-2xl font-bold" for="message">Zava-nitranga</label>
+        <textarea id="message" name="message" [(ngModel)]="contactData.message" rows="8" maxlength="5000" required class="field"></textarea>
+      </div>
+
+      <!-- Navigation -->
+      <div class="mt-8 flex items-center gap-3">
+        <button *ngIf="step > 1" type="button" (click)="back()" class="btn btn-outline">
+          <i class="ti ti-arrow-left" aria-hidden="true"></i> Miverina
+        </button>
+        <button *ngIf="step < 3" type="submit" class="btn btn-ink ml-auto">
+          Manaraka <i class="ti ti-arrow-right" aria-hidden="true"></i>
+        </button>
+        <button *ngIf="step === 3" type="submit" class="btn btn-ink ml-auto !px-8" [disabled]="sending || !contactData.message.trim()">
+          Alefa <i class="ti ti-send" aria-hidden="true"></i>
+        </button>
+      </div>
     </form>
   </div>
 </section>

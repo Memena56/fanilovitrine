@@ -1,4 +1,4 @@
-<ul class="flex flex-col gap-0.5 text-[15px]">
+<ul class="flex flex-col gap-0.5 text-[0.95rem]">
   <li *ngFor="let category of categories">
     <div class="group flex items-center justify-between gap-2 rounded-xl px-3 py-2 cursor-pointer transition-colors"
          [ngClass]="selectedCategoryIds.includes(category._id) ? 'bg-ink text-white' : 'text-ink hover:bg-lav-soft'"

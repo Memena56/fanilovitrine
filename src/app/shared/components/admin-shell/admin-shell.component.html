@@ -7,14 +7,14 @@
       </a>
       <nav class="scrollbar-hidden flex flex-1 gap-1 overflow-x-auto lg:flex-col lg:overflow-visible">
         <a *ngFor="let it of items" [routerLink]="it.path"
-           class="flex shrink-0 items-center gap-2.5 whitespace-nowrap rounded-xl px-3 py-2.5 text-sm transition-colors lg:text-[15px]"
+           class="flex shrink-0 items-center gap-2.5 whitespace-nowrap rounded-xl px-3 py-2.5 text-sm transition-colors lg:text-[0.95rem]"
            [ngClass]="active === it.key ? 'bg-sun font-semibold text-ink' : 'hover:bg-white/10'">
           <i class="ti text-lg" [ngClass]="it.icon" aria-hidden="true"></i>
           <span [ngClass]="active === it.key ? '' : 'hidden sm:inline'">{{ it.label }}</span>
         </a>
       </nav>
       <button type="button" (click)="logout()"
-              class="flex shrink-0 items-center gap-2.5 rounded-xl px-3 py-2.5 text-sm hover:bg-white/10 lg:mt-auto lg:text-[15px] cursor-pointer">
+              class="flex shrink-0 items-center gap-2.5 rounded-xl px-3 py-2.5 text-sm hover:bg-white/10 lg:mt-auto lg:text-[0.95rem] cursor-pointer">
         <i class="ti ti-logout text-lg" aria-hidden="true"></i><span class="hidden sm:inline">Miala</span>
       </button>
     </div>
