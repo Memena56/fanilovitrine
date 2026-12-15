@@ -1,26 +1,8 @@
-<section [ngClass]="animationClass" id="about-dioceses" class="bg-white py-8 sm:py-16 px-6 sm:px-12 lg:px-24">
-    <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-4 gap-12">
-
-        <!-- Mobile dropdown en haut du contenu principal -->
-        <div class="lg:hidden mb-2">
-            <app-about-sidebar></app-about-sidebar>
-        </div>
-
-        <div class="lg:col-span-3 space-y-12">
-            <img
-                src="/assets/fanilo-sign-waves.png"
-                alt="Fanilo girl construction illustration"
-                class="w-64 mb-8 drop-shadow-lg rounded-lg animate__animated animate__fadeIn"
-                style="max-width:100%; height:auto;"
-            >
-            <h1 class="text-5xl font-bold text-yellow-500 mb-4">🚧 Eo am-panamboarana</h1>
-            <p class="text-xl text-gray-700 mb-6">Miala tsiny, mbola tsy vita ity pejy ity. Hivoaka tsy ho ela!</p>
-            <a href="/" class="text-yellow-600 cursor-pointer hover:underline">Miverina amin’ny pejy fandraisana</a>
-        </div>
-
-        <!-- Sidebar desktop -->
-        <aside class="hidden lg:block mb-0">
-            <app-about-sidebar></app-about-sidebar>
-        </aside>
-    </div>
-</section>
+<app-coming-soon
+  eyebrow="22 Diosezy"
+  title="Diosezy misy Fanilon'i Madagasikara"
+  introduction="Fantaro ireo diosezy samihafa misy Fanilo manerana an’i Madagasikara."
+  photo="https://res.cloudinary.com/daouxsiw3/image/upload/v1760792859/Andohalo-Cathedral-in-Antananarivo-Madagascar_osl9t7.webp"
+  icon="ti-map-pin"
+  [links]="links">
+</app-coming-soon>

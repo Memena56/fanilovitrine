@@ -1,147 +1,29 @@
-<section id="about-us" class="bg-white py-16 px-6 sm:px-12 lg:px-24">
-  <div class="max-w-7xl mx-auto">
+<section class="bg-lav">
+  <div class="container-x py-12 md:py-16">
+    <span class="eyebrow">Fanilon'I Madagasikara</span>
+    <h1 class="h-display mt-5 text-ink">Momba ny Fanilo</h1>
+    <p class="text-lead mt-5 max-w-2xl">
+      Ny Fanilon'I Madagasikara dia Fikambanam-panabeazana ho an'ny zazavavy katôlika, mampihatra ny foto-kevitra skotisma araka ny namoronan'i Baden Powell azy.
+    </p>
+  </div>
+</section>
 
-    <!-- Cards grid -->
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-10">
-
-      <!-- Card 1 -->
-      <a
-        [routerLink]="['tantara']"
-        class="group relative flex flex-col rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transform hover:-translate-y-2 transition-all duration-300 border border-indigo-800"
-      >
-        <div class="relative h-48 w-full">
-          <img
-            src="https://res.cloudinary.com/daouxsiw3/image/upload/v1760794153/3c1cfaa5-ad44-484f-918e-8a6473df5559_p89zcn.png"
-            alt="Tantaran'ny fikambanana"
-            class="h-full w-full object-cover brightness-90 group-hover:brightness-100 transition duration-300"
-          />
-          <div class="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent"></div>
+<section id="about-us" class="section">
+  <div class="container-x grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+    <a *ngFor="let s of sections" [routerLink]="s.link" class="card card-hover group flex flex-col">
+      <div class="h-48 overflow-hidden" [ngClass]="s.contain ? 'bg-lav-soft' : ''">
+        <img [src]="s.image" [alt]="s.title" loading="lazy"
+             class="h-full w-full transition-transform duration-500 group-hover:scale-105"
+             [ngClass]="s.contain ? 'object-contain p-3' : 'object-cover'" />
+      </div>
+      <div class="flex flex-1 flex-col p-6">
+        <div class="flex items-center gap-3">
+          <span class="icon-box"><i class="ti" [ngClass]="s.icon" aria-hidden="true"></i></span>
+          <h2 class="text-lg font-bold leading-snug">{{ s.title }}</h2>
         </div>
-        <div class="flex-1 p-6 bg-[#21205a] bg-opacity-80 text-white flex flex-col justify-center backdrop-blur-sm">
-          <h3 class="text-xl font-extrabold mb-2 group-hover:text-indigo-300 transition-colors">
-            Tantaran'ny fikambanana
-          </h3>
-          <p class="text-sm opacity-90">
-            Fantaro ny niandohana sy ny tantaran'ny Fanilon'I Madagasikara.
-          </p>
-        </div>
-      </a>
-
-      <!-- Card 2 -->
-      <a
-        [routerLink]="['mpitondra']"
-        class="group relative flex flex-col rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transform hover:-translate-y-2 transition-all duration-300 border border-indigo-800"
-      >
-        <div class="relative h-48 w-full">
-          <img
-            src="https://res.cloudinary.com/daouxsiw3/image/upload/v1760788835/IMG_4197_rn0iku.jpg"
-            alt="Aomonie sy Filoha nifandimby"
-            class="h-full w-full object-cover brightness-90 group-hover:brightness-100 transition duration-300"
-          />
-          <div class="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent"></div>
-        </div>
-        <div class="flex-1 p-6 bg-[#21205a] bg-opacity-80 text-white flex flex-col justify-center backdrop-blur-sm">
-          <h3 class="text-xl font-extrabold mb-2 group-hover:text-indigo-300 transition-colors">
-            Aomonie sy Filoha Iombonana nifandimby
-          </h3>
-          <p class="text-sm opacity-90">
-            Hijery ireo Pretra Aomonie sy Filoha Iombonana nifandimby tato amin'ny Fanilon'I Madagasikara.
-          </p>
-        </div>
-      </a>
-
-      <!-- Card 3 -->
-      <a
-        [routerLink]="['aim-panahy']"
-        class="group relative flex flex-col rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transform hover:-translate-y-2 transition-all duration-300 border border-indigo-800"
-      >
-        <div class="relative h-48 w-full">
-          <img
-            src="https://res.cloudinary.com/daouxsiw3/image/upload/v1759500577/215_1359_t7dznk.jpg"
-            alt="Aim-panahy"
-            class="h-full w-full object-cover brightness-90 group-hover:brightness-100 transition duration-300"
-          />
-          <div class="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent"></div>
-        </div>
-        <div class="flex-1 p-6 bg-[#21205a] bg-opacity-80 text-white flex flex-col justify-center backdrop-blur-sm">
-          <h3 class="text-xl font-extrabold mb-2 group-hover:text-indigo-300 transition-colors">
-            Lovam-panahin'ny Fikambanana
-          </h3>
-          <p class="text-sm opacity-90">
-            Mianara momba ny aim-panahin'ny Fikambanana, ny asa sy ezaka ilozohany sy ny mampiavaka azy manokana.
-          </p>
-        </div>
-      </a>
-
-      <!-- Card 4 -->
-      <a
-        [routerLink]="['rafitra']"
-        class="group relative flex flex-col rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transform hover:-translate-y-2 transition-all duration-300 border border-indigo-800"
-      >
-        <div class="relative h-48 w-full">
-          <img
-            src="https://res.cloudinary.com/daouxsiw3/image/upload/v1760789570/Organigramme_j2hyjt.png"
-            alt="Rafitra"
-            class="h-full w-full object-cover brightness-90 group-hover:brightness-100 transition duration-300"
-          />
-          <div class="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent"></div>
-        </div>
-        <div class="flex-1 p-6 bg-[#21205a] bg-opacity-80 text-white flex flex-col justify-center backdrop-blur-sm">
-          <h3 class="text-xl font-extrabold mb-2 group-hover:text-indigo-300 transition-colors">
-            Rafitra sy Mpikambana
-          </h3>
-          <p class="text-sm opacity-90">
-            Jereo ny rafitry ny fikambanana sy ireo mpikambana beazina ao.
-          </p>
-        </div>
-      </a>
-
-      <!-- Card 5 -->
-      <a
-        [routerLink]="['diosezy']"
-        class="group relative flex flex-col rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transform hover:-translate-y-2 transition-all duration-300 border border-indigo-800"
-      >
-        <div class="relative h-48 w-full">
-          <img
-            src="https://res.cloudinary.com/daouxsiw3/image/upload/v1760792859/Andohalo-Cathedral-in-Antananarivo-Madagascar_osl9t7.webp"
-            alt="Diosezy"
-            class="h-full w-full object-cover brightness-90 group-hover:brightness-100 transition duration-300"
-          />
-          <div class="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent"></div>
-        </div>
-        <div class="flex-1 p-6 bg-[#21205a] bg-opacity-80 text-white flex flex-col justify-center backdrop-blur-sm">
-          <h3 class="text-xl font-extrabold mb-2 group-hover:text-indigo-300 transition-colors">
-            Diosezy misy Fanilon'i Madagasikara
-          </h3>
-          <p class="text-sm opacity-90">
-            Fantaro ireo diosezy samihafa misy Fanilo manerana an’i Madagasikara.
-          </p>
-        </div>
-      </a>
-
-      <!-- Card 6 -->
-      <a
-        href="lahasa"
-        class="group relative flex flex-col rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transform hover:-translate-y-2 transition-all duration-300 border border-indigo-800"
-      >
-        <div class="relative h-48 w-full">
-          <img
-            src="https://res.cloudinary.com/daouxsiw3/image/upload/v1759500726/IMG_0174_-_Copie_zl9uzv.jpg"
-            alt="Ny lahasa"
-            class="h-full w-full object-cover brightness-90 group-hover:brightness-100 transition duration-300"
-          />
-          <div class="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent"></div>
-        </div>
-        <div class="flex-1 p-6 bg-[#21205a] bg-opacity-80 text-white flex flex-col justify-center backdrop-blur-sm">
-          <h3 class="text-xl font-extrabold mb-2 group-hover:text-indigo-300 transition-colors">
-            Lahasan'ny Fikambanana
-          </h3>
-          <p class="text-sm opacity-90">
-            Fantaro ny asa sy hetsika ataon’ny Fanilon’i Madagasikara.
-          </p>
-        </div>
-      </a>
-
-    </div>
+        <p class="mt-3 text-[15px] leading-relaxed text-mute">{{ s.text }}</p>
+        <span class="mt-auto pt-4 text-ink-soft"><i class="ti ti-arrow-right text-xl" aria-hidden="true"></i></span>
+      </div>
+    </a>
   </div>
 </section>

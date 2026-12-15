@@ -41,9 +41,15 @@ export class NewsComponent implements OnInit{
       this.currentPage,
       this.itemsPerPage,
       this.selectedCategory
-    )    .subscribe(res =>{
-      this.newsList = res.data;
-      this.totalPages = res.lastPage;
+    ).subscribe({
+      next: (res) => {
+        this.newsList = res.data ?? [];
+        this.totalPages = Math.max(res.lastPage ?? 1, 1);
+      },
+      error: () => {
+        this.newsList = [];
+        this.totalPages = 1;
+      },
     });
   }
 

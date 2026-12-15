@@ -1,7 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { EventsService } from '../events.service';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, RouterModule } from '@angular/router';
 
 interface Card {
   image: string;
@@ -12,7 +12,7 @@ interface Card {
 @Component({
   selector: 'app-traikefa-mampitombo-talenta-detail',
   standalone: true,
-  imports: [CommonModule],
+  imports: [CommonModule, RouterModule],
   templateUrl: './traikefa-mampitombo-talenta-detail.component.html',
   styleUrls: ['./traikefa-mampitombo-talenta-detail.component.css']
 })
@@ -22,6 +22,8 @@ export class TraikefaMampitomboTalentaDetailComponent {
   expandedIndexes = new Set<number>();
   introduction = '';
   title = '';
+  photo = '';
+  location = '';
   cards : Card[] = [];
 
   constructor(
@@ -34,6 +36,8 @@ export class TraikefaMampitomboTalentaDetailComponent {
       this.eventService.getEvent(slug).subscribe(event => {
         this.title = event.title;
         this.introduction = event.introduction;
+        this.photo = event.photo || '';
+        this.location = event.location || '';
         if (typeof event.content === 'string') {
         try {
           this.cards = JSON.parse(event.content) as Card[];

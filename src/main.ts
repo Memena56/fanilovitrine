@@ -7,6 +7,7 @@ import localMg from '@angular/common/locales/mg';
 import { routes} from './app/app.routes';
 import { appConfig } from './app/app.config';
 import { authInterceptor } from './app/core/auth.interceptor';
+import { provideAnimationsAsync } from '@angular/platform-browser/animations/async';
 
 registerLocaleData(localMg);
 
@@ -17,6 +18,7 @@ const routerOptions: ExtraOptions = {
 
 bootstrapApplication(AppComponent, {
   providers: [
+    provideAnimationsAsync(),
     provideHttpClient(withInterceptors([authInterceptor])),
     provideRouter(routes, withRouterConfig(routerOptions)),
     ...appConfig.providers

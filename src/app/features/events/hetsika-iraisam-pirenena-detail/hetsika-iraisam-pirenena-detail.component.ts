@@ -1,7 +1,7 @@
 import { Component, OnInit, AfterViewInit, ViewChildren, QueryList, ElementRef } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { EventsService } from '../events.service';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, RouterModule } from '@angular/router';
 
 interface Card {
   image: string;
@@ -12,13 +12,15 @@ interface Card {
 @Component({
   selector: 'app-hetsika-iraisam-pirenena-detail',
   standalone: true,
-  imports: [CommonModule],
+  imports: [CommonModule, RouterModule],
   templateUrl: './hetsika-iraisam-pirenena-detail.component.html',
   styleUrl: './hetsika-iraisam-pirenena-detail.component.css'
 })
 export class HetsikaIraisamPirenenaDetailComponent implements OnInit, AfterViewInit {
   introduction = '';
   title = '';
+  photo = '';
+  location = '';
   cards: Card[] = [];
   expandedIndexes = new Set<number>();
   showReadMore: boolean[] = [];
@@ -37,6 +39,8 @@ export class HetsikaIraisamPirenenaDetailComponent implements OnInit, AfterViewI
       this.eventService.getEvent(slug).subscribe(event => {
         this.title = event.title;
         this.introduction = event.introduction;
+        this.photo = event.photo || '';
+        this.location = event.location || '';
 
         if (typeof event.content === 'string') {
           try {

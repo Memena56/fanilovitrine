@@ -1,41 +1,54 @@
-import { Component, ElementRef, HostListener, ViewChild, AfterViewInit } from '@angular/core';
+import { Component, ElementRef, HostListener, ViewChild, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { Router } from '@angular/router';
+import { Router, RouterModule, NavigationEnd } from '@angular/router';
+import { filter } from 'rxjs/operators';
+import { NewsService, News } from '../../../features/news/news.service';
+
 @Component({
   selector: 'app-header',
   standalone: true,
-  imports: [CommonModule],
+  imports: [CommonModule, RouterModule],
   templateUrl: './header.component.html',
   styleUrl: './header.component.css'
 })
-export class HeaderComponent implements AfterViewInit { // Implement AfterViewInit
-
+export class HeaderComponent implements OnInit {
   isMobileMenuOpen = false;
-  isAboutFlyoutOpen = false;
-  isMobileAboutSubMenuOpen = false;
   currentRoute = '';
+  /** Latest news, shown in the small bar above the header. */
+  latestNews: News | null = null;
 
-  // Get direct references to template elements using @ViewChild
+  readonly links = [
+    { path: '/mombamomba', label: 'Momba ny Fanilo' },
+    { path: '/lahasa', label: 'Lahasa' },
+    { path: '/vaovao', label: 'Vaovao' },
+    { path: '/shop', label: 'My Fanilo Shop' },
+  ];
+
   @ViewChild('mobileMenuButton') mobileMenuButton!: ElementRef;
   @ViewChild('mobileMenuContent') mobileMenuContent!: ElementRef;
 
-  @ViewChild('aboutFlyoutButton') aboutFlyoutButton!: ElementRef;
-  @ViewChild('aboutFlyoutContent') aboutFlyoutContent!: ElementRef;
-
-  @ViewChild('mobileAboutSubMenuButton') mobileAboutSubMenuButton!: ElementRef;
-  @ViewChild('mobileAboutSubMenuContent') mobileAboutSubMenuContent!: ElementRef;
-
-  constructor(private elementRef: ElementRef, private router: Router) {
-    this.router.events.subscribe(() => {
+  constructor(private router: Router, private newsService: NewsService) {
+    this.currentRoute = this.router.url;
+    this.router.events.pipe(filter(e => e instanceof NavigationEnd)).subscribe(() => {
       this.currentRoute = this.router.url;
+      this.closeMobileMenu();
     });
   }
 
-  ngAfterViewInit() { }
+  ngOnInit(): void {
+    this.newsService.getLatestNews().subscribe({
+      next: (items) => (this.latestNews = items?.length ? items[0] : null),
+      error: () => (this.latestNews = null),
+    });
+  }
+
+  isActive(path: string): boolean {
+    const url = this.currentRoute.split('?')[0];
+    return url === path || url.startsWith(path + '/');
+  }
 
   @HostListener('document:click', ['$event'])
   onDocumentClick(event: MouseEvent) {
-    // Check for mobile menu
     if (
       this.isMobileMenuOpen &&
       (!this.mobileMenuButton || !this.mobileMenuButton.nativeElement.contains(event.target as Node)) &&
@@ -43,48 +56,18 @@ export class HeaderComponent implements AfterViewInit { // Implement AfterViewIn
     ) {
       this.closeMobileMenu();
     }
+  }
 
-    // Check for desktop "About" flyout
-    if (
-      this.isAboutFlyoutOpen &&
-      (!this.aboutFlyoutButton || !this.aboutFlyoutButton.nativeElement.contains(event.target as Node)) &&
-      (!this.aboutFlyoutContent || !this.aboutFlyoutContent.nativeElement.contains(event.target as Node))
-    ) {
-      this.isAboutFlyoutOpen = false;
-    }
-
-    // Check for mobile "About" sub-menu
-    if (
-      this.isMobileAboutSubMenuOpen &&
-      (!this.mobileAboutSubMenuButton || !this.mobileAboutSubMenuButton.nativeElement.contains(event.target as Node)) &&
-      (!this.mobileAboutSubMenuContent || !this.mobileAboutSubMenuContent.nativeElement.contains(event.target as Node))
-    ) {
-      this.isMobileAboutSubMenuOpen = false;
-    }
+  @HostListener('document:keydown.escape')
+  onEscape() {
+    this.closeMobileMenu();
   }
 
   toggleMobileMenu() {
     this.isMobileMenuOpen = !this.isMobileMenuOpen;
-    if (this.isMobileMenuOpen) {
-      this.isAboutFlyoutOpen = false;
-      this.isMobileAboutSubMenuOpen = false;
-    }
   }
 
   closeMobileMenu() {
     this.isMobileMenuOpen = false;
-    this.isMobileAboutSubMenuOpen = false;
-  }
-
-  toggleAboutFlyout() {
-    this.isAboutFlyoutOpen = !this.isAboutFlyoutOpen;
-    if (this.isAboutFlyoutOpen) {
-      this.isMobileMenuOpen = false;
-      this.isMobileAboutSubMenuOpen = false;
-    }
-  }
-
-  toggleMobileAboutSubMenu() {
-    this.isMobileAboutSubMenuOpen = !this.isMobileAboutSubMenuOpen;
   }
 }

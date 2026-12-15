@@ -24,6 +24,18 @@ export class ContactComponent {
   };
 
   notificationMessage = '';
+  sending = false;
+
+  readonly genres = [
+    { value: 'lahy', label: 'Lahy' },
+    { value: 'vavy', label: 'Vavy' },
+    { value: 'tsy-ambara', label: 'Tsy ambara' },
+  ];
+  readonly faits = [
+    { value: 'fampahafantarana', label: 'Fampahafantarana', icon: 'ti-info-circle' },
+    { value: 'fitorohana', label: 'Fitorohana', icon: 'ti-message-heart' },
+    { value: 'fitoriana', label: 'Fitoriana', icon: 'ti-flag' },
+  ];
   notificationType: 'success' | 'error' | '' = '';
 
   constructor(
@@ -33,10 +45,13 @@ export class ContactComponent {
   ) {}
 
   onSubmit() {
+    if (this.sending) return;
+    this.sending = true;
     this.contactService.createContact(this.contactData).subscribe({
       next: () => {
         this.notificationMessage = "Misaotra! Nalefa soa aman-tsara ny hafatrao.";
         this.notificationType = 'success';
+        this.sending = false;
         this.resetForm();
         this.autoCloseNotification();
       },
@@ -44,6 +59,7 @@ export class ContactComponent {
         console.error(err);
         this.notificationMessage = "Nisy olana tamin'ny fandefasana ny hafatra.";
         this.notificationType = 'error';
+        this.sending = false;
         this.autoCloseNotification();
       }
     });

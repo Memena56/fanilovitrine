@@ -28,8 +28,10 @@ export class LoginComponent implements OnInit {
 
   ngOnInit() {
     this.route.queryParams.subscribe(params => {
-      if (params['redirectTo']) {
-        this.redirectTo = params['redirectTo'];
+      const target = params['redirectTo'];
+      // Only allow redirects inside this site.
+      if (typeof target === 'string' && target.startsWith('/') && !target.startsWith('//')) {
+        this.redirectTo = target;
       }
     });
   }

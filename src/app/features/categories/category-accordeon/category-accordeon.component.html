@@ -1,42 +1,25 @@
-<ul class="space-y-2 text-sm font-medium text-white">
-  <ng-container *ngFor="let category of categories">
-    <li>
-      <div
-        class="flex items-center justify-between py-2 px-4 rounded-lg cursor-pointer transition group bg-gradient-to-r from-indigo-700 via-indigo-800 to-indigo-900 hover:bg-white/5 shadow-sm"
-        (click)="selectCategory(category._id)"
-        [class.bg-indigo-500]="selectedCategoryIds.includes(category._id)"
-        [class.text-indigo-100]="selectedCategoryIds.includes(category._id)"
-
-      >
-        <span class="flex items-center gap-2 w-full">
-          <span class="group-hover:text-indigo-300 font-semibold transition-colors duration-200">
-            {{ category.name }}
-          </span>
-        </span>
-        <button
-          *ngIf="category.children?.length"
-          (click)="toggleExpand(category._id); $event.stopPropagation()"
-          class="ml-2 focus:outline-none flex items-center"
-        >
-          <svg
-            class="w-5 h-5 text-indigo-200 transform transition-transform duration-200"
-            [ngClass]="{'rotate-90': isExpanded(category._id)}"
-            fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"
-          >
-            <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
-          </svg>
-        </button>
-      </div>
-      <div
-        *ngIf="category.children?.length && isExpanded(category._id)"
-        class="pl-6 ml-2 border-l-2 border-indigo-400 bg-indigo-800/30 rounded-lg my-2 transition-all duration-300"
-      >
-        <app-category-accordeon
-          [categories]="category.children || []"
-          [selectedCategoryIds]="selectedCategoryIds"
-          (categoryFilterChange)="categoryFilterChange.emit($event)">
-        </app-category-accordeon>
-      </div>
-    </li>
-  </ng-container>
+<ul class="flex flex-col gap-0.5 text-[15px]">
+  <li *ngFor="let category of categories">
+    <div class="group flex items-center justify-between gap-2 rounded-xl px-3 py-2 cursor-pointer transition-colors"
+         [ngClass]="selectedCategoryIds.includes(category._id) ? 'bg-ink text-white' : 'text-ink hover:bg-lav-soft'"
+         (click)="selectCategory(category._id)">
+      <span class="flex items-center gap-2">
+        <i *ngIf="selectedCategoryIds.includes(category._id)" class="ti ti-check text-sm" aria-hidden="true"></i>
+        {{ category.name }}
+      </span>
+      <button *ngIf="category.children?.length" type="button"
+              (click)="toggleExpand(category._id); $event.stopPropagation()"
+              class="inline-flex h-7 w-7 items-center justify-center rounded-full hover:bg-black/5 cursor-pointer"
+              [attr.aria-expanded]="isExpanded(category._id)">
+        <i class="ti ti-chevron-right transition-transform" [ngClass]="{'rotate-90': isExpanded(category._id)}" aria-hidden="true"></i>
+      </button>
+    </div>
+    <div *ngIf="category.children?.length && isExpanded(category._id)" class="ml-4 border-l border-line pl-2">
+      <app-category-accordeon
+        [categories]="category.children || []"
+        [selectedCategoryIds]="selectedCategoryIds"
+        (categoryFilterChange)="categoryFilterChange.emit($event)">
+      </app-category-accordeon>
+    </div>
+  </li>
 </ul>

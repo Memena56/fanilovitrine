@@ -1,99 +1,82 @@
-    <section class="bg-gradient-to-br from-[#21205a]/80 via-[#36357a]/60 to-[#191846]/80 min-h-screen flex flex-col lg:flex-row">
-    <!-- Côté gauche : image + texte centré -->
-    <div class="lg:w-1/2 relative flex-1 flex items-center justify-center overflow-hidden">
-        <img src="/assets/ivotoerana.jpg"
-        alt="Ivotoeran'ny Maherifo"
-        class="absolute inset-0 w-full h-full object-cover transform transition-transform duration-700 hover:scale-105 blur-[1.5px] opacity-70">
-        <div class="relative z-10 text-center p-8 bg-[#21205a]/60 rounded-xl shadow-lg backdrop-blur-md animate-fade-up">
-        <h2 class="text-4xl font-extrabold text-white drop-shadow mb-4">Ivotoeran'ny Maherifo</h2>
-        <p class="text-white/80 text-lg leading-relaxed drop-shadow">
-            Ivotoerana iray ahafahan'ny Fanilo sy ireo mpiara-miasa, mpiara-miombon'antoka, ray aman-dreny ary Fiarahamonina,
-            mitady fihainoana rehefa ilaina izany; mampahafantatra na mitoroka izay zava-mitranga any aminy manoloana ireo tsy rariny, tsindry hazo lena ary herisetra isan-karazany.
-        </p>
-        </div>
+<section class="grid lg:grid-cols-[1fr_1.15fr]">
+  <!-- Intro -->
+  <div class="relative isolate overflow-hidden bg-ink-deep">
+    <img src="/assets/ivotoerana.jpg" alt="Ivotoeran'ny Maherifo" class="absolute inset-0 -z-10 h-full w-full object-cover" />
+    <div class="absolute inset-0 -z-10 bg-ink-deep/85"></div>
+    <div class="fanilo-pattern absolute inset-x-0 bottom-0 -z-10 h-20 opacity-10" aria-hidden="true"></div>
+    <div class="container-x relative py-14 text-white lg:sticky lg:top-20 lg:max-w-xl lg:py-20 lg:pr-10">
+      <button (click)="goToDashboardOrLogin()" title="Admin Dashboard"
+              class="absolute right-5 top-5 hidden h-9 w-9 items-center justify-center rounded-full text-white/40 hover:bg-white/10 hover:text-white md:inline-flex cursor-pointer">
+        <i class="ti ti-settings" aria-hidden="true"></i>
+      </button>
+      <i class="ti ti-shield-heart text-5xl text-sun" aria-hidden="true"></i>
+      <h1 class="h-display mt-5">Ivotoeran'ny Maherifo</h1>
+      <p class="mt-6 text-lg leading-relaxed text-[#E4E2F7]">
+        Ivotoerana iray ahafahan'ny Fanilo sy ireo mpiara-miasa, mpiara-miombon'antoka, ray aman-dreny ary Fiarahamonina,
+        mitady fihainoana rehefa ilaina izany; mampahafantatra na mitoroka izay zava-mitranga any aminy manoloana ireo tsy rariny, tsindry hazo lena ary herisetra isan-karazany.
+      </p>
     </div>
+  </div>
 
-    <!-- Côté droit : formulaire -->
-    <div class="lg:w-1/2 flex-1 p-12 bg-white/80 rounded-xl shadow-lg relative">
-        <!-- Bouton discret dashboard -->
-        <button (click)="goToDashboardOrLogin()"
-        class="hidden md:block absolute top-4 right-4 z-20 text-gray-400 hover:text-[#21205a] transition focus:outline-none cursor-pointer"
-        title="Admin Dashboard">
-            <svg class="w-5 h-5 inline-block" fill="none" stroke="currentColor" stroke-width="2"
-                viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round"
-                    d="M12 4v1m0 14v1m8.66-6.66l-.71.71M4.05 4.05l.71.71M21 12h-1M4 12H3m2.34 6.66l-.71-.71M19.95 4.05l-.71.71M16 12a4 4 0 11-8 0 4 4 0 018 0z"/>
-            </svg>
-        </button>
-
-        <form (ngSubmit)="onSubmit()" #contactForm="ngForm" class="space-y-8 animate-fade-up">
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-8">
-
-            <div>
-            <label class="block text-sm font-semibold text-[#21205a]">Lahy/Vavy</label>
-            <select [(ngModel)]="contactData.genre" name="genre"
-                class="mt-2 block w-full border border-indigo-200 bg-white/70 px-3 py-2 rounded-lg focus:ring-2 focus:ring-[#21205a] focus:border-[#21205a] transition">
-                <option value="lahy">Lahy</option>
-                <option value="vavy">Vavy</option>
-                <option value="tsy-ambara">Tsy ambara</option>
-            </select>
-            </div>
-
-            <div>
-            <label class="block text-sm font-semibold text-[#21205a]">Taona</label>
-            <input type="number" name="age" [(ngModel)]="contactData.age" min="0" max="120"
-                class="mt-2 block w-full border border-indigo-200 bg-white/70 px-3 py-2 rounded-lg focus:ring-2 focus:ring-[#21205a] focus:border-[#21205a] transition">
-            </div>
-
-            <div class="sm:col-span-2 grid grid-cols-1 sm:grid-cols-3 gap-4">
-            <div>
-                <label class="block text-sm font-semibold text-[#21205a]">Fivondronana</label>
-                <input type="text" name="fivondronana" [(ngModel)]="contactData.fivondronana"
-                class="mt-2 block w-full border border-indigo-200 bg-white/70 px-3 py-2 rounded-lg focus:ring-2 focus:ring-[#21205a] focus:border-[#21205a] transition">
-            </div>
-            <div>
-                <label class="block text-sm font-semibold text-[#21205a]">Faritra</label>
-                <input type="text" name="faritra" [(ngModel)]="contactData.faritra"
-                class="mt-2 block w-full border border-indigo-200 bg-white/70 px-3 py-2 rounded-lg focus:ring-2 focus:ring-[#21205a] focus:border-[#21205a] transition">
-            </div>
-            <div>
-                <label class="block text-sm font-semibold text-[#21205a]">Diosezy</label>
-                <input type="text" name="diosezy" [(ngModel)]="contactData.diosezy"
-                class="mt-2 block w-full border border-indigo-200 bg-white/70 px-3 py-2 rounded-lg focus:ring-2 focus:ring-[#21205a] focus:border-[#21205a] transition">
-            </div>
-            </div>
-
-            <div class="sm:col-span-2">
-            <label class="block text-sm font-semibold text-[#21205a]">Antony</label>
-            <select [(ngModel)]="contactData.fait" name="fait"
-                class="mt-2 block w-full border border-indigo-200 bg-white/70 px-3 py-2 rounded-lg focus:ring-2 focus:ring-[#21205a] focus:border-[#21205a] transition">
-                <option value="fampahafantarana">Fampahafantarana</option>
-                <option value="fitorohana">Fitorohana</option>
-                <option value="fitoriana">Fitoriana</option>
-            </select>
-            </div>
-
-            <div class="sm:col-span-2">
-            <label class="block text-sm font-semibold text-[#21205a]">Zava-nitranga</label>
-            <textarea name="message" [(ngModel)]="contactData.message" rows="5"
-                class="mt-2 block w-full border border-indigo-200 bg-white/70 px-3 py-2 rounded-lg focus:ring-2 focus:ring-[#21205a] focus:border-[#21205a] transition"></textarea>
-            </div>
+  <!-- Form -->
+  <div class="bg-lav-soft">
+    <form (ngSubmit)="onSubmit()" #contactForm="ngForm" class="container-x py-12 lg:max-w-2xl lg:py-16 lg:pl-10">
+      <fieldset>
+        <legend class="field-label">Antony</legend>
+        <div class="grid grid-cols-1 gap-3 sm:grid-cols-3">
+          <label *ngFor="let f of faits" class="card flex cursor-pointer flex-col items-center gap-2 p-4 text-center transition-colors"
+                 [ngClass]="contactData.fait === f.value ? '!border-2 !border-ink' : 'hover:border-ink/40'">
+            <input type="radio" name="fait" class="sr-only" [value]="f.value" [(ngModel)]="contactData.fait" />
+            <i class="ti text-2xl" [ngClass]="f.icon" aria-hidden="true"></i>
+            <span class="font-semibold">{{ f.label }}</span>
+          </label>
         </div>
+      </fieldset>
 
-        <button type="submit"
-            class="w-full bg-gradient-to-r from-[#21205a]/90 to-[#36357a]/90 text-white py-3 font-semibold rounded-lg shadow-lg hover:scale-105 transform transition cursor-pointer">
-            Alefa
-        </button>
-        </form>
+      <div class="mt-7 grid gap-5 sm:grid-cols-2">
+        <fieldset>
+          <legend class="field-label">Lahy/Vavy</legend>
+          <div class="flex flex-wrap gap-2">
+            <label *ngFor="let g of genres" class="chip" [class.chip-on]="contactData.genre === g.value">
+              <input type="radio" name="genre" class="sr-only" [value]="g.value" [(ngModel)]="contactData.genre" />
+              {{ g.label }}
+            </label>
+          </div>
+        </fieldset>
+        <div>
+          <label class="field-label" for="age">Taona</label>
+          <input id="age" type="number" name="age" [(ngModel)]="contactData.age" min="0" max="120" class="field" />
+        </div>
+        <div>
+          <label class="field-label" for="fivondronana">Fivondronana</label>
+          <input id="fivondronana" type="text" name="fivondronana" [(ngModel)]="contactData.fivondronana" maxlength="150" class="field" />
+        </div>
+        <div>
+          <label class="field-label" for="faritra">Faritra</label>
+          <input id="faritra" type="text" name="faritra" [(ngModel)]="contactData.faritra" maxlength="150" class="field" />
+        </div>
+        <div class="sm:col-span-2">
+          <label class="field-label" for="diosezy">Diosezy</label>
+          <input id="diosezy" type="text" name="diosezy" [(ngModel)]="contactData.diosezy" maxlength="150" class="field" />
+        </div>
+        <div class="sm:col-span-2">
+          <label class="field-label" for="message">Zava-nitranga</label>
+          <textarea id="message" name="message" [(ngModel)]="contactData.message" rows="6" maxlength="5000" required class="field"></textarea>
+        </div>
+      </div>
 
-        <!-- Notification animée -->
-        <div *ngIf="notificationMessage"
-        class="fixed inset-0 flex items-center justify-center z-50">
-        <div
-            [ngClass]="notificationType === 'success' ? 'bg-green-600' : 'bg-red-600'"
-            class="px-6 py-4 text-white text-lg animate-scale rounded-lg shadow-xl">
-            {{ notificationMessage }}
-        </div>
-        </div>
-    </div>
-    </section>
+      <button type="submit" class="btn btn-ink mt-7 w-full !py-4" [disabled]="sending || !contactData.message.trim()">
+        Alefa <i class="ti ti-send" aria-hidden="true"></i>
+      </button>
+    </form>
+  </div>
+</section>
+
+<!-- Notification -->
+<div *ngIf="notificationMessage" class="fixed inset-x-0 bottom-6 z-50 flex justify-center px-4">
+  <div class="flex items-center gap-3 rounded-2xl px-5 py-4 text-white shadow-xl"
+       [ngClass]="notificationType === 'success' ? 'bg-[#2f7d32]' : 'bg-[#b3261e]'" role="status">
+    <i class="ti text-xl" [ngClass]="notificationType === 'success' ? 'ti-circle-check' : 'ti-alert-circle'" aria-hidden="true"></i>
+    {{ notificationMessage }}
+  </div>
+</div>

@@ -1,68 +1,53 @@
-<div class="container mx-auto px-4 py-6 font-sans" *ngIf="article; else loading">
-  <button (click)="router.navigate(['/shop'])"
-          class="text-sm text-blue-600 hover:underline mb-4 inline-block cursor-pointer">
-    ← Hiverina
-  </button>
+<section class="section !pt-8" *ngIf="article; else loading">
+  <div class="container-x">
+    <button (click)="router.navigate(['/shop'])" class="mb-6 inline-flex items-center gap-1 text-sm font-medium text-ink-soft hover:underline cursor-pointer">
+      <i class="ti ti-arrow-left" aria-hidden="true"></i> Hiverina
+    </button>
 
-  <div class="flex flex-col lg:flex-row gap-2">
-    <!-- Image principale + miniatures -->
-    <div class="flex flex-col-reverse lg:flex-row gap-4 flex-1 items-center lg:items-start">
-
-      <!-- Miniatures (gauche sur desktop, bas sur mobile) -->
-      <div class="flex lg:flex-col gap-2 justify-center">
-        <img
-          *ngFor="let img of article.images"
-          (click)="selectedImage = img"
-          [src]="img"
-          class="w-20 h-20 object-cover rounded cursor-pointer hover:border-blue-500 transition"
-          [class.border-blue-500]="img === selectedImage"
-        />
-      </div>
-
-      <!-- Image principale avec loupe -->
-      <div
-        class="relative w-full max-w-[500px] aspect-square overflow-hidden rounded-lg group cursor-zoom-in"
-        (mousemove)="zoom($event)"
-        (mouseleave)="resetZoom()"
-      >
-        <img
-          [src]="selectedImage || article.images[0]"
-          alt="article image"
-          class="w-full h-full object-cover transition-transform duration-300"
-          #mainImage
-          [ngStyle]="{
-            'transform-origin': zoomOrigin,
-            'transform': isZooming ? 'scale(2)' : 'scale(1)'
-          }"
-        />
-      </div>
-    </div>
-
-    <!-- Infos article -->
-    <div class="lg:w-[40%] space-y-4">
-      <h1 class="text-3xl font-bold text-[#2A255E]">{{ article.title }}</h1>
-      <p class="text-xl font-semibold text-green-700">{{ article.price }} {{ article.currency }}</p>
-      <p class="text-gray-700">{{ article.description }}</p>
-
-      <div class="mt-4">
-        <h4 class="font-semibold text-sm mb-1">Habeny:</h4>
-        <div class="flex flex-wrap gap-2">
-          <span *ngFor="let size of article.sizes" class="bg-blue-100 px-2 py-1 rounded text-sm">
-            {{ size }}
-          </span>
+    <div class="grid gap-10 lg:grid-cols-[1.1fr_1fr] lg:gap-14">
+      <!-- Images -->
+      <div class="flex flex-col-reverse gap-4 sm:flex-row">
+        <div *ngIf="article.images.length > 1" class="flex gap-3 sm:flex-col">
+          <button *ngFor="let img of article.images" type="button" (click)="selectedImage = img"
+                  class="h-20 w-20 shrink-0 overflow-hidden rounded-xl border-2 bg-lav-soft cursor-pointer"
+                  [ngClass]="(selectedImage || article.images[0]) === img ? 'border-ink' : 'border-transparent'">
+            <img [src]="img" alt="" class="h-full w-full object-contain" />
+          </button>
+        </div>
+        <div class="relative aspect-square w-full flex-1 overflow-hidden rounded-[1.75rem] bg-lav cursor-zoom-in"
+             (mousemove)="zoom($event)" (mouseleave)="resetZoom()">
+          <img [src]="selectedImage || article.images[0]" [alt]="article.title" #mainImage
+               class="h-full w-full object-contain p-6 transition-transform duration-300"
+               [ngStyle]="{ 'transform-origin': zoomOrigin, 'transform': isZooming ? 'scale(2)' : 'scale(1)' }" />
         </div>
       </div>
 
-      <div class="mt-2">
-        <span class="text-sm text-gray-500">Sokajy: {{ article.category.name }}</span>
-      </div>
-      <div class="mt-2">
-        <span class="text-sm text-gray-500">Stock: {{ article.stock }}</span>
+      <!-- Info -->
+      <div>
+        <div *ngIf="article.tags?.length" class="flex flex-wrap gap-2">
+          <span *ngFor="let t of article.tags" class="tag">{{ t }}</span>
+        </div>
+        <h1 class="h-section mt-4">{{ article.title }}</h1>
+        <p class="mt-3 text-3xl font-bold">{{ article.price | number:'1.0-0' }} {{ article.currency }}</p>
+
+        <div *ngIf="article.sizes?.length" class="mt-7">
+          <div class="field-label">Habeny:</div>
+          <div class="flex flex-wrap gap-2">
+            <span *ngFor="let size of article.sizes" class="chip !cursor-default">{{ size }}</span>
+          </div>
+        </div>
+
+        <div class="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-sm text-mute">
+          <span><i class="ti ti-category" aria-hidden="true"></i> Sokajy: {{ article.category.name }}</span>
+          <span><i class="ti ti-package" aria-hidden="true"></i> Stock: {{ article.stock }}</span>
+        </div>
+
+        <p class="mt-7 whitespace-pre-line leading-relaxed text-mute">{{ article.description }}</p>
       </div>
     </div>
   </div>
-</div>
+</section>
 
 <ng-template #loading>
-  <div class="text-center py-20 text-gray-500">Miandry kely...</div>
+  <div class="container-x py-20 text-center text-mute">Miandry kely...</div>
 </ng-template>

@@ -1,5 +1,6 @@
 import { Component, OnInit, ViewEncapsulation, ViewChild, ElementRef } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
+import { RouterModule } from '@angular/router';
 import { NewsService, News } from '../news.service';
 import { CommonModule } from '@angular/common';
 import { DomSanitizer, SafeHtml } from '@angular/platform-browser';
@@ -12,6 +13,7 @@ import { Router } from '@angular/router';
   imports: [
     CommonModule,
     LightboxModule,
+    RouterModule,
   ],
   templateUrl: './news-detail.component.html',
   styleUrl: './news-detail.component.css',

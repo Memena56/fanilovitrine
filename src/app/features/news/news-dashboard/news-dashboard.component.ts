@@ -9,11 +9,12 @@ import type { NgxEditorConfig } from 'ngx-editor';
 import { Editor, Toolbar } from 'ngx-editor';
 import { environment } from '../../../../environments/environment';
 import { AuthService } from '../../../core/auth.service';
+import { AdminShellComponent } from '../../../shared/components/admin-shell/admin-shell.component';
 
 @Component({
   standalone: true,
   selector: 'app-news-dashboard',
-  imports: [CommonModule, FormsModule, NgxEditorModule],
+  imports: [CommonModule, FormsModule, NgxEditorModule, AdminShellComponent],
   templateUrl: './news-dashboard.component.html',
   styleUrls: ['./news-dashboard.component.css']
 })
