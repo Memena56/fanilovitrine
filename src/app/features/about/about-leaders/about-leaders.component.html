@@ -27,7 +27,7 @@
             <div class="flex aspect-[4/5] items-center justify-center bg-lav sm:aspect-auto sm:h-full"><i class="ti ti-user text-6xl text-ink-soft" aria-hidden="true"></i></div>
           </ng-template>
           <div class="flex flex-col justify-center p-6 sm:p-10">
-            <span class="eyebrow self-start">{{ c.startYear }} – {{ c.endYear || '' }}</span>
+            <span class="eyebrow self-start">{{ c.startYear }} – {{ c.endYear || 'ankehitriny' }}</span>
             <h2 class="mt-4 text-2xl font-bold sm:text-3xl">{{ c.name }}</h2>
             <p class="mt-1 text-mute">{{ tab === 'commissaire' ? 'Filoha Iombonana' : 'Aumoniers' }}</p>
           </div>
@@ -41,7 +41,7 @@
               <div class="flex aspect-[4/5] w-full items-center justify-center rounded-[1.25rem] bg-lav"><i class="ti ti-user text-5xl text-ink-soft" aria-hidden="true"></i></div>
             </ng-template>
             <h3 class="mt-3 text-sm font-semibold leading-snug" [title]="p.name">{{ p.name }}</h3>
-            <p class="text-sm text-mute">{{ p.startYear }} – {{ p.endYear || '' }}</p>
+            <p class="text-sm text-mute">{{ p.startYear }}<ng-container *ngIf="p.endYear"> – {{ p.endYear }}</ng-container></p>
           </div>
         </div>
       </ng-container>
