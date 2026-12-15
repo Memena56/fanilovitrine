@@ -31,13 +31,35 @@
   </div>
 </section>
 
-<!-- PROGRAM LOGOS -->
-<section *ngIf="programs.length" class="border-b border-line py-10">
+<!-- PROGRAM LOGOS: one logo big in the middle, switching to the next every few seconds -->
+<section *ngIf="programs.length" class="border-b border-line py-12 overflow-hidden">
   <div class="container-x text-center">
-    <a routerLink="/lahasa/traikefa-mampitombo-talenta" class="text-xs font-semibold uppercase tracking-[.12em] text-mute hover:text-ink">{{ programsTitle }}</a>
-    <div class="mt-6 flex flex-wrap items-center justify-center gap-x-8 gap-y-5 sm:gap-x-10">
-      <img *ngFor="let p of programs" [src]="p.image" [alt]="p.title" [title]="p.title"
-           class="h-12 w-auto object-contain sm:h-14" loading="lazy" />
+    <a routerLink="/lahasa/traikefa-mampitombo-talenta" class="text-xs font-semibold uppercase tracking-[.12em] text-mute hover:text-ink sm:text-sm">{{ programsTitle }}</a>
+
+    <div class="relative mx-auto mt-8 h-[15.5rem] max-w-5xl [--step:7.5rem] sm:h-[17.5rem] sm:[--step:11rem] lg:[--step:13rem]"
+         role="group" [attr.aria-label]="programsTitle"
+         (mouseenter)="programsPaused = true" (mouseleave)="programsPaused = false"
+         (focusin)="programsPaused = true" (focusout)="programsPaused = false">
+      <button *ngFor="let p of programs; let i = index" type="button"
+              (click)="showProgram(i)"
+              [ngStyle]="programStyle(i)"
+              [attr.aria-label]="p.title"
+              [attr.aria-current]="i === activeProgram ? 'true' : null"
+              [attr.tabindex]="programOffset(i) > -3 && programOffset(i) < 3 ? 0 : -1"
+              class="absolute left-1/2 top-0 flex w-44 origin-top flex-col items-center transition-[transform,opacity] duration-700 ease-out motion-reduce:transition-none sm:w-52">
+        <span class="flex h-36 w-36 items-center justify-center rounded-full bg-white p-5 shadow-[0_12px_30px_-12px_rgba(42,37,94,.35)] ring-1 ring-line sm:h-44 sm:w-44">
+          <img [src]="p.image" [alt]="p.title" class="max-h-full max-w-full object-contain" loading="lazy" />
+        </span>
+        <span class="mt-4 text-xl font-bold text-ink">{{ programShortName(p) }}</span>
+        <span *ngIf="programShortName(p) !== p.title" class="mt-0.5 text-sm leading-snug text-mute">{{ p.title }}</span>
+      </button>
+    </div>
+
+    <div class="mt-2 flex justify-center gap-2">
+      <button *ngFor="let p of programs; let i = index" type="button" (click)="showProgram(i)"
+              [attr.aria-label]="p.title"
+              class="h-2.5 rounded-full transition-all duration-300"
+              [ngClass]="i === activeProgram ? 'w-7 bg-ink' : 'w-2.5 bg-line hover:bg-mute'"></button>
     </div>
   </div>
 </section>
@@ -46,10 +68,7 @@
 <section id="news" class="section">
   <div class="container-x">
     <div class="mb-8 flex flex-wrap items-end justify-between gap-4">
-      <div>
-        <span class="eyebrow eyebrow-soft">Vaovao</span>
-        <h2 class="h-section mt-3">Vaovao</h2>
-      </div>
+      <h2 class="h-section">Vaovao</h2>
       <a routerLink="/vaovao" class="btn btn-outline">Vaovao rehetra <i class="ti ti-arrow-right" aria-hidden="true"></i></a>
     </div>
 

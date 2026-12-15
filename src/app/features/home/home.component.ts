@@ -1,4 +1,4 @@
-import { Component, OnInit, ElementRef, ViewChild } from '@angular/core';
+import { Component, OnInit, OnDestroy, ElementRef, ViewChild } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterModule } from '@angular/router';
 import { EventsService, Event } from '../events/events.service';
@@ -18,7 +18,7 @@ import { activityIcon, parseCards, ActivityCard } from '../../shared/activity-ic
   styleUrl: './home.component.css'
 })
 
-export class HomeComponent implements OnInit {
+export class HomeComponent implements OnInit, OnDestroy {
 
   counters = [
   { label: 'totalMembers', value: 0, target: 40000 },
@@ -31,6 +31,62 @@ export class HomeComponent implements OnInit {
   /** Program logos shown in the strip under the hero (from the 'Traikefa Mampitombo Talenta' cards). */
   programs: ActivityCard[] = [];
   programsTitle = '';
+
+  /* Program logo carousel: one logo big in the middle, the others smaller on each side */
+  activeProgram = 0;
+  programsPaused = false;
+  private programsTimer?: ReturnType<typeof setInterval>;
+
+  /** Short name shown under a logo: the code in the logo's file name (e.g. GPN_15cm_xxx.png → GPN),
+   *  or the program's own title when it is already short (Surf Smart, YUNGA). */
+  programShortName(p: ActivityCard): string {
+    if (p.title && p.title.length <= 10) return p.title;
+    const file = (p.image || '').split('/').pop() || '';
+    const code = file.split(/[_.]/)[0];
+    return /^[A-Z]{2,6}$/.test(code) ? code : p.title;
+  }
+
+  /** Position of logo i relative to the one in the middle: 0 = middle, -1/1 = next to it, … */
+  programOffset(i: number): number {
+    const n = this.programs.length;
+    let d = (i - this.activeProgram) % n;
+    if (d < 0) d += n;
+    if (d > n / 2) d -= n;
+    return d;
+  }
+
+  programStyle(i: number): Record<string, string> {
+    const d = this.programOffset(i);
+    const a = Math.abs(d);
+    const scale = a === 0 ? 1 : a === 1 ? 0.62 : a === 2 ? 0.42 : 0.3;
+    const opacity = a === 0 ? 1 : a === 1 ? 0.8 : a === 2 ? 0.45 : 0;
+    return {
+      transform: `translateX(calc(-50% + var(--step) * ${d})) scale(${scale})`,
+      opacity: String(opacity),
+      zIndex: String(30 - a),
+      pointerEvents: a > 2 ? 'none' : 'auto',
+    };
+  }
+
+  showProgram(i: number) {
+    this.activeProgram = (i + this.programs.length) % this.programs.length;
+    this.startProgramsTimer(); // restart the countdown after a manual choice
+  }
+
+  private startProgramsTimer() {
+    clearInterval(this.programsTimer);
+    if (this.programs.length < 2) return;
+    if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return;
+    this.programsTimer = setInterval(() => {
+      if (!this.programsPaused && !document.hidden) {
+        this.activeProgram = (this.activeProgram + 1) % this.programs.length;
+      }
+    }, 2800);
+  }
+
+  ngOnDestroy(): void {
+    clearInterval(this.programsTimer);
+  }
   readonly activityIcon = activityIcon;
 
   /* "Ny ataonay" slider */
@@ -102,6 +158,8 @@ export class HomeComponent implements OnInit {
         const traikefa = data.find(e => e.slug === 'traikefa-mampitombo-talenta');
         this.programsTitle = traikefa?.title ?? '';
         this.programs = parseCards(traikefa?.content).filter(c => !!c.image);
+        this.activeProgram = 0;
+        this.startProgramsTimer();
       },
       error: (error) => {
         console.error('Error fetching events:', error);
