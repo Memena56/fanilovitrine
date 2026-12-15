@@ -1,3 +1,4 @@
+import { AdminShellComponent } from '../../../shared/components/admin-shell/admin-shell.component';
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -6,7 +7,7 @@ import { AuthService } from '../../../core/auth.service';
 
 @Component({
   selector: 'app-contact-dashboard',
-  imports: [CommonModule, FormsModule],
+  imports: [CommonModule, FormsModule, AdminShellComponent],
   standalone: true,
   templateUrl: './contact-dashboard.component.html',
   styleUrl: './contact-dashboard.component.css'
@@ -18,6 +19,27 @@ export class ContactDashboardComponent implements OnInit {
   selectedFait: string = 'all';
   selectedStatus: string = 'all';
   sortOrder: 'asc' | 'desc' = 'desc';
+
+  readonly faitFilters = [
+    { value: 'all', label: 'Antony rehetra' },
+    { value: 'fampahafantarana', label: 'Fampahafantarana' },
+    { value: 'fitorohana', label: 'Fitorohana' },
+    { value: 'fitoriana', label: 'Fitoriana' },
+  ];
+  readonly statusFilters = [
+    { value: 'all', label: 'Hafatra rehetra' },
+    { value: 'traite', label: 'Vita' },
+    { value: 'non-traite', label: 'Tsy mbola vita' },
+  ];
+
+  /** Colour of the left border, by reason. */
+  faitColor(fait: string): string {
+    return fait === 'fitoriana' ? '#E05555' : fait === 'fitorohana' ? '#EF9F27' : '#378ADD';
+  }
+
+  countBy(fait: string): number {
+    return fait === 'all' ? this.contacts.length : this.contacts.filter(c => c.fait === fait).length;
+  }
 
   constructor(
     private contactService: ContactService,

@@ -1,6 +1,6 @@
     .prose {
-    font-family: 'Segoe UI', sans-serif;
-    color: #1F2937;
+    font-family: inherit;
+    color: #2f2b55;
     line-height: 1.75;
     font-size: 1.125rem;
     }
@@ -33,7 +33,7 @@
     /* Paragraphes */
     .prose p {
     margin-bottom: 1rem;
-    color: #1F2937;
+    color: #2f2b55;
     }
 
     /* Liens */

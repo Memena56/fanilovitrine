@@ -1,105 +1,55 @@
-    <div class="p-6 bg-gradient-to-br from-[#21205a]/80 via-[#36357a]/60 to-[#191846]/80 min-h-screen">
-    <h1 class="text-3xl font-extrabold text-[#FFD600] mb-8 flex items-center gap-3 tracking-tight drop-shadow">
-        <span class="bg-[#21205a] rounded-full w-12 h-12 flex justify-center items-center text-2xl shadow border-2 border-[#FFD600]">📊</span>
-        Ivotoeran'ny Maherifo
-    </h1>
+<app-admin-shell active="ivo">
+  <div class="mb-6 flex flex-wrap items-center justify-between gap-3">
+    <h1 class="h-section">Ivotoeran'ny Maherifo</h1>
+    <button type="button" class="chip" (click)="sortOrder = sortOrder === 'asc' ? 'desc' : 'asc'; applyFilters()">
+      <i class="ti" [ngClass]="sortOrder === 'asc' ? 'ti-sort-ascending' : 'ti-sort-descending'" aria-hidden="true"></i>
+      {{ sortOrder === 'asc' ? 'Hafatra taloha' : 'Hafatra vaovao' }}
+    </button>
+  </div>
 
-    <!-- Filtres -->
-    <div class="flex flex-wrap gap-4 mb-8">
-        <select [(ngModel)]="selectedFait" (change)="applyFilters()"
-        class="border-2 border-[#FFD600] rounded-md px-3 py-2 shadow-sm bg-white text-[#21205a] font-semibold focus:ring-[#FFD600]">
-        <option value="all">Antony rehetra</option>
-        <option value="fampahafantarana">Fampahafantarana</option>
-        <option value="fitorohana">Fitorohana</option>
-        <option value="fitoriana">Fitoriana</option>
-        </select>
+  <div class="mb-3 flex flex-wrap gap-2">
+    <button *ngFor="let f of faitFilters" type="button" class="chip" [class.chip-on]="selectedFait === f.value"
+            (click)="selectedFait = f.value; applyFilters()">
+      {{ f.label }} <span class="text-xs opacity-70">{{ countBy(f.value) }}</span>
+    </button>
+  </div>
+  <div class="mb-6 flex flex-wrap gap-2">
+    <button *ngFor="let s of statusFilters" type="button" class="chip" [class.chip-on]="selectedStatus === s.value"
+            (click)="selectedStatus = s.value; applyFilters()">{{ s.label }}</button>
+  </div>
 
-        <select [(ngModel)]="selectedStatus" (change)="applyFilters()"
-        class="border-2 border-[#FFD600] rounded-md px-3 py-2 shadow-sm bg-white text-[#21205a] font-semibold focus:ring-[#FFD600]">
-        <option value="all">Hafatra rehetra</option>
-        <option value="traite">Vita</option>
-        <option value="non-traite">Tsy mbola vita</option>
-        </select>
-
-        <button (click)="sortOrder = sortOrder === 'asc' ? 'desc' : 'asc'; applyFilters()"
-        class="flex items-center gap-1 border-2 border-[#FFD600] rounded-md px-3 py-2 shadow-sm bg-white text-[#21205a] font-semibold hover:bg-[#FFD600]/80 hover:text-[#21205a] transition">
-        <span>{{ sortOrder === 'asc' ? 'Hafatra taloha' : 'Hafatra vaovao' }}</span>
-        <svg *ngIf="sortOrder === 'asc'" xmlns="http://www.w3.org/2000/svg"
-            class="w-4 h-4" fill="none" viewBox="0 0 24 24"
-            stroke="currentColor">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-            d="M5 15l7-7 7 7" />
-        </svg>
-        <svg *ngIf="sortOrder === 'desc'" xmlns="http://www.w3.org/2000/svg"
-            class="w-4 h-4" fill="none" viewBox="0 0 24 24"
-            stroke="currentColor">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-            d="M19 9l-7 7-7-7" />
-        </svg>
-        </button>
-
-        <button (click)="logout()" class="bg-red-600 text-white px-4 py-2 rounded-md font-semibold hover:bg-red-700 shadow transition">
-        Miala
-        </button>
-    </div>
-
-    <!-- Liste des messages -->
-    <div class="space-y-6">
-        <div *ngFor="let contact of filteredContacts"
-        class="bg-white shadow-lg rounded-2xl p-6 border-2 border-[#FFD600] hover:shadow-2xl hover:scale-[1.015] transition duration-300 ease-in-out">
-
-        <!-- En-tête -->
-        <div class="flex justify-between items-start mb-2">
-            <div>
-            <h3 class="text-lg font-bold text-[#21205a] capitalize flex items-center gap-2">
-                <span class="inline-block w-2 h-2 rounded-full"
-                [ngClass]="contact.status === 'traite' ? 'bg-green-500' : 'bg-red-500'"></span>
-                {{ contact.fait }}
-            </h3>
-            <p class="text-sm text-gray-500">
-                {{ contact.genre }} - {{ contact.age }} ans ·
-                {{ contact.fivondronana }}, {{ contact.faritra }} · {{ contact.diosezy }}
-            </p>
-            <p class="text-xs text-gray-400 mt-1">
-                {{ contact.createdAt | date:'short' }}
-            </p>
-            </div>
-            <span class="px-3 py-1 rounded-full text-xs font-bold border"
-            [ngClass]="contact.status === 'traite'
-                ? 'bg-green-100 text-green-700 border-green-300'
-                : 'bg-red-100 text-red-700 border-red-300'">
-            {{ contact.status === 'traite' ? 'Traité' : 'Non traité' }}
+  <div class="flex flex-col gap-3">
+    <article *ngFor="let contact of filteredContacts"
+             class="rounded-r-2xl border border-l-4 border-line bg-white p-4 sm:p-5"
+             [style.border-left-color]="faitColor(contact.fait)"
+             [class.opacity-75]="contact.status === 'traite'">
+      <div class="flex flex-wrap items-start justify-between gap-3">
+        <div class="min-w-0">
+          <div class="flex flex-wrap items-center gap-x-3 gap-y-1">
+            <span class="font-bold capitalize">{{ contact.fait }}</span>
+            <span class="tag" [ngClass]="contact.status === 'traite' ? '!bg-[#EAF3DE] !text-[#27500A]' : '!bg-[#FCEBEB] !text-[#A32D2D]'">
+              {{ contact.status === 'traite' ? 'Traité' : 'Non traité' }}
             </span>
+          </div>
+          <div class="mt-1 text-sm text-mute">
+            {{ contact.genre }} - {{ contact.age }} ans · {{ contact.fivondronana }}, {{ contact.faritra }} · {{ contact.diosezy }}
+            · {{ contact.createdAt | date:'short' }}
+          </div>
         </div>
-
-        <!-- Message -->
-        <p class="mt-4 text-gray-700 whitespace-pre-wrap leading-relaxed font-medium">
-            {{ contact.message }}
-        </p>
-
-        <!-- Actions -->
-        <div class="mt-5 flex gap-3">
-            <!-- Toggle statut -->
-            <button (click)="toggleStatus(contact)"
-            class="p-2 rounded-full bg-[#FFD600]/40 text-[#21205a] font-bold hover:bg-[#FFD600] hover:text-[#21205a] shadow transition" title="Basculer statut">
-            <svg xmlns="http://www.w3.org/2000/svg"
-                fill="none" viewBox="0 0 24 24" stroke-width="1.5"
-                stroke="currentColor" class="w-5 h-5">
-                <path stroke-linecap="round" stroke-linejoin="round"
-                d="M4.5 12.75l6 6 9-13.5" />
-            </svg>
-            </button>
-            <!-- Supprimer -->
-            <button (click)="deleteContact(contact)"
-            class="p-2 rounded-full bg-red-50 text-red-600 font-bold hover:bg-[#FFD600]/40 hover:text-[#21205a] shadow transition" title="Supprimer">
-            <svg xmlns="http://www.w3.org/2000/svg"
-                fill="none" viewBox="0 0 24 24" stroke-width="1.5"
-                stroke="currentColor" class="w-5 h-5">
-                <path stroke-linecap="round" stroke-linejoin="round"
-                d="M6 18L18 6M6 6l12 12" />
-            </svg>
-            </button>
+        <div class="flex shrink-0 gap-1">
+          <button (click)="toggleStatus(contact)" class="btn btn-outline btn-icon" [title]="contact.status === 'traite' ? 'Tsy mbola vita' : 'Vita'">
+            <i class="ti" [ngClass]="contact.status === 'traite' ? 'ti-arrow-back-up' : 'ti-check'" aria-hidden="true"></i>
+          </button>
+          <button (click)="deleteContact(contact)" class="btn btn-danger btn-icon" title="Hamafa">
+            <i class="ti ti-trash" aria-hidden="true"></i>
+          </button>
         </div>
-        </div>
+      </div>
+      <p class="mt-3 whitespace-pre-line leading-relaxed">{{ contact.message }}</p>
+    </article>
+    <div *ngIf="filteredContacts.length === 0" class="rounded-2xl border border-dashed border-line bg-white px-6 py-14 text-center text-mute">
+      <i class="ti ti-inbox text-3xl" aria-hidden="true"></i>
+      <p class="mt-2">Tsy misy hafatra.</p>
     </div>
-</div>
+  </div>
+</app-admin-shell>

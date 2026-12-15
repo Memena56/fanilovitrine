@@ -4,6 +4,7 @@ import { RouterModule } from '@angular/router';
 import { EventsService, Event } from '../events/events.service';
 import { NewsService, News } from '../news/news.service';
 import { Router } from '@angular/router';
+import { activityIcon, parseCards, ActivityCard } from '../../shared/activity-icons/activity-icons';
 // import { DiocesesMapComponent } from '../dioceses-map/dioceses-map.component';
 @Component({
   selector: 'app-home',
@@ -27,6 +28,10 @@ export class HomeComponent implements OnInit {
 
   newsItems: News[] = [];
   events: Event[] = [];
+  /** Program logos shown in the strip under the hero (from the 'Traikefa Mampitombo Talenta' cards). */
+  programs: ActivityCard[] = [];
+  programsTitle = '';
+  readonly activityIcon = activityIcon;
 
   constructor(
     private newsService: NewsService,
@@ -35,7 +40,6 @@ export class HomeComponent implements OnInit {
   ) { }
 
   ngOnInit(): void {
-    console.log('Home Component initialized. Attempting to fetch news...');
     this.fetchAndDisplayLatestNews();
     this.fetchEvents();
     this.counters.forEach(counter => this.animateCounter(counter));
@@ -61,36 +65,34 @@ export class HomeComponent implements OnInit {
   fetchAndDisplayLatestNews(): void {
   this.newsService.getLatestNews().subscribe({
     next: (data) => {
-      console.log('Successfully fetched latest news:', data);
       this.newsItems = data;
     },
     error: (error) => {
       console.error('Error fetching latest news:', error);
     },
-    complete: () => {
-      console.log('Latest news data fetching complete.');
-    }
   });
 }
 
   fetchEvents(): void {
     this.eventsService.getEvents().subscribe({
       next: (data) => {
-        console.log('Successfully fetched events:', data);
         this.events = data.sort((a,b) => a.title.localeCompare(b.title));
+        const traikefa = data.find(e => e.slug === 'traikefa-mampitombo-talenta');
+        this.programsTitle = traikefa?.title ?? '';
+        this.programs = parseCards(traikefa?.content).filter(c => !!c.image);
       },
       error: (error) => {
         console.error('Error fetching events:', error);
       },
-      complete: () => {
-        console.log('Events fetching complete.');
-      }
     });
   }
 
   goToNewsDetail(slug: string) {
     this.router.navigate(['/vaovao', slug]);
   }
+
+  get featuredNews(): News | undefined { return this.newsItems[0]; }
+  get otherNews(): News[] { return this.newsItems.slice(1, 4); }
 
   goToEventDetail(slug: string){
     this.router.navigate(['/lahasa', slug]);

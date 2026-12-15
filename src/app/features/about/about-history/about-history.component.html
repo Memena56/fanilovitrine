@@ -1,99 +1,112 @@
-<section [ngClass]="animationClass" id="about-history" class="bg-white py-8 sm:py-16 px-6 sm:px-12 lg:px-24">
-  <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-4 gap-12">
+<section class="bg-lav">
+  <div class="container-x py-10 md:py-14">
+    <h1 class="h-display text-ink">Tantaran'ny Fikambanana</h1>
+  </div>
+</section>
 
-    <!-- Mobile dropdown en haut du contenu principal -->
-    <div class="lg:hidden mb-2">
+<section [ngClass]="animationClass" id="about-history" class="section">
+  <div class="container-x grid gap-10 lg:grid-cols-[17rem_1fr] lg:gap-14">
+    <aside class="lg:sticky lg:top-28 lg:self-start">
       <app-about-sidebar></app-about-sidebar>
-    </div>
+    </aside>
 
-    <!-- Contenu principal -->
-    <div class="lg:col-span-3 space-y-12">
-
-      <h2 class="text-2xl font-bold text-[#2A255E] mb-4">
-          Ny anaran’ny Fikambanana
-        </h2>
-      <p class="text-gray-700 text-lg leading-relaxed">
-        - Guide de France (1942–1960) <br>
-        - Fanilon’i Madagasikara (Nanomboka 1960 ka hatramin’izao)
-      </p>
+    <div class="min-w-0 space-y-14">
+      <div>
+        <h2 class="text-2xl font-bold sm:text-3xl mb-5">Ny anaran’ny Fikambanana</h2>
+        <div class="grid gap-4 sm:grid-cols-2">
+          <div class="card bg-lav-soft p-6">
+            <div class="text-sm text-mute">1942–1960</div>
+            <div class="mt-1 text-xl font-bold">Guide de France</div>
+          </div>
+          <div class="rounded-[1.25rem] bg-sun p-6">
+            <div class="text-sm">Nanomboka 1960 ka hatramin’izao</div>
+            <div class="mt-1 text-xl font-bold">Fanilon’i Madagasikara</div>
+          </div>
+        </div>
+      </div>
 
       <div>
-        <h2 class="text-2xl font-bold text-[#2A255E] mb-4">
-          Ny fotoana sy taona niorenan'ny Skotisma
-        </h2>
-        <ol class="list-decimal list-inside text-gray-700 space-y-2">
-          <li>Ny 25 Jolay – 09 Aogositra 1907 no nisian’ilay lasy voalohany tao amin’ilay nosy kely atao hoe “Bronwsee” tany Angletera, teraka teo ny SKOTISMA ho an’ny zazalahy.</li>
-          <li>Tamin’ny “Lasy Rallye” iraisam-pirenena voalohany ny taona 1909 no nisy ireo zazavavy tonga nanatrika izany, ka teraka ny taona 1910 ny SKOTISMA ho an’ny zazavavy.</li>
+        <h2 class="text-2xl font-bold sm:text-3xl mb-5">Ny fotoana sy taona niorenan'ny Skotisma</h2>
+        <ol class="space-y-6 border-l-[3px] border-sun pl-6">
+          <li>
+            <span class="tag">1907</span>
+            <p class="mt-2 leading-relaxed text-mute">Ny 25 Jolay – 09 Aogositra 1907 no nisian’ilay lasy voalohany tao amin’ilay nosy kely atao hoe “Bronwsee” tany Angletera, teraka teo ny SKOTISMA ho an’ny zazalahy.</p>
+          </li>
+          <li>
+            <span class="tag">1909 – 1910</span>
+            <p class="mt-2 leading-relaxed text-mute">Tamin’ny “Lasy Rallye” iraisam-pirenena voalohany ny taona 1909 no nisy ireo zazavavy tonga nanatrika izany, ka teraka ny taona 1910 ny SKOTISMA ho an’ny zazavavy.</p>
+          </li>
         </ol>
       </div>
 
       <div>
-        <h2 class="text-2xl font-bold text-[#2A255E] mb-4">
-          Ny mpanorina sy ny momba azy
-        </h2>
-
-        <figure class="float-left mr-6 mb-4 text-center">
-          <img src="https://res.cloudinary.com/daouxsiw3/image/upload/v1757655442/Olave-Baden-Powell_k8m9cr.jpg"
-              alt="Olave Baden Powell"
-              class="w-72 h-72 object-cover rounded-lg shadow mx-auto">
-          <figcaption class="mt-2 text-sm font-medium text-gray-700">
-            Olave Baden-Powell
-          </figcaption>
-        </figure>
-
-        <p class="text-gray-700 mb-4">
-          Lehilahy iray Anglisy antsoina hoe Robert Stephenson SMYTH BADEN-POWELL<br>
-          Daty sy toerana nahaterahana : 22 Febroary 1857 tao Londres<br>
-          Ray : H.G. Baden Powell<br>
-          Reny : Henrietta Grace Smyth<br>
-          Asa : Miaramila<br>
-          Nodimandry ny: 08 Janoary 1941 ao Nyeri any Kenya izy no milevina
-        </p>
-        <p class="text-gray-700 mb-4">
-          Tamin’ny taona 1910-1912 : Anabavin’i Baden-Powel i Agnès BADEN-POWELL no nasainy nikarakara ireo zazavavy ireo.<br>
-          Teraka: 16/12/1858 – Nodimandry: 02/06/1945
-        </p>
-        <p class="text-gray-700">
-          Rehefa natao mariazy tamin’i Olave Saint Claire SOAMES i Baden-Powell ny 30 Oktobra 1912 dia io vadiny io indray no nitantana ny Fikambanana ny Skotisma zazavavy nanomboka tamin’ny taona 1912.<br>
-          Teraka: 22 Febroary 1889 – Nodimandry: 25 Jona 1977
-        </p>
-
-        <div class="clear-both"></div>
+        <h2 class="text-2xl font-bold sm:text-3xl mb-5">Ny mpanorina sy ny momba azy</h2>
+        <div class="card grid md:grid-cols-[16rem_1fr]">
+          <figure class="m-0">
+            <img src="https://res.cloudinary.com/daouxsiw3/image/upload/v1757655442/Olave-Baden-Powell_k8m9cr.jpg"
+                 alt="Olave Baden Powell" class="h-72 w-full object-cover md:h-full" />
+            <figcaption class="sr-only">Olave Baden-Powell</figcaption>
+          </figure>
+          <div class="space-y-5 p-6 sm:p-8 leading-relaxed text-mute">
+            <p>
+              Lehilahy iray Anglisy antsoina hoe <strong class="text-ink">Robert Stephenson SMYTH BADEN-POWELL</strong><br>
+              Daty sy toerana nahaterahana : 22 Febroary 1857 tao Londres<br>
+              Ray : H.G. Baden Powell<br>
+              Reny : Henrietta Grace Smyth<br>
+              Asa : Miaramila<br>
+              Nodimandry ny: 08 Janoary 1941 ao Nyeri any Kenya izy no milevina
+            </p>
+            <p>
+              Tamin’ny taona 1910-1912 : Anabavin’i Baden-Powel i Agnès BADEN-POWELL no nasainy nikarakara ireo zazavavy ireo.<br>
+              Teraka: 16/12/1858 – Nodimandry: 02/06/1945
+            </p>
+            <div class="rounded-2xl bg-lav-soft p-4">
+              <div class="font-bold text-ink">Olave Baden-Powell</div>
+              <p class="mt-1">
+                Rehefa natao mariazy tamin’i Olave Saint Claire SOAMES i Baden-Powell ny 30 Oktobra 1912 dia io vadiny io indray no nitantana ny Fikambanana ny Skotisma zazavavy nanomboka tamin’ny taona 1912.<br>
+                Teraka: 22 Febroary 1889 – Nodimandry: 25 Jona 1977
+              </p>
+            </div>
+          </div>
+        </div>
       </div>
 
+      <div class="grid gap-6 md:grid-cols-2">
+        <div class="card p-6 sm:p-8">
+          <span class="icon-box"><i class="ti ti-building-bank" aria-hidden="true"></i></span>
+          <h2 class="mt-4 text-xl font-bold">Ny niorenany ara-panjakana</h2>
+          <p class="mt-3 leading-relaxed text-mute">
+            Ny Fanilon'I Madagasikara dia mijoro manerana an’i Madagasikara, fehezin’ny hitsivolan-dalana laharana 60.133 tamin’ny 03 Oktobra 1960.
+            (récépissé n° 85/182 P/Assoc du 28/07/85 – ancien récépissé n° 3465 P/AS du 12/05/76).
+          </p>
+        </div>
+        <div class="card p-6 sm:p-8">
+          <span class="icon-box"><i class="ti ti-building-church" aria-hidden="true"></i></span>
+          <h2 class="mt-4 text-xl font-bold">Ny niorenan’ny Skoto Katolika</h2>
+          <p class="mt-3 leading-relaxed text-mute">
+            Mompera Jacques Sévin Zezoita, teraka ny 07/12/1882 no nampiditra ny Fanabeazana Skotisma tao anatin’ny Eglizy Katolika Apostolika Romana.
+            Tamin’ny taona 1911 izy no nanangana ny Skoto tany Frantsa.
+          </p>
+        </div>
+      </div>
 
-      <div>
-        <h2 class="text-2xl font-bold text-[#2A255E] mb-4">Ny niorenany ara-panjakana</h2>
-        <p class="text-gray-700">
-          Ny Fanilon'I Madagasikara dia mijoro manerana an’i Madagasikara, fehezin’ny hitsivolan-dalana laharana 60.133 tamin’ny 03 Oktobra 1960.
-          (récépissé n° 85/182 P/Assoc du 28/07/85 – ancien récépissé n° 3465 P/AS du 12/05/76).
+      <div class="card p-6 sm:p-8">
+        <p class="leading-relaxed text-mute">
+          Izany Ramatoa Louise Borreau Cheftaine Louveteau izany no namaky lay ny Fikambanana skotisma zazavavy Frantsay teto Madagasikara. Nangataka niala tsy ho cheftainen’ny louveteau i Louise Bourreau fa nahafinaritra azy kokoa ny nikarakara ny zazavavy. Rehefa nankatoavin’ny Foibe “guide de France” ny fangatahany, dia teraka teto Antananarivo tamin’ny <strong class="text-ink">4 febroary 1942</strong>.
         </p>
       </div>
 
-      <div>
-        <h2 class="text-2xl font-bold text-[#2A255E] mb-4">Ny niorenan’ny Skoto Katolika</h2>
-        <p class="text-gray-700">
-          Mompera Jacques Sévin Zezoita, teraka ny 07/12/1882 no nampiditra ny Fanabeazana Skotisma tao anatin’ny Eglizy Katolika Apostolika Romana.
-          <br> Tamin’ny taona 1911 izy no nanangana ny Skoto tany Frantsa.
-          <br> Izany Ramatoa Louise Borreau Cheftaine Louveteau izany no namaky lay ny Fikambanana skotisma zazavavy Frantsay teto Madagasikara. Nangataka niala tsy ho cheftainen’ny louveteau i Louise Bourreau fa nahafinaritra azy kokoa ny nikarakara ny zazavavy. Rehefa nankatoavin’ny Foibe “guide de France” ny fangatahany, dia teraka teto Antananarivo tamin’ny <strong>4 febroary 1942</strong>.
-        </p>
-      </div>
-
-      <div>
-        <h2 class="text-2xl font-bold text-[#2A255E] mb-4">Ny niorenan’ny Fikambanana FIM</h2>
-        <p class="text-gray-700">
+      <div class="relative overflow-hidden rounded-[1.75rem] bg-ink p-8 text-white sm:p-10">
+        <div class="fanilo-pattern absolute inset-x-0 bottom-0 h-20 opacity-10" aria-hidden="true"></div>
+        <span class="eyebrow">04 Febroary 1942</span>
+        <h2 class="relative mt-4 text-2xl font-bold sm:text-3xl">Ny niorenan’ny Fikambanana FIM</h2>
+        <p class="relative mt-4 leading-relaxed text-[#CECBF6]">
           Niorina tamin’ny 04 Febroary 1942 ary “Guide de France” no anarana nentiny tamin’izany, rehefa nahazo fahaleovantena anefa isika tamin’ny 1960 dia lasa hoe: ”FANILON’I MADAGASIKARA” (FIM).
-          <br> Neken’ny fanapahan-kevitrin’ ny "Fivoriam-ben'ny Evekan'i Madagasikara” tamin'ny 29
-          Novambra 1957 ny ikatrohan’ny Fikambanana FIM, noho ny fomba fanabeazany mifanaraka tsara amin'ny asam-pamonjena iantsorohan'ny Lahika ao amin'ny Fiangonana Katolika.
+        </p>
+        <p class="relative mt-3 leading-relaxed text-[#CECBF6]">
+          Neken’ny fanapahan-kevitrin’ ny "Fivoriam-ben'ny Evekan'i Madagasikara” tamin'ny 29 Novambra 1957 ny ikatrohan’ny Fikambanana FIM, noho ny fomba fanabeazany mifanaraka tsara amin'ny asam-pamonjena iantsorohan'ny Lahika ao amin'ny Fiangonana Katolika.
         </p>
       </div>
-
     </div>
-
-    <!-- Sidebar desktop -->
-    <aside class="hidden lg:block mb-0">
-      <app-about-sidebar></app-about-sidebar>
-    </aside>
-
   </div>
 </section>

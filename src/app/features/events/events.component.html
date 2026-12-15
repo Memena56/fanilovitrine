@@ -1,20 +1,36 @@
-<div id="events" class="relative isolate overflow-hidden bg-white pt-8 pb-16 sm:pt-8 sm:pb-16">
-  <div class="mx-auto max-w-7xl px-6 lg:px-8">
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-6">
-      <div *ngFor="let events of events" class="bg-[#1b2451] rounded-lg overflow-hidden flex flex-col h-full min-h-[24rem] shadow-md
-            transition duration-300 ease-in-out transform cursor-pointer
-            hover:scale-[1.02] active:scale-[1.02] focus:scale-[1.02]
-            hover:shadow-xl active:shadow-xl focus:shadow-xl" (click)="goToEventDetail(events.slug)">
-        <div class="relative">
-          <img [src]="events.photo" [alt]="events.title" class="w-full h-48 object-cover" />
+<section class="bg-lav">
+  <div class="container-x py-12 text-center md:py-16">
+    <span class="eyebrow">Lahasa</span>
+    <h1 class="h-display mt-5 text-ink">Lahasan'ny Fikambanana</h1>
+    <p class="text-lead mx-auto mt-4 max-w-2xl">Fantaro ny asa sy hetsika ataon’ny Fanilon’i Madagasikara.</p>
+  </div>
+</section>
+
+<section id="events" class="section">
+  <div class="container-x flex flex-col gap-14 md:gap-20">
+    <div *ngIf="loading" class="grid gap-8 md:grid-cols-2">
+      <div class="h-72 animate-pulse rounded-[1.75rem] bg-lav-soft"></div>
+      <div class="h-72 animate-pulse rounded-[1.75rem] bg-lav-soft"></div>
+    </div>
+
+    <div *ngFor="let event of events; let i = index" class="grid items-center gap-8 md:grid-cols-2 md:gap-12">
+      <a [routerLink]="['/lahasa', event.slug]" class="block overflow-hidden rounded-[1.75rem]"
+         [ngClass]="i % 2 === 1 ? 'md:order-2' : ''">
+        <img [src]="event.photo" [alt]="event.title" loading="lazy"
+             class="h-64 w-full transition-transform duration-500 hover:scale-105 sm:h-80"
+             [ngClass]="event.slug === 'sahafanilo' ? 'object-contain bg-lav p-6' : 'object-cover'" />
+      </a>
+      <div>
+        <div class="flex items-center gap-3">
+          <span class="icon-box"><i class="ti" [ngClass]="activityIcon(event.slug)" aria-hidden="true"></i></span>
+          <span class="text-sm font-semibold text-mute">{{ (i + 1) < 10 ? '0' + (i + 1) : i + 1 }}</span>
         </div>
-        <div class="px-4 py-3 flex-grow">
-          <h3 class="text-white text-lg font-bold leading-tight mb-2">{{ events.title }}</h3>
-          <p class="text-white text-sm line-clamp-5">
-            {{ events.introduction }}
-          </p>
-        </div>
+        <h2 class="h-section mt-4">{{ event.title }}</h2>
+        <p *ngIf="event.introduction?.trim()" class="mt-4 leading-relaxed text-mute">{{ event.introduction }}</p>
+        <a [routerLink]="['/lahasa', event.slug]" class="btn btn-outline btn-icon mt-6" [attr.aria-label]="event.title">
+          <i class="ti ti-arrow-right text-xl" aria-hidden="true"></i>
+        </a>
       </div>
     </div>
   </div>
-</div>
+</section>

@@ -5,13 +5,14 @@ import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { environment } from '../../../../environments/environment';
 import { ArticlesService, Article } from '../articles.service';
 import { AuthService } from '../../../core/auth.service';
+import { AdminShellComponent } from '../../../shared/components/admin-shell/admin-shell.component';
 import { CategoryService } from '../../categories/category.service';
 import { CategoryNode } from '../../categories/category-node.model';
 
 @Component({
   standalone: true,
   selector: 'app-articles-dashboard',
-  imports: [CommonModule, FormsModule],
+  imports: [CommonModule, FormsModule, AdminShellComponent],
   templateUrl: './articles-dashboard.component.html',
   styleUrls: ['./articles-dashboard.component.css']
 })

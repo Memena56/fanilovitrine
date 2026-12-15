@@ -1,45 +1,37 @@
-    <section class="px-4 md:px-16 py-12">
-    <h1 class="text-4xl font-bold text-center text-blue-900 mb-12">
-        {{title}}
-    </h1>
-    <p class="text-center text-gray-700 text-lg mb-8">
-        {{ introduction }}
-    </p>
-
-
-    <div *ngIf="cards?.length" class="grid grid-cols-1 md:grid-cols-2 gap-8">
-        <div
-        *ngFor="let card of cards; index as i"
-        class="flex items-start gap-4 bg-white rounded-lg shadow p-4 min-h-[300px]"
-        [class.hidden]="!showAll && i >= 4"
-        >
-        <img [src]="card.image" [alt]="card.title" class="w-20 h-20 object-contain" />
-        <div>
-            <h2 class="text-lg font-semibold text-blue-700 mb-2">{{ card.title }}</h2>
-            <p
-            class="text-gray-700 text-sm text-justify"
-            [class.line-clamp-10]="!isExpanded(i)"
-            >
-            {{ card.content }}
-            </p>
-            <button
-            *ngIf="card.content.length > 600"
-            (click)="toggleReadMore(i)"
-            class="text-blue-600 text-sm hover:underline mt-2 cursor-pointer"
-            >
-            {{ isExpanded(i) ? 'Ahena' : 'Tohiny' }}
-            </button>
-        </div>
-        </div>
+<section class="relative isolate overflow-hidden bg-ink-deep">
+  <img *ngIf="photo" [src]="photo" [alt]="title" class="absolute inset-0 -z-10 h-full w-full object-cover opacity-40" />
+  <div class="absolute inset-0 -z-10 bg-gradient-to-r from-ink-deep via-ink-deep/80 to-ink-deep/20"></div>
+  <div class="container-x py-16 text-white md:py-24">
+    <a routerLink="/lahasa" class="inline-flex items-center gap-1 text-sm text-[#CECBF6] hover:text-white"><i class="ti ti-arrow-left" aria-hidden="true"></i> Lahasa</a>
+    <h1 class="h-display mt-4 max-w-3xl">{{ title }}</h1>
+    <p *ngIf="introduction" class="mt-5 max-w-2xl text-lg leading-relaxed text-[#E4E2F7]">{{ introduction }}</p>
+    <div class="mt-6 flex flex-wrap gap-5 text-sm text-[#CECBF6]">
+      <span *ngIf="location"><i class="ti ti-map-pin" aria-hidden="true"></i> {{ location }}</span>
+      <span *ngIf="cards.length"><i class="ti ti-layout-grid" aria-hidden="true"></i> {{ cards.length }}</span>
     </div>
+  </div>
+</section>
 
-    <div class="text-center mt-8">
-        <button
-        *ngIf="!showAll"
-        (click)="showAll = true"
-        class="px-4 py-2 bg-blue-700 text-white rounded hover:bg-blue-800 cursor-pointer"
-        >
-        Hijery hafa
+<section class="section bg-lav-soft">
+  <div class="container-x">
+    <div *ngIf="cards?.length" class="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
+      <article *ngFor="let card of cards; index as i" class="card flex flex-col p-6"
+               [class.hidden]="!showAll && i >= 6">
+        <div class="flex h-24 items-center">
+          <img *ngIf="card.image" [src]="card.image" [alt]="card.title" class="max-h-24 max-w-[10rem] object-contain" loading="lazy" />
+        </div>
+        <h2 class="mt-4 text-lg font-bold">{{ card.title }}</h2>
+        <p class="mt-2 text-sm leading-relaxed text-mute whitespace-pre-line" [class.line-clamp-5]="!isExpanded(i)">{{ card.content }}</p>
+        <button *ngIf="card.content.length > 250" (click)="toggleReadMore(i)"
+                class="mt-3 inline-flex items-center gap-1 self-start text-sm font-semibold text-ink-soft hover:underline cursor-pointer">
+          {{ isExpanded(i) ? 'Ahena' : 'Tohiny' }}
+          <i class="ti" [ngClass]="isExpanded(i) ? 'ti-chevron-up' : 'ti-chevron-down'" aria-hidden="true"></i>
         </button>
+      </article>
     </div>
+
+    <div *ngIf="!showAll && cards.length > 6" class="mt-10 text-center">
+      <button (click)="showAll = true" class="btn btn-ink">Hijery hafa</button>
+    </div>
+  </div>
 </section>

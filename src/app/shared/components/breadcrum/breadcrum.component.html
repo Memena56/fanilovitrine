@@ -1,11 +1,17 @@
-<nav aria-label="breadcrumb" class="breadcrumb-modern">
-    <ol>
-        <li *ngFor="let crumb of breadcrumbs; let last = last" class="flex items-center">
-        <a *ngIf="!last" [routerLink]="crumb.url">
-            {{ crumb.label }}
-        </a>
-        <span *ngIf="last" class="active">{{ crumb.label }}</span>
-        <span *ngIf="!last" class="breadcrumb-separator">&gt;</span>
-        </li>
-    </ol>
+<!-- Identity strip: Fanilo yellow with the sampana symbols pattern -->
+<nav aria-label="breadcrumb" class="relative bg-sun overflow-hidden">
+  <div class="fanilo-pattern absolute inset-0 opacity-80" aria-hidden="true"></div>
+  <div class="container-x relative py-5 sm:py-7">
+  <ol class="flex w-fit max-w-full flex-wrap items-center gap-y-1 rounded-full bg-sun px-4 py-1.5 text-sm sm:text-[15px] font-medium text-ink shadow-[0_0_0_6px_var(--color-sun)]">
+    <li class="flex items-center">
+      <a routerLink="/" class="inline-flex items-center hover:text-ink-soft" aria-label="Fandraisana"><i class="ti ti-home text-lg" aria-hidden="true"></i></a>
+      <i class="ti ti-chevron-right mx-2 text-xs opacity-70" aria-hidden="true"></i>
+    </li>
+    <li *ngFor="let crumb of breadcrumbs; let last = last" class="flex items-center">
+      <a *ngIf="!last" [routerLink]="crumb.url" class="underline-offset-4 hover:underline">{{ crumb.label }}</a>
+      <span *ngIf="last" class="font-bold">{{ crumb.label }}</span>
+      <i *ngIf="!last" class="ti ti-chevron-right mx-2 text-xs opacity-70" aria-hidden="true"></i>
+    </li>
+  </ol>
+  </div>
 </nav>

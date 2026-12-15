@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="mg">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fanilo – mockups vaovao</title>
+<link href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css">
+<style>
+:root{--ink:#2A255E;--ink2:#21205a;--y:#FFD600;--lav:#EEEDFE;--lav2:#F6F5FD;--line:#E6E4F5;--mut:#5b5880}
+*{box-sizing:border-box}
+body{margin:0;background:#E9E8F1;font-family:'Albert Sans',sans-serif;color:var(--ink)}
+.toc{position:sticky;top:0;z-index:10;background:#fff;border-bottom:1px solid var(--line);padding:10px 24px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:13px}
+.toc b{margin-right:8px}.toc a{color:var(--ink);text-decoration:none;padding:4px 10px;border-radius:99px;background:var(--lav2)}
+.toc .lg{margin-left:auto;color:var(--mut)}.toc .lg span{border-bottom:2px dotted #e0a800}
+.lab{max-width:1200px;margin:40px auto 10px;font-size:13px;color:var(--mut);display:flex;gap:10px;align-items:center}
+.lab code{background:#fff;padding:2px 8px;border-radius:6px;color:var(--ink)}
+.frame{max-width:1200px;margin:0 auto;background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 10px 40px rgba(42,37,94,.12)}
+.w{max-width:1100px;margin:0 auto;padding:0 40px}
+a{color:inherit}
+.nt{border-bottom:2px dotted #e0a800}
+.pill{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:12px 22px;font-size:15px;font-weight:600;text-decoration:none;border:0;cursor:pointer;font-family:inherit}
+.p-ink{background:var(--ink);color:#fff}.p-y{background:var(--y);color:var(--ink)}.p-o{background:#fff;color:var(--ink);border:1.5px solid var(--line)}
+.sm{padding:7px 14px;font-size:13px}
+.eb{display:inline-block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;font-weight:600;color:var(--ink);background:var(--y);padding:4px 12px;border-radius:99px}
+.eb.l{background:var(--lav);color:#3b3795}
+h1,h2,h3{margin:0;font-weight:700;letter-spacing:-.01em}
+.h1{font-size:54px;line-height:1.05}.h2{font-size:38px;line-height:1.1}.h3{font-size:20px;line-height:1.25}
+.m{color:var(--mut);line-height:1.65;font-size:16px;margin:0}
+.sec{padding:72px 0}.lav{background:var(--lav)}.lav2{background:var(--lav2)}
+.card{background:#fff;border:1px solid var(--line);border-radius:20px;overflow:hidden}
+.img{width:100%;display:block;object-fit:cover}
+.clamp2{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.clamp3{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.clamp4{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.ic{width:44px;height:44px;border-radius:14px;background:var(--lav);display:flex;align-items:center;justify-content:center;color:var(--ink);font-size:22px;flex:none}
+.grid{display:grid;gap:24px}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:8px 16px;border-radius:99px;border:1.5px solid var(--line);font-size:14px;font-weight:500;background:#fff}
+.chip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.tag{font-size:12px;font-weight:600;color:#3b3795;background:var(--lav);padding:3px 10px;border-radius:99px;display:inline-block}
+.hdr{display:flex;align-items:center;justify-content:space-between;padding:16px 40px;background:#fff;border-bottom:1px solid var(--line)}
+.hdr nav a{margin:0 14px;text-decoration:none;font-weight:500;font-size:15px}
+.hdr nav a.on{color:#3b3795;box-shadow:inset 0 -2px 0 var(--y)}
+.crumb{font-size:13px;color:var(--mut)}.crumb i{font-size:12px;margin:0 6px}
+.ftr{background:var(--ink2);color:#CECBF6;padding:48px 40px 24px}
+.ftr a{text-decoration:none;color:#fff}
+.inp{width:100%;border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;font:inherit;font-size:15px;color:var(--ink);background:#fff}
+label.f{display:block;font-size:14px;font-weight:600;margin:0 0 6px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--mut);font-weight:600;padding:12px 16px;border-bottom:1px solid var(--line)}
+td{padding:14px 16px;border-bottom:1px solid var(--line);vertical-align:middle}
+.skel{height:10px;border-radius:6px;background:#ECEBF5;display:block}
+</style>
+</head>
+<body>
+
+<div class="toc"><b>Fanilo · mockups</b>
+<a href="#home">Fandraisana</a><a href="#about">Mombamomba</a><a href="#tantara">Tantara</a><a href="#mpitondra">Mpitondra</a><a href="#rafitra">Rafitra</a><a href="#lahasa">Lahasa</a><a href="#lahasa-d">Lahasa (antsipiriany)</a><a href="#vaovao">Vaovao</a><a href="#vaovao-d">Vaovao (antsipiriany)</a><a href="#shop">Shop</a><a href="#shop-d">Shop (vokatra)</a><a href="#ivo">Ivotoerana</a><a href="#login">Login</a><a href="#dash-news">Dashboard vaovao</a><a href="#dash-shop">Dashboard shop</a><a href="#dash-ivo">Dashboard Ivotoerana</a>
+<span class="lg">Texts and photos come only from the frontend code and the backend API</span></div>
+
+<!-- ============ HOME ============ -->
+<div class="lab" id="home"><b>1 · Home</b><code>/</code> texts from home.component.html + /api/news/latest + /api/events</div>
+<div class="frame">
+ <div data-hdr=""></div>
+ <section class="lav" style="padding:64px 0 80px">
+  <div class="w grid" style="grid-template-columns:1.05fr 1fr;gap:56px;align-items:center">
+   <div>
+    <span class="eb">Fanilon'I Madagasikara</span>
+    <h1 class="h1" style="margin:20px 0 18px">Iza moa izahay?</h1>
+    <p class="m" style="font-size:19px;max-width:480px">Ny Fanilon'I Madagasikara dia Fikambanam-panabeazana ho an'ny zazavavy katôlika, mampihatra ny foto-kevitra skotisma araka ny namoronan'i Baden Powell azy.</p>
+    <div style="display:flex;gap:12px;margin-top:30px"><a class="pill p-ink">Momba ny Fanilo <i class="ti ti-arrow-right"></i></a><a class="pill p-y">Lahasa</a></div>
+   </div>
+   <div style="position:relative">
+    <img class="img" src="https://fanilonimadagasikara.mg/assets/header.webp" style="height:420px;border-radius:28px">
+    <div class="card" style="position:absolute;left:-28px;bottom:-28px;padding:18px 22px;display:flex;gap:28px;border-radius:18px;box-shadow:0 12px 30px rgba(42,37,94,.15)">
+     <div><div style="font-size:30px;font-weight:700">40,000</div><div class="m" style="font-size:14px">Mpikambana</div></div>
+     <div style="border-left:1px solid var(--line);padding-left:28px"><div style="font-size:30px;font-weight:700">22</div><div class="m" style="font-size:14px">Diosezy</div></div>
+    </div>
+   </div>
+  </div>
+ </section>
+ <section style="padding:44px 0;border-bottom:1px solid var(--line)">
+  <div class="w" style="text-align:center"><div class="m" style="font-size:13px;text-transform:uppercase;letter-spacing:.1em;margin-bottom:22px">Traikefa Mampitombo Talenta</div>
+   <div style="display:flex;justify-content:space-between;align-items:center;gap:20px">
+    <img src="https://res.cloudinary.com/daouxsiw3/image/upload/v1761050717/FBM_15cm_dpxvkz.png" style="height:56px">
+    <img src="https://res.cloudinary.com/daouxsiw3/image/upload/v1761050717/ACC_emqh6a.png" style="height:56px">
+    <img src="https://res.cloudinary.com/daouxsiw3/image/upload/v1761050717/GLACC_digt0r.png" style="height:56px">
+    <img src="https://res.cloudinary.com/daouxsiw3/image/upload/v1761050718/GPN_15cm_p23esx.png" style="height:56px">
+    <img src="https://res.cloudinary.com/daouxsiw3/image/upload/v1761050717/MHM_15cm_jenopx.png" style="height:56px">
+    <img src="https://res.cloudinary.com/daouxsiw3/image/upload/v1761050719/PTTC_15cm_tgy9vz.png" style="height:56px">
+    <img src="https://res.cloudinary.com/daouxsiw3/image/upload/v1761050718/STV_15cm_byjfb5.png" style="height:56px">
+    <img src="https://res.cloudinary.com/daouxsiw3/image/upload/v1761050718/SS_15cm_cqo0dy.png" style="height:56px">
+    <img src="https://res.cloudinary.com/daouxsiw3/image/upload/v1761050717/YUNGA_f87gj1.jpg" style="height:56px">
+   </div></div>
+ </section>
+ <section class="sec">
+  <div class="w">
+   <div style="display:flex;justify-content:space-between;align-items:end;margin-bottom:32px"><div><span class="eb l">Vaovao</span><h2 class="h2" style="margin-top:14px">Vaovao</h2></div><a class="pill p-o">Vaovao rehetra <i class="ti ti-arrow-right"></i></a></div>
+   <div class="grid" style="grid-template-columns:1.25fr 1fr;gap:28px">
+    <div class="card" style="border:0;border-radius:24px;position:relative">
+     <img class="img" src="https://res.cloudinary.com/daouxsiw3/image/upload/v1793911084/fanilovitrine/files-1793911083486.jpg" style="height:440px">
+     <div style="position:absolute;inset:auto 0 0 0;padding:28px;background:linear-gradient(transparent,rgba(33,32,90,.92));color:#fff">
+      <span class="tag" style="background:var(--y);color:var(--ink)">Fifandraisana</span>
+      <h3 style="font-size:28px;margin:10px 0 6px">FORUM MONDIAL AMGE</h3>
+      <p style="margin:0;opacity:.85">Fanilon'I Madagasikara nandray anjara tamin'ny Forum Mondial AMGE 2026</p></div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:18px">
+     <a style="display:flex;gap:16px;text-decoration:none" class="card" ><img class="img" src="https://res.cloudinary.com/daouxsiw3/image/upload/v1793912254/fanilovitrine/files-1793912253061.jpg" style="width:150px;height:128px"><div style="padding:14px 16px 14px 0"><span class="tag">Iombonana</span><div style="font-weight:600;margin:8px 0 4px" class="clamp2">Famindram-pitantanana teo anivon'ny Fanilon'I Madagasikara</div><p class="m clamp2" style="font-size:14px">Tontosa soa aman-tsara ny famindram-pitantanana teo anivon'ny Fanilon'I Madagasikara</p></div></a>
+     <a style="display:flex;gap:16px;text-decoration:none" class="card"><img class="img" src="https://res.cloudinary.com/daouxsiw3/image/upload/v1793913307/fanilovitrine/files-1793913304743.jpg" style="width:150px;height:128px"><div style="padding:14px 16px 14px 0"><span class="tag">Fanabeazana</span><div style="font-weight:600;margin:8px 0 4px" class="clamp2">United Nations Framework on Climate Change (UNFCCC/CNUCC)</div><p class="m clamp2" style="font-size:14px">Mitondra ny feon'ny tovovavy sy ny tanora eny amin'ny sehatra iraisam-pirenena</p></div></a>
+     <a style="display:flex;gap:16px;text-decoration:none" class="card"><img class="img" src="https://res.cloudinary.com/daouxsiw3/image/upload/v1794673660/fanilovitrine/files-1794673656410.jpg" style="width:150px;height:128px"><div style="padding:14px 16px 14px 0"><span class="tag">Fanabeazana</span><div style="font-weight:600;margin:8px 0 4px" class="clamp2">Forum Nasionaly FIMO: Fivorian'ny solontenan'ny FIMO manerana an'i Madagasikara</div><p class="m clamp2" style="font-size:14px">Nivory tao Ambolokandrina ny FIMO avy amin’ny diosezy rehetra mba hamolavola ny tolo-pibeazana ho an’ny ho avy.</p></div></a>
+    </div>
+   </div>
+  </div>
+ </section>
+ <section class="sec lav2">
+  <div class="w">
+   <div style="text-align:center;margin-bottom:36px"><span class="eb l">Lahasa</span><h2 class="h2" style="margin-top:14px">Ny ataonay</h2></div>
+   <div class="grid" style="grid-template-columns:repeat(3,1fr)">
+    <div class="card"><img class="img" src="https://i.postimg.cc/c4wCpKmj/IMG-20250126-113215-242.jpg" style="height:190px"><div style="padding:20px;display:flex;gap:14px;align-items:center"><div class="ic"><i class="ti ti-school"></i></div><h3 class="h3">Fiofanana</h3><i class="ti ti-arrow-up-right" style="margin-left:auto;font-size:20px"></i></div></div>
+    <div class="card"><img class="img" src="https://i.postimg.cc/Jz80M1Yh/IMG-20240127-141213.jpg" style="height:190px"><div style="padding:20px"><div style="display:flex;gap:14px;align-items:center"><div class="ic"><i class="ti ti-world"></i></div><h3 class="h3">Hetsika sy Fifanakalozana iraisam-pirenena</h3></div><p class="m clamp2" style="font-size:14px;margin-top:10px">Ireto avy ireo hetsika sy fifanakalozana iraisam-pirenena andraisan'ny Fanilon'I Madagasikara anjara</p></div></div>
+    <div class="card"><img class="img" src="https://i.postimg.cc/59H6mKFf/Surf-Smart-Family.jpg" style="height:190px"><div style="padding:20px;display:flex;gap:14px;align-items:center"><div class="ic"><i class="ti ti-tent"></i></div><h3 class="h3">Lasy sy An-tsaha</h3><i class="ti ti-arrow-up-right" style="margin-left:auto;font-size:20px"></i></div></div>
+    <div class="card" style="grid-column:span 1"><img class="img" src="https://res.cloudinary.com/daouxsiw3/image/upload/v1759486822/Autocollant_Sahafanilo_4x_vkzgoe.png" style="height:190px;object-fit:contain;background:var(--lav)"><div style="padding:20px"><div style="display:flex;gap:14px;align-items:center"><div class="ic"><i class="ti ti-plant-2"></i></div><h3 class="h3">Sahafanilo</h3></div><p class="m clamp3" style="font-size:14px;margin-top:10px">Manana toerana iray antsoina hoe SAHAFANILO any amin’ny lalana mandeha Sadabe Antananarivo izahay izay entinay hampivoarana ny mpikambana sy ny mpiara-belona monina eny Ambanivohitra.</p></div></div>
+    <div class="card" style="grid-column:span 2;display:grid;grid-template-columns:1fr 1fr"><img class="img" src="https://res.cloudinary.com/daouxsiw3/image/upload/v1759491780/FBM_jcdkei.jpg" style="height:100%;min-height:300px"><div style="padding:28px;display:flex;flex-direction:column;justify-content:center"><div class="ic"><i class="ti ti-sparkles"></i></div><h3 class="h3" style="font-size:24px;margin:14px 0 8px">Traikefa Mampitombo Talenta</h3><p class="m clamp4" style="font-size:15px">Manatanteraka fandaharam-panabeazana manokana iarahana amin’ireo skotisma zazavavy maneran-tany izay tantanan’ny AMGE (Association Mondiale des Guides et des Eclaireuses) sy fiaraha-miasa amin’ireo mpiara-miombon'antoka samihafa.</p></div></div>
+   </div>
+  </div>
+ </section>
+ <section class="sec">
+  <div class="w"><div style="background:var(--ink);border-radius:28px;overflow:hidden;display:grid;grid-template-columns:1.3fr 1fr">
+   <div style="padding:48px;color:#fff"><i class="ti ti-shield-heart" style="font-size:36px;color:var(--y)"></i><h2 class="h2" style="margin:14px 0 14px;color:#fff">Ivotoeran'ny Maherifo</h2><p style="color:#CECBF6;line-height:1.65;margin:0 0 26px">Ivotoerana iray ahafahan'ny Fanilo sy ireo mpiara-miasa, mpiara-miombon'antoka, ray aman-dreny ary Fiarahamonina, mitady fihainoana rehefa ilaina izany; mampahafantatra na mitoroka izay zava-mitranga any aminy manoloana ireo tsy rariny, tsindry hazo lena ary herisetra isan-karazany.</p><a class="pill p-y">Ivotoeran'ny Mahery fo <i class="ti ti-arrow-right"></i></a></div>
+   <img class="img" src="https://fanilonimadagasikara.mg/assets/ivotoerana.jpg" style="height:100%">
+  </div></div>
+ </section>
+ <div data-ftr></div>
+</div>
+
+<!-- ============ ABOUT HUB ============ -->
+<div class="lab" id="about"><b>2 · About hub</b><code>/mombamomba</code> texts and images from about.component.html</div>
+<div class="frame">
+ <div data-hdr="mombamomba"></div>
+ <section class="lav" style="padding:56px 0">
+  <div class="w"><div class="crumb">Fandraisana <i class="ti ti-chevron-right"></i> Momba ny Fanilo</div>
+   <h1 class="h1" style="margin:18px 0 14px">Momba ny Fanilo</h1>
+   <p class="m" style="font-size:19px;max-width:620px">Ny Fanilon'I Madagasikara dia Fikambanam-panabeazana ho an'ny zazavavy katôlika, mampihatra ny foto-kevitra skotisma araka ny namoronan'i Baden Powell azy.</p></div>
+ </section>
+ <section class="sec">
+  <div class="w grid" style="grid-template-columns:repeat(3,1fr)">
+   <div class="card"><img class="img" src="https://res.cloudinary.com/daouxsiw3/image/upload/v1760794153/3c1cfaa5-ad44-484f-918e-8a6473df5559_p89zcn.png" style="height:200px"><div style="padding:22px"><div style="display:flex;gap:12px;align-items:center;margin-bottom:10px"><div class="ic"><i class="ti ti-history"></i></div><h3 class="h3">Tantaran'ny fikambanana</h3></div><p class="m" style="font-size:15px">Fantaro ny niandohana sy ny tantaran'ny Fanilon'I Madagasikara.</p></div></div>
+   <div class="card"><img class="img" src="https://res.cloudinary.com/daouxsiw3/image/upload/v1760788835/IMG_4197_rn0iku.jpg" style="height:200px"><div style="padding:22px"><div style="display:flex;gap:12px;align-items:center;margin-bottom:10px"><div class="ic"><i class="ti ti-users"></i></div><h3 class="h3">Aomonie sy Filoha Iombonana nifandimby</h3></div><p class="m" style="font-size:15px">Hijery ireo Pretra Aomonie sy Filoha Iombonana nifandimby tato amin'ny Fanilon'I Madagasikara.</p></div></div>
+   <div class="card"><img class="img" src="https://res.cloudinary.com/daouxsiw3/image/upload/v1759500577/215_1359_t7dznk.jpg" style="height:200px"><div style="padding:22px"><div style="display:flex;gap:12px;align-items:center;margin-bottom:10px"><div class="ic"><i class="ti ti-flame"></i></div><h3 class="h3">Lovam-panahin'ny Fikambanana</h3></div><p class="m" style="font-size:15px">Mianara momba ny aim-panahin'ny Fikambanana, ny asa sy ezaka ilozohany sy ny mampiavaka azy manokana.</p></div></div>
+   <div class="card"><img class="img" src="https://res.cloudinary.com/daouxsiw3/image/upload/v1760789570/Organigramme_j2hyjt.png" style="height:200px;object-fit:contain;background:var(--lav2)"><div style="padding:22px"><div style="display:flex;gap:12px;align-items:center;margin-bottom:10px"><div class="ic"><i class="ti ti-sitemap"></i></div><h3 class="h3">Rafitra sy Mpikambana</h3></div><p class="m" style="font-size:15px">Jereo ny rafitry ny fikambanana sy ireo mpikambana beazina ao.</p></div></div>
+   <div class="card"><img class="img" src="https://res.cloudinary.com/daouxsiw3/image/upload/v1760792859/Andohalo-Cathedral-in-Antananarivo-Madagascar_osl9t7.webp" style="height:200px"><div style="padding:22px"><div style="display:flex;gap:12px;align-items:center;margin-bottom:10px"><div class="ic"><i class="ti ti-map-pin"></i></div><h3 class="h3">Diosezy misy Fanilon'i Madagasikara</h3></div><p class="m" style="font-size:15px">Fantaro ireo diosezy samihafa misy Fanilo manerana an’i Madagasikara.</p></div></div>
+   <div class="card"><img class="img" src="https://res.cloudinary.com/daouxsiw3/image/upload/v1759500726/IMG_0174_-_Copie_zl9uzv.jpg" style="height:200px"><div style="padding:22px"><div style="display:flex;gap:12px;align-items:center;margin-bottom:10px"><div class="ic"><i class="ti ti-briefcase"></i></div><h3 class="h3">Lahasan'ny Fikambanana</h3></div><p class="m" style="font-size:15px">Fantaro ny asa sy hetsika ataon’ny Fanilon’i Madagasikara.</p></div></div>
+  </div>
+ </section>
+ <div data-ftr></div>
+</div>
+
+<!-- ============ TANTARA ============ -->
+<div class="lab" id="tantara"><b>3 · About sub-page layout</b><code>/mombamomba/tantara</code> about-history.component.html (the same layout works for aim-panahy and diosezy)</div>
+<div class="frame">
+ <div data-hdr="mombamomba"></div>
+ <section class="lav" style="padding:44px 0">
+  <div class="w"><div class="crumb">Fandraisana <i class="ti ti-chevron-right"></i> Momba ny Fanilo <i class="ti ti-chevron-right"></i> Tantaran'ny Fikambanana</div><h1 class="h1" style="font-size:44px;margin-top:14px">Tantaran'ny Fikambanana</h1></div>
+ </section>
+ <section class="sec" style="padding-top:48px">
+  <div class="w grid" style="grid-template-columns:250px 1fr;gap:48px;align-items:start">
+   <aside style="position:sticky;top:60px">
+    <div class="m" style="font-size:12px;text-transform:uppercase;letter-spacing:.08em;margin-bottom:12px">Ato amin'ity fizaràna ity</div>
+    <div style="display:flex;flex-direction:column;gap:4px;font-size:15px">
+     <a style="padding:10px 14px;border-radius:12px;background:var(--ink);color:#fff;text-decoration:none"><i class="ti ti-history"></i> Tantaran'ny Fikambanana</a>
+     <a style="padding:10px 14px;text-decoration:none"><i class="ti ti-users"></i> Aomonie sy Filoha Iombonana nifandimby</a>
+     <a style="padding:10px 14px;text-decoration:none"><i class="ti ti-flame"></i> Lovam-panahin'ny Fikambanana</a>
+     <a style="padding:10px 14px;text-decoration:none"><i class="ti ti-sitemap"></i> Rafitra sy Mpikambana</a>
+     <a style="padding:10px 14px;text-decoration:none"><i class="ti ti-map-pin"></i> Diosezy misy Fanilon'i Madagasikara</a>
+     <a style="padding:10px 14px;text-decoration:none"><i class="ti ti-briefcase"></i> Lahasan'ny Fikambanana</a>
+    </div>
+   </aside>
+   <div>
+    <div class="grid" style="grid-template-columns:1fr 1fr;gap:18px;margin-bottom:40px">
+     <div class="card" style="padding:22px;background:var(--lav2)"><div class="m" style="font-size:13px">1942 – 1960</div><div style="font-size:22px;font-weight:700;margin-top:4px">Guide de France</div></div>
+     <div class="card" style="padding:22px;background:var(--y);border:0"><div style="font-size:13px">Nanomboka 1960 ka hatramin’izao</div><div style="font-size:22px;font-weight:700;margin-top:4px">Fanilon’i Madagasikara</div></div>
+    </div>
+    <h2 class="h3" style="font-size:26px;margin-bottom:20px">Ny fotoana sy taona niorenan'ny Skotisma</h2>
+    <div style="border-left:3px solid var(--y);padding-left:26px;display:flex;flex-direction:column;gap:24px;margin-bottom:44px">
+     <div><span class="tag">1907</span><p class="m" style="margin-top:6px">Ny 25 Jolay – 09 Aogositra 1907 no nisian’ilay lasy voalohany tao amin’ilay nosy kely atao hoe “Bronwsee” tany Angletera, teraka teo ny SKOTISMA ho an’ny zazalahy.</p></div>
+     <div><span class="tag">1909 – 1910</span><p class="m" style="margin-top:6px">Tamin’ny “Lasy Rallye” iraisam-pirenena voalohany ny taona 1909 no nisy ireo zazavavy tonga nanatrika izany, ka teraka ny taona 1910 ny SKOTISMA ho an’ny zazavavy.</p></div>
+     <div><span class="tag">4 Febroary 1942</span><p class="m" style="margin-top:6px">Niorina tamin’ny 04 Febroary 1942 ary “Guide de France” no anarana nentiny tamin’izany, rehefa nahazo fahaleovantena anefa isika tamin’ny 1960 dia lasa hoe: ”FANILON’I MADAGASIKARA” (FIM).</p></div>
+     <div><span class="tag">29 Novambra 1957</span><p class="m" style="margin-top:6px">Neken’ny fanapahan-kevitrin’ ny "Fivoriam-ben'ny Evekan'i Madagasikara” tamin'ny 29 Novambra 1957 ny ikatrohan’ny Fikambanana FIM, noho ny fomba fanabeazany mifanaraka tsara amin'ny asam-pamonjena iantsorohan'ny Lahika ao amin'ny Fiangonana Katolika.</p></div>
+     <div><span class="tag">03 Oktobra 1960</span><p class="m" style="margin-top:6px">Ny Fanilon'I Madagasikara dia mijoro manerana an’i Madagasikara, fehezin’ny hitsivolan-dalana laharana 60.133 tamin’ny 03 Oktobra 1960.</p></div>
+    </div>
+    <h2 class="h3" style="font-size:26px;margin-bottom:20px">Ny mpanorina sy ny momba azy</h2>
+    <div class="card" style="display:grid;grid-template-columns:240px 1fr">
+     <img class="img" src="https://res.cloudinary.com/daouxsiw3/image/upload/v1757655442/Olave-Baden-Powell_k8m9cr.jpg" style="height:100%;min-height:280px">
+     <div style="padding:26px"><h3 class="h3" style="font-size:22px">Olave Baden-Powell</h3><div class="m" style="font-size:14px;margin:4px 0 12px">Teraka: 22 Febroary 1889 – Nodimandry: 25 Jona 1977</div><p class="m" style="font-size:15px">Rehefa natao mariazy tamin’i Olave Saint Claire SOAMES i Baden-Powell ny 30 Oktobra 1912 dia io vadiny io indray no nitantana ny Fikambanana ny Skotisma zazavavy nanomboka tamin’ny taona 1912.</p></div>
+    </div>
+   </div>
+  </div>
+ </section>
+ <div data-ftr></div>
+</div>
+
+<!-- ============ MPITONDRA ============ -->
+<div class="lab" id="mpitondra"><b>4 · Leaders</b><code>/mombamomba/mpitondra</code> from /api/gouvernance</div>
+<div class="frame">
+ <div data-hdr="mombamomba"></div>
+ <section class="lav" style="padding:44px 0">
+  <div class="w"><div class="crumb">Fandraisana <i class="ti ti-chevron-right"></i> Momba ny Fanilo <i class="ti ti-chevron-right"></i> Aomonie sy Filoha Iombonana nifandimby</div><h1 class="h1" style="font-size:44px;margin-top:14px">Aomonie sy Filoha Iombonana nifandimby</h1>
+  <div style="display:flex;gap:8px;margin-top:22px"><span class="chip on">Filoha Iombonana</span><span class="chip">Aomonie</span></div></div>
+ </section>
+ <section class="sec" style="padding-top:48px">
+  <div class="w">
+   <div class="card" style="display:grid;grid-template-columns:300px 1fr;margin-bottom:36px;border-radius:24px">
+    <img class="img" src="https://res.cloudinary.com/daouxsiw3/image/upload/v1757936074/FI_m3qhup.jpg" style="height:320px">
+    <div style="padding:36px;display:flex;flex-direction:column;justify-content:center"><span class="eb" style="align-self:flex-start">2018 – 2026</span><h2 class="h2" style="font-size:30px;margin:14px 0 6px">RASELIARILALANIRINA Ratsimbason Eugénie</h2><div class="m">Filoha Iombonana</div></div>
+   </div>
+   <div class="grid" style="grid-template-columns:repeat(5,1fr);gap:18px" id="leaders"></div>
+  </div>
+ </section>
+ <div data-ftr></div>
+</div>
+
+<!-- ============ RAFITRA ============ -->
+<div class="lab" id="rafitra"><b>5 · Structure</b><code>/mombamomba/rafitra</code> about-structure.component.html</div>
+<div class="frame">
+ <div data-hdr="mombamomba"></div>
+ <section class="lav" style="padding:44px 0">
+  <div class="w"><div class="crumb">Fandraisana <i class="ti ti-chevron-right"></i> Momba ny Fanilo <i class="ti ti-chevron-right"></i> Rafitra sy Mpikambana</div><h1 class="h1" style="font-size:44px;margin-top:14px">Rafitra sy Mpikambana ato amin'ny Fikambanana</h1></div>
+ </section>
+ <section class="sec" style="padding-top:48px">
+  <div class="w">
+   <div class="grid" style="grid-template-columns:1.3fr 1fr;gap:32px;align-items:center;margin-bottom:56px">
+    <img src="https://fanilonimadagasikara.mg/assets/Organigramme.png" class="img card" style="padding:16px;object-fit:contain;height:340px">
+    <div style="display:flex;flex-direction:column;gap:12px">
+     <div class="card" style="padding:16px 18px"><b>FINA</b> <span class="m">: Filan-kevitra Nasionaly</span></div>
+     <div class="card" style="padding:16px 18px"><b>FI</b> <span class="m">: Filoha Iombonana</span></div>
+     <div class="card" style="padding:16px 18px"><b>FIVMA</b> <span class="m">: Fivondronana Mahaleotena</span></div>
+     <div class="card" style="padding:16px 18px"><b>TAFIKA</b> <span class="m">: Faribolana – Andiantantely – Andiankintana – Donak’afo</span></div>
+    </div>
+   </div>
+   <span class="eb l">Momba ny Mpikambana</span>
+   <h2 class="h2" style="margin:14px 0 8px">Mpanabe – Beazina – Mpanohana</h2>
+   <p class="m" style="margin-bottom:28px">Misy sampam-panabeazana 4 :</p>
+   <div class="grid" style="grid-template-columns:repeat(4,1fr);gap:18px">
+    <div style="border-radius:22px;padding:24px;background:#FFF4B3"><div style="width:46px;height:46px;border-radius:50%;background:#FFD600"></div><div style="font-weight:700;font-size:19px;margin-top:16px">Sampana Mavo</div><div style="font-size:13px;letter-spacing:.06em">HANITRINIALA</div><div style="font-size:28px;font-weight:700;margin-top:18px">6 – 9 <span style="font-size:15px;font-weight:500">taona</span></div></div>
+    <div style="border-radius:22px;padding:24px;background:#DDF1D2"><div style="width:46px;height:46px;border-radius:50%;background:#3B8C2A"></div><div style="font-weight:700;font-size:19px;margin-top:16px">Sampana Maitso</div><div style="font-size:13px;letter-spacing:.06em">TANTELIALA</div><div style="font-size:28px;font-weight:700;margin-top:18px">10 – 13 <span style="font-size:15px;font-weight:500">taona</span></div></div>
+    <div style="border-radius:22px;padding:24px;background:#FBDADA"><div style="width:46px;height:46px;border-radius:50%;background:#E05555"></div><div style="font-weight:700;font-size:19px;margin-top:16px">Sampana Mena Zandriny</div><div style="font-size:13px;letter-spacing:.06em">VAHINDANITRA</div><div style="font-size:28px;font-weight:700;margin-top:18px">14 – 16 <span style="font-size:15px;font-weight:500">taona</span></div></div>
+    <div style="border-radius:22px;padding:24px;background:#F6C4C4"><div style="width:46px;height:46px;border-radius:50%;background:#A32D2D"></div><div style="font-weight:700;font-size:19px;margin-top:16px">Sampana Mena Zokiny</div><div style="font-size:13px;letter-spacing:.06em">AFO</div><div style="font-size:28px;font-weight:700;margin-top:18px">17 – 22 <span style="font-size:15px;font-weight:500">taona</span></div></div>
+   </div>
+   <div class="grid" style="grid-template-columns:repeat(3,1fr);gap:18px;margin-top:18px">
+    <div class="card" style="padding:22px"><div class="ic"><i class="ti ti-heart-handshake"></i></div><div style="font-weight:700;margin:12px 0 6px">Sampana Ranovelona</div><p class="m" style="font-size:14px">Ho an’ireo zazavavy sy tovovavy tra-pahasembanana ara-tsaina</p></div>
+    <div class="card" style="padding:22px"><div class="ic"><i class="ti ti-users-group"></i></div><div style="font-weight:700;margin:12px 0 6px">Fanilo Tranainy (FATRA)</div><p class="m clamp3" style="font-size:14px">Ireo tranainy izay nandalo tao amin'ny fikambanana, tsy mikatroka intsony nefa kosa mivondrona iray araka ny fitsipika manokana ho an'ny tranainy izay nankatoavin'ny Fivoriambe tamin’ ny taona 2022 tany Mahajanga.</p></div>
+    <div class="card" style="padding:22px"><div class="ic"><i class="ti ti-hand-love-you"></i></div><div style="font-weight:700;margin:12px 0 6px">Mpanohana (VONA IRAY)</div><p class="m clamp3" style="font-size:14px">Ahitana ireo Ray aman-drenin’ny mpikambana, mpanao soa, sy ireo Fanilo tranainy, manao asa soa na asa fanohanana ny Fikambanana izy ireo.</p></div>
+   </div>
+  </div>
+ </section>
+ <div data-ftr></div>
+</div>
+
+<!-- ============ LAHASA ============ -->
+<div class="lab" id="lahasa"><b>6 · Activities</b><code>/lahasa</code> from /api/events</div>
+<div class="frame">
+ <div data-hdr="lahasa"></div>
+ <section class="lav" style="padding:56px 0;text-align:center">
+  <div class="w"><span class="eb">Lahasa</span><h1 class="h1" style="margin:18px 0 0">Lahasan'ny Fikambanana</h1><p class="m" style="font-size:18px;margin-top:14px">Fantaro ny asa sy hetsika ataon’ny Fanilon’i Madagasikara.</p></div>
+ </section>
+ <section class="sec">
+  <div class="w" style="display:flex;flex-direction:column;gap:56px" id="lahasaRows"></div>
+ </section>
+ <div data-ftr></div>
+</div>
+
+<!-- ============ LAHASA DETAIL ============ -->
+<div class="lab" id="lahasa-d"><b>7 · Activity detail</b><code>/lahasa/traikefa-mampitombo-talenta</code> from /api/events/:slug (content cards)</div>
+<div class="frame">
+ <div data-hdr="lahasa"></div>
+ <section style="position:relative;height:380px">
+  <img class="img" src="https://res.cloudinary.com/daouxsiw3/image/upload/v1759491780/FBM_jcdkei.jpg" style="height:380px">
+  <div style="position:absolute;inset:0;background:linear-gradient(90deg,rgba(33,32,90,.9),rgba(33,32,90,.2))"></div>
+  <div class="w" style="position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;color:#fff">
+   <div class="crumb" style="color:#CECBF6">Lahasa <i class="ti ti-chevron-right"></i> Traikefa Mampitombo Talenta</div>
+   <h1 class="h1" style="margin:16px 0 14px;max-width:640px">Traikefa Mampitombo Talenta</h1>
+   <p style="max-width:620px;line-height:1.6;color:#E4E2F7;margin:0">Manatanteraka fandaharam-panabeazana manokana iarahana amin’ireo skotisma zazavavy maneran-tany izay tantanan’ny AMGE (Association Mondiale des Guides et des Eclaireuses) sy fiaraha-miasa amin’ireo mpiara-miombon'antoka samihafa.</p>
+   <div style="display:flex;gap:18px;margin-top:20px;font-size:14px;color:#CECBF6"><span><i class="ti ti-map-pin"></i> Antananarivo</span><span><i class="ti ti-layout-grid"></i> 10</span></div>
+  </div>
+ </section>
+ <section class="sec lav2">
+  <div class="w grid" style="grid-template-columns:repeat(3,1fr)" id="traikefa"></div>
+ </section>
+ <div data-ftr></div>
+</div>
+
+<!-- ============ VAOVAO ============ -->
+<div class="lab" id="vaovao"><b>8 · News</b><code>/vaovao</code> from /api/news?page=1&amp;limit=… (filters = the 6 categories)</div>
+<div class="frame">
+ <div data-hdr="vaovao"></div>
+ <section class="lav" style="padding:56px 0 40px">
+  <div class="w"><span class="eb">Vaovao</span><h1 class="h1" style="margin:18px 0 26px">Vaovao</h1>
+   <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><span class="m" style="font-size:14px;margin-right:6px"><i class="ti ti-filter"></i> Sivana</span><span class="chip on">Fanabeazana</span><span class="chip">Fampivoarana</span><span class="chip">Fifandraisana</span><span class="chip">Fiofanana</span><span class="chip">Fitantanana</span><span class="chip">Iombonana</span><span style="margin-left:auto;font-size:14px;text-decoration:underline">Fafàna ny sivana</span></div></div>
+ </section>
+ <section class="sec" style="padding-top:44px">
+  <div class="w">
+   <div class="card" style="display:grid;grid-template-columns:1.3fr 1fr;border-radius:26px;margin-bottom:36px">
+    <img class="img" src="https://res.cloudinary.com/daouxsiw3/image/upload/v1793911084/fanilovitrine/files-1793911083486.jpg" style="height:380px">
+    <div style="padding:40px;display:flex;flex-direction:column;justify-content:center"><div style="display:flex;gap:10px;align-items:center"><span class="tag">Fifandraisana</span><span class="m" style="font-size:14px"><i class="ti ti-calendar"></i> 28/10/2026</span></div><h2 class="h2" style="font-size:32px;margin:14px 0 12px">FORUM MONDIAL AMGE</h2><p class="m">Fanilon'I Madagasikara nandray anjara tamin'ny Forum Mondial AMGE 2026</p><i class="ti ti-arrow-right" style="font-size:26px;margin-top:22px"></i></div>
+   </div>
+   <div class="grid" style="grid-template-columns:repeat(3,1fr)" id="newsGrid"></div>
+   <div style="display:flex;justify-content:center;align-items:center;gap:14px;margin-top:40px"><a class="pill p-o sm"><i class="ti ti-chevron-left"></i> Taloha</a><span class="m" style="font-size:14px">Pejy 1 / 1</span><a class="pill p-o sm">Afara <i class="ti ti-chevron-right"></i></a></div>
+  </div>
+ </section>
+ <div data-ftr></div>
+</div>
+
+<!-- ============ VAOVAO DETAIL ============ -->
+<div class="lab" id="vaovao-d"><b>9 · News detail</b><code>/vaovao/forum-mondial-amge</code> from /api/news/:slug</div>
+<div class="frame">
+ <div data-hdr="vaovao"></div>
+ <section style="padding:48px 0 0">
+  <div class="w" style="max-width:860px">
+   <div class="crumb">Vaovao <i class="ti ti-chevron-right"></i> FORUM MONDIAL AMGE</div>
+   <div style="display:flex;gap:10px;align-items:center;margin-top:22px"><span class="tag">Fifandraisana</span><span class="m" style="font-size:14px"><i class="ti ti-calendar"></i> 28/10/2026</span></div>
+   <h1 class="h1" style="font-size:46px;margin:14px 0 14px">FORUM MONDIAL AMGE</h1>
+   <p class="m" style="font-size:20px">Fanilon'I Madagasikara nandray anjara tamin'ny Forum Mondial AMGE 2026</p>
+  </div>
+  <div class="w" style="max-width:1000px;margin-top:32px"><img class="img" src="https://res.cloudinary.com/daouxsiw3/image/upload/v1793911084/fanilovitrine/files-1793911083486.jpg" style="height:460px;border-radius:26px"></div>
+  <div class="w" style="max-width:760px;padding-top:40px;padding-bottom:20px;font-size:18px;line-height:1.8">
+   <p>Solontena roa avy amin'ny Fanilon'I Madagasikara no nandray anjara tamin'ny Forum Mondial 2026, nokarakarain'ny AMGE, tao amin'ny Ivotoerana Kusafiry, Ghana, ny 28 Oktobra hatramin'ny 1 Novambra 2026. Nifantoka tamin’ny fifampizarana traikefa, fifanakalozana fomba fiasa ary indrindra fandinihana sy fampifanarahana ny rafitra GAL (Growing And Learning), izay mamaritra ny fomba fanabeazana sy fanofanana eo anivon’ny AMGE, mifanaraka amin’ny filàna sy ny zava-misy ankehitriny.</p>
+   <p>Fotoana iray nanamafisana ny fiaraha-miasa iraisam-pirenena sy nahazoana aingam-panahy hanatsarana hatrany ny fanabeazana sy ny fanofanana eo anivon’ny Fanilon’I Madagasikara izany.</p>
+   <blockquote style="margin:30px 0;padding:22px 28px;background:var(--lav);border-radius:18px;font-size:22px;font-weight:600">“Miara-mandroso, ho an’ny ankizivavy sy ny tontolony”.</blockquote>
+  </div>
+  <div class="w" style="max-width:1000px;padding-bottom:64px"><div class="grid" style="grid-template-columns:repeat(4,1fr);gap:14px">
+   <img class="img" src="https://res.cloudinary.com/daouxsiw3/image/upload/v1793911085/fanilovitrine/files-1793911084308.jpg" style="height:170px;border-radius:16px">
+   <img class="img" src="https://res.cloudinary.com/daouxsiw3/image/upload/v1793911086/fanilovitrine/files-1793911085183.jpg" style="height:170px;border-radius:16px">
+   <img class="img" src="https://res.cloudinary.com/daouxsiw3/image/upload/v1793911086/fanilovitrine/files-1793911086040.jpg" style="height:170px;border-radius:16px">
+   <img class="img" src="https://res.cloudinary.com/daouxsiw3/image/upload/v1793911087/fanilovitrine/files-1793911086457.jpg" style="height:170px;border-radius:16px">
+  </div></div>
+ </section>
+ <section class="sec lav2" style="padding:56px 0"><div class="w"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:24px"><h2 class="h3" style="font-size:26px">Vaovao</h2><a class="pill p-o sm">Vaovao rehetra <i class="ti ti-arrow-right"></i></a></div><div class="grid" style="grid-template-columns:repeat(3,1fr)" id="newsMore"></div></div></section>
+ <div data-ftr></div>
+</div>
+
+<!-- ============ SHOP ============ -->
+<div class="lab" id="shop"><b>10 · Shop</b><code>/shop</code> from /api/shops + /api/categories/tree/all</div>
+<div class="frame">
+ <div data-hdr="shop"></div>
+ <section class="lav" style="padding:48px 0">
+  <div class="w grid" style="grid-template-columns:1.2fr 1fr;align-items:center;gap:40px">
+   <div><span class="eb">My Fanilo Shop</span><h1 class="h1" style="margin:18px 0 0">Ny vokatra misy</h1></div>
+   <img class="img" src="https://res.cloudinary.com/daouxsiw3/image/upload/v1761054591/fanilovitrine/files-1761054586850.png" style="height:230px;object-fit:contain">
+  </div>
+ </section>
+ <section class="sec" style="padding-top:40px">
+  <div class="w grid" style="grid-template-columns:240px 1fr;gap:40px;align-items:start">
+   <aside>
+    <div class="m" style="font-size:12px;text-transform:uppercase;letter-spacing:.08em;margin-bottom:12px"><i class="ti ti-filter"></i> Sivana</div>
+    <div style="display:flex;flex-direction:column;gap:2px;font-size:15px">
+     <div style="padding:9px 12px;border-radius:10px;background:var(--lav);font-weight:600;display:flex;justify-content:space-between">FITAFY <i class="ti ti-chevron-down"></i></div>
+     <div style="padding:6px 12px 6px 26px;color:var(--mut)">TSHIRT</div>
+     <div style="padding:4px 12px 4px 40px;color:var(--mut);font-size:14px">Sampana</div>
+     <div style="padding:4px 12px 4px 40px;color:var(--mut);font-size:14px">TMT</div>
+     <div style="padding:4px 12px 4px 40px;font-size:14px;font-weight:600"><i class="ti ti-check"></i> Hafa</div>
+     <div style="padding:6px 12px 6px 26px;color:var(--mut)">GILLET_POLAIRE</div>
+     <div style="padding:6px 12px 6px 26px;color:var(--mut)">SURVETTE</div>
+     <div style="padding:6px 12px 6px 26px;color:var(--mut)">KOJAKOJA</div>
+     <div style="padding:9px 12px;display:flex;justify-content:space-between">FEHI_TENDA <i class="ti ti-chevron-right"></i></div>
+     <div style="padding:9px 12px;display:flex;justify-content:space-between">FITOVANA_IOMBONANA <i class="ti ti-chevron-right"></i></div>
+     <div style="padding:9px 12px;display:flex;justify-content:space-between">BOKY <i class="ti ti-chevron-right"></i></div>
+     <div style="padding:9px 12px;display:flex;justify-content:space-between">BADGES <i class="ti ti-chevron-right"></i></div>
+     <div style="padding:9px 12px;display:flex;justify-content:space-between">HAFA <i class="ti ti-chevron-right"></i></div>
+     <div style="padding:9px 12px;font-size:14px;text-decoration:underline">Fafàna ny sivana</div>
+    </div>
+   </aside>
+   <div class="grid" style="grid-template-columns:repeat(3,1fr)">
+    <div class="card" style="border-radius:22px">
+     <div style="background:var(--lav2);position:relative"><img class="img" src="https://res.cloudinary.com/daouxsiw3/image/upload/v1761054591/fanilovitrine/files-1761054586850.png" style="height:250px;object-fit:contain;padding:12px"><span class="tag" style="position:absolute;top:14px;left:14px;background:#fff">Hafa</span></div>
+     <div style="padding:18px 20px"><div style="font-weight:700;font-size:17px">Tshirt Be Happy Be Fanilo</div>
+      <div style="display:flex;gap:6px;margin:10px 0"><span class="tag">Be Happy</span><span class="tag">Be Fanilo</span></div>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-top:12px"><div style="font-size:20px;font-weight:700">20 000 Ar</div><span class="pill p-y sm" style="padding:9px"><i class="ti ti-arrow-right"></i></span></div></div>
+    </div>
+   </div>
+  </div>
+ </section>
+ <div data-ftr></div>
+</div>
+
+<!-- ============ SHOP DETAIL ============ -->
+<div class="lab" id="shop-d"><b>11 · Product</b><code>/shop/tshirt-be-happy-be-fanilo</code> from /api/shops/:slug</div>
+<div class="frame">
+ <div data-hdr="shop"></div>
+ <section class="sec" style="padding-top:40px">
+  <div class="w">
+   <div class="crumb" style="margin-bottom:26px">My Fanilo Shop <i class="ti ti-chevron-right"></i> FITAFY <i class="ti ti-chevron-right"></i> TSHIRT <i class="ti ti-chevron-right"></i> Hafa</div>
+   <div class="grid" style="grid-template-columns:1.1fr 1fr;gap:56px">
+    <div style="background:var(--lav);border-radius:28px;padding:30px"><img class="img" src="https://res.cloudinary.com/daouxsiw3/image/upload/v1761054591/fanilovitrine/files-1761054586850.png" style="height:440px;object-fit:contain"></div>
+    <div>
+     <div style="display:flex;gap:6px"><span class="tag">Be Happy</span><span class="tag">Be Fanilo</span></div>
+     <h1 class="h1" style="font-size:42px;margin:14px 0 10px">Tshirt Be Happy Be Fanilo</h1>
+     <div style="font-size:30px;font-weight:700;margin-bottom:22px">20 000 Ar</div>
+     <label class="f">Habeny</label>
+     <div style="display:flex;gap:8px;margin-bottom:22px"><span class="chip">S</span><span class="chip on">M</span><span class="chip">L</span><span class="chip">XL</span><span class="chip">XXL</span></div>
+     <div class="m" style="font-size:14px;margin-bottom:22px"><i class="ti ti-package"></i> Stock : 10</div>
+     <p class="m" style="font-size:16px">Tshirt Be Happy, Be Fanilo.<br>Thsirt miloko manga, misy sary smiley lehibe, fiarahabana skoto amin'ny tanana havia sy fehi-tenda ary ny marika famantarana ny Fanilo, milaza hafaliana sy foto-pisainana miabo izay iainana'ny skoto mandrakariva.</p>
+     <p class="m" style="font-size:16px;margin-top:12px">Vita amin'ny lamba coton matevina tsara, azo anaovana miaraka amin'ny fehitenda sy pataloha jean, mandritra ireo lahasa Fanilo isan-karazany. Hanehoana fa mirehareha ny amin'ny maha Fanilo.</p>
+     <div style="margin-top:20px;padding:14px 18px;border-radius:14px;background:#FFF4B3;font-weight:600">Aza tara fa efa kely sisa!! Misy habe isan-karazany</div>
+    </div>
+   </div>
+  </div>
+ </section>
+ <div data-ftr></div>
+</div>
+
+<!-- ============ IVOTOERANA ============ -->
+<div class="lab" id="ivo"><b>12 · Report form</b><code>/ivotoerana</code> contact.component.html, POST /api/contacts (same fields)</div>
+<div class="frame">
+ <div data-hdr="ivotoerana"></div>
+ <section style="display:grid;grid-template-columns:1fr 1.1fr">
+  <div style="position:relative;min-height:760px">
+   <img class="img" src="https://fanilonimadagasikara.mg/assets/ivotoerana.jpg" style="position:absolute;inset:0;height:100%">
+   <div style="position:absolute;inset:0;background:rgba(33,32,90,.82)"></div>
+   <div style="position:relative;padding:64px 48px;color:#fff">
+    <i class="ti ti-shield-heart" style="font-size:44px;color:var(--y)"></i>
+    <h1 class="h1" style="font-size:46px;margin:18px 0 20px">Ivotoeran'ny Maherifo</h1>
+    <p style="color:#E4E2F7;line-height:1.7;font-size:17px;margin:0">Ivotoerana iray ahafahan'ny Fanilo sy ireo mpiara-miasa, mpiara-miombon'antoka, ray aman-dreny ary Fiarahamonina, mitady fihainoana rehefa ilaina izany; mampahafantatra na mitoroka izay zava-mitranga any aminy manoloana ireo tsy rariny, tsindry hazo lena ary herisetra isan-karazany.</p>
+   </div>
+  </div>
+  <div style="padding:56px 48px;background:var(--lav2)">
+   <label class="f">Antony</label>
+   <div class="grid" style="grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:26px">
+    <div class="card" style="padding:18px;border:2px solid var(--ink);text-align:center"><i class="ti ti-info-circle" style="font-size:26px"></i><div style="font-weight:600;margin-top:8px">Fampahafantarana</div></div>
+    <div class="card" style="padding:18px;text-align:center"><i class="ti ti-message-heart" style="font-size:26px"></i><div style="font-weight:600;margin-top:8px">Fitorohana</div></div>
+    <div class="card" style="padding:18px;text-align:center"><i class="ti ti-flag" style="font-size:26px"></i><div style="font-weight:600;margin-top:8px">Fitoriana</div></div>
+   </div>
+   <div class="grid" style="grid-template-columns:1fr 1fr;gap:18px">
+    <div><label class="f">Lahy/Vavy</label><div style="display:flex;gap:6px"><span class="chip">Lahy</span><span class="chip on">Vavy</span><span class="chip">Tsy ambara</span></div></div>
+    <div><label class="f">Taona</label><input class="inp" value="15"></div>
+    <div><label class="f">Fivondronana</label><input class="inp"></div>
+    <div><label class="f">Faritra</label><input class="inp"></div>
+    <div style="grid-column:span 2"><label class="f">Diosezy</label><input class="inp"></div>
+    <div style="grid-column:span 2"><label class="f">Zava-nitranga</label><textarea class="inp" rows="6"></textarea></div>
+   </div>
+   <button class="pill p-ink" style="width:100%;justify-content:center;margin-top:24px;padding:16px">Alefa <i class="ti ti-send"></i></button>
+  </div>
+ </section>
+ <div data-ftr></div>
+</div>
+
+<!-- ============ LOGIN ============ -->
+<div class="lab" id="login"><b>13 · Admin login</b><code>/login</code> login.component.html, POST /api/auth/login</div>
+<div class="frame" style="display:grid;grid-template-columns:1fr 1fr;min-height:560px">
+ <div style="background:var(--ink);position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center">
+  <img src="https://fanilonimadagasikara.mg/assets/header.webp" class="img" style="position:absolute;inset:0;height:100%;opacity:.25">
+  <img src="https://fanilonimadagasikara.mg/assets/logofim.png" style="position:relative;width:160px;background:#fff;border-radius:50%;padding:10px">
+ </div>
+ <div style="display:flex;align-items:center;justify-content:center;padding:48px">
+  <div style="width:100%;max-width:380px">
+   <h1 class="h1" style="font-size:40px;margin-bottom:30px">Hiditra</h1>
+   <label class="f">Anarana</label><div style="position:relative;margin-bottom:18px"><i class="ti ti-user" style="position:absolute;left:14px;top:14px;color:var(--mut)"></i><input class="inp" style="padding-left:40px"></div>
+   <label class="f">Teny miafina</label><div style="position:relative;margin-bottom:26px"><i class="ti ti-lock" style="position:absolute;left:14px;top:14px;color:var(--mut)"></i><input class="inp" type="password" value="xxxxxxxx" style="padding-left:40px"><i class="ti ti-eye" style="position:absolute;right:14px;top:14px;color:var(--mut)"></i></div>
+   <button class="pill p-ink" style="width:100%;justify-content:center;padding:15px">Hiditra</button>
+  </div>
+ </div>
+</div>
+
+<!-- ============ DASH NEWS ============ -->
+<div class="lab" id="dash-news"><b>14 · Dashboard: news</b><code>/vaovao/dashboard</code> news-dashboard.component.html, data from /api/news</div>
+<div class="frame" style="display:grid;grid-template-columns:240px 1fr;min-height:640px">
+ <div data-side="news"></div>
+ <div style="background:var(--lav2);padding:32px 36px">
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:26px"><h1 class="h1" style="font-size:34px">Vaovao</h1><a class="pill p-y"><i class="ti ti-plus"></i> Hampiditra vaovao</a></div>
+  <div class="card" style="border-radius:18px">
+   <div style="display:flex;gap:8px;padding:16px;border-bottom:1px solid var(--line);flex-wrap:wrap"><span class="chip on sm" style="padding:6px 12px;font-size:13px">Fanabeazana</span><span class="chip" style="padding:6px 12px;font-size:13px">Fampivoarana</span><span class="chip" style="padding:6px 12px;font-size:13px">Fifandraisana</span><span class="chip" style="padding:6px 12px;font-size:13px">Fiofanana</span><span class="chip" style="padding:6px 12px;font-size:13px">Fitantanana</span><span class="chip" style="padding:6px 12px;font-size:13px">Iombonana</span></div>
+   <table><thead><tr><th style="width:70px"></th><th>Daty</th><th>Lohateny</th><th>Topi-maso</th><th style="text-align:right">Fikirakirana</th></tr></thead><tbody id="newsRows"></tbody></table>
+  </div>
+ </div>
+</div>
+<div class="lab"><b>14b · News form as a side drawer</b> (same fields as the current modal)</div>
+<div class="frame" style="display:grid;grid-template-columns:1fr 520px;min-height:640px;background:rgba(33,32,90,.35)">
+ <div></div>
+ <div style="background:#fff;padding:30px 32px">
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:22px"><h2 class="h3" style="font-size:24px">Hampiditra vaovao</h2><i class="ti ti-x" style="font-size:22px"></i></div>
+  <label class="f">Lohateny</label><input class="inp" style="margin-bottom:14px">
+  <div class="grid" style="grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px"><div><label class="f">Daty</label><input class="inp" type="date"></div><div><label class="f">Sokajy</label><div style="display:flex;flex-wrap:wrap;gap:6px"><span class="tag">Fifandraisana ✓</span><span class="tag" style="background:#fff;border:1px solid var(--line);color:var(--mut)">Fanabeazana</span><span class="tag" style="background:#fff;border:1px solid var(--line);color:var(--mut)">Iombonana</span><span class="tag" style="background:#fff;border:1px solid var(--line);color:var(--mut)">…</span></div></div></div>
+  <label class="f">Topi-maso</label><textarea class="inp" rows="2" style="margin-bottom:14px"></textarea>
+  <label class="f">Sary lehibe</label>
+  <div style="border:2px dashed var(--line);border-radius:14px;padding:18px;text-align:center;margin-bottom:14px;color:var(--mut)"><i class="ti ti-photo-up" style="font-size:26px"></i><div style="font-weight:600;color:var(--ink)">Hisafidy sary lehibe</div></div>
+  <label class="f">Sary hafa</label>
+  <div style="display:flex;gap:8px;margin-bottom:14px"><img src="https://res.cloudinary.com/daouxsiw3/image/upload/v1793911085/fanilovitrine/files-1793911084308.jpg" style="width:64px;height:64px;object-fit:cover;border-radius:10px"><img src="https://res.cloudinary.com/daouxsiw3/image/upload/v1793911086/fanilovitrine/files-1793911085183.jpg" style="width:64px;height:64px;object-fit:cover;border-radius:10px"><div style="width:64px;height:64px;border:2px dashed var(--line);border-radius:10px;display:flex;align-items:center;justify-content:center"><i class="ti ti-plus"></i></div></div>
+  <label class="f">Votoatiny</label><div class="inp" style="height:90px;color:var(--mut)"><i class="ti ti-bold"></i> <i class="ti ti-italic"></i> <i class="ti ti-list"></i> <i class="ti ti-link"></i></div>
+  <div style="display:flex;justify-content:flex-end;gap:10px;margin-top:20px"><a class="pill p-o">Aoka ihany</a><a class="pill p-ink">Hampiditra</a></div>
+ </div>
+</div>
+
+<!-- ============ DASH SHOP ============ -->
+<div class="lab" id="dash-shop"><b>15 · Dashboard: shop</b><code>/shop/articles-dashboard</code> articles-dashboard.component.html, data from /api/shops</div>
+<div class="frame" style="display:grid;grid-template-columns:240px 1fr;min-height:520px">
+ <div data-side="shop"></div>
+ <div style="background:var(--lav2);padding:32px 36px">
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:26px"><h1 class="h1" style="font-size:34px">VOKATRA My Fanilo Shop</h1><a class="pill p-y"><i class="ti ti-plus"></i> Hampiditra vokatra</a></div>
+  <div class="card" style="border-radius:18px">
+   <table><thead><tr><th style="width:80px"></th><th>Daty</th><th>Lohateny</th><th>Sarany</th><th>Stock</th><th style="text-align:right">Fikirakirana</th></tr></thead>
+   <tbody><tr><td><img src="https://res.cloudinary.com/daouxsiw3/image/upload/v1761054591/fanilovitrine/files-1761054586850.png" style="width:52px;height:52px;object-fit:contain;background:var(--lav);border-radius:10px"></td><td>21/10/2025</td><td style="font-weight:600">Tshirt Be Happy Be Fanilo<div class="m" style="font-size:13px;font-weight:400">FITAFY › TSHIRT › Hafa</div></td><td>20000 Ar</td><td><span class="tag" style="background:#DDF1D2;color:#27500A">10</span></td><td style="text-align:right;white-space:nowrap"><span class="pill p-o sm" style="padding:8px"><i class="ti ti-edit"></i></span> <span class="pill p-o sm" style="padding:8px;color:#A32D2D"><i class="ti ti-trash"></i></span></td></tr></tbody></table>
+  </div>
+ </div>
+</div>
+
+<!-- ============ DASH IVOTOERANA ============ -->
+<div class="lab" id="dash-ivo"><b>16 · Dashboard: reports</b><code>/ivotoerana/dashboard</code> contact-dashboard.component.html. Messages are private, so the rows show grey bars, not real reports.</div>
+<div class="frame" style="display:grid;grid-template-columns:240px 1fr;min-height:620px">
+ <div data-side="ivo"></div>
+ <div style="background:var(--lav2);padding:32px 36px">
+  <h1 class="h1" style="font-size:34px;margin-bottom:22px">Ivotoeran'ny Maherifo</h1>
+  <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:20px">
+   <span class="chip on">Antony rehetra</span><span class="chip">Fampahafantarana</span><span class="chip">Fitorohana</span><span class="chip">Fitoriana</span>
+   <span style="width:1px;background:var(--line);margin:0 6px"></span>
+   <span class="chip on">Hafatra rehetra</span><span class="chip">Vita</span><span class="chip">Tsy mbola vita</span>
+   <span class="chip" style="margin-left:auto"><i class="ti ti-sort-descending"></i> Hafatra vaovao</span>
+  </div>
+  <div style="display:flex;flex-direction:column;gap:12px">
+   <div class="card" style="padding:18px 20px;display:grid;grid-template-columns:1fr auto;gap:14px;border-left:4px solid #E05555;border-radius:0 16px 16px 0">
+    <div><div style="display:flex;gap:10px;align-items:center"><b>Fitoriana</b><span class="m" style="font-size:13px">vavy - 15 ans · <span class="skel" style="display:inline-block;width:160px;vertical-align:middle"></span></span></div><span class="skel" style="margin-top:12px;width:90%"></span><span class="skel" style="margin-top:8px;width:70%"></span></div>
+    <div style="display:flex;flex-direction:column;align-items:flex-end;gap:10px"><span class="tag" style="background:#FCEBEB;color:#A32D2D">Non traité</span><div style="display:flex;gap:6px"><span class="pill p-o sm" style="padding:8px"><i class="ti ti-check"></i></span><span class="pill p-o sm" style="padding:8px;color:#A32D2D"><i class="ti ti-trash"></i></span></div></div>
+   </div>
+   <div class="card" style="padding:18px 20px;display:grid;grid-template-columns:1fr auto;gap:14px;border-left:4px solid #EF9F27;border-radius:0 16px 16px 0">
+    <div><div style="display:flex;gap:10px;align-items:center"><b>Fitorohana</b><span class="m" style="font-size:13px">tsy-ambara - 17 ans · <span class="skel" style="display:inline-block;width:140px;vertical-align:middle"></span></span></div><span class="skel" style="margin-top:12px;width:80%"></span></div>
+    <div style="display:flex;flex-direction:column;align-items:flex-end;gap:10px"><span class="tag" style="background:#FCEBEB;color:#A32D2D">Non traité</span><div style="display:flex;gap:6px"><span class="pill p-o sm" style="padding:8px"><i class="ti ti-check"></i></span><span class="pill p-o sm" style="padding:8px;color:#A32D2D"><i class="ti ti-trash"></i></span></div></div>
+   </div>
+   <div class="card" style="padding:18px 20px;display:grid;grid-template-columns:1fr auto;gap:14px;border-left:4px solid #378ADD;border-radius:0 16px 16px 0;opacity:.75">
+    <div><div style="display:flex;gap:10px;align-items:center"><b>Fampahafantarana</b><span class="m" style="font-size:13px">vavy - 12 ans · <span class="skel" style="display:inline-block;width:150px;vertical-align:middle"></span></span></div><span class="skel" style="margin-top:12px;width:60%"></span></div>
+    <div style="display:flex;flex-direction:column;align-items:flex-end;gap:10px"><span class="tag" style="background:#EAF3DE;color:#27500A">Traité</span><div style="display:flex;gap:6px"><span class="pill p-o sm" style="padding:8px"><i class="ti ti-arrow-back-up"></i></span><span class="pill p-o sm" style="padding:8px;color:#A32D2D"><i class="ti ti-trash"></i></span></div></div>
+   </div>
+  </div>
+ </div>
+</div>
+<div style="height:80px"></div>
+
+<script>
+const L='https://fanilonimadagasikara.mg/assets/logofim.png';
+document.querySelectorAll('[data-hdr]').forEach(el=>{const a=el.dataset.hdr;const n=[['mombamomba','Momba ny Fanilo'],['lahasa','Lahasa'],['vaovao','Vaovao'],['shop','My Fanilo Shop']];
+el.outerHTML=`<header class="hdr"><img src="${L}" style="height:44px"><nav>${n.map(x=>`<a class="${x[0]==a?'on':''}">${x[1]}</a>`).join('')}</nav><a class="pill ${a=='ivotoerana'?'p-ink':'p-y'} sm">Ivotoeran'ny Mahery fo <i class="ti ti-arrow-right"></i></a></header>`});
+document.querySelectorAll('[data-ftr]').forEach(el=>{el.outerHTML=`<footer class="ftr"><div style="display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:30px;max-width:1100px;margin:0 auto"><div><div style="display:flex;align-items:center;gap:12px"><img src="${L}" style="height:52px;background:#fff;border-radius:50%;padding:4px"><b style="color:#fff;font-size:18px">Fanilon'I Madagasikara</b></div><div style="display:flex;gap:10px;margin-top:20px;font-size:22px"><a><i class="ti ti-brand-facebook"></i></a><a><i class="ti ti-brand-instagram"></i></a><a><i class="ti ti-brand-tiktok"></i></a><a><i class="ti ti-brand-youtube"></i></a></div></div><div style="display:flex;flex-direction:column;gap:10px"><a>Momba ny Fanilo</a><a>Lahasa</a><a>Vaovao</a></div><div style="display:flex;flex-direction:column;gap:10px"><a>My Fanilo Shop</a><a>Ivotoeran'ny Maherifo</a></div></div><div style="max-width:1100px;margin:36px auto 0;border-top:1px solid rgba(255,255,255,.12);padding-top:18px;font-size:13px">© 2025 Fanilon'I Madagasikara.</div></footer>`});
+document.querySelectorAll('[data-side]').forEach(el=>{const a=el.dataset.side;const it=[['news','ti-news','Vaovao'],['shop','ti-shopping-bag','My Fanilo Shop'],['ivo','ti-shield-heart',"Ivotoeran'ny Maherifo"]];
+el.outerHTML=`<aside style="background:var(--ink2);color:#CECBF6;padding:24px 16px;display:flex;flex-direction:column;gap:6px"><img src="${L}" style="width:56px;background:#fff;border-radius:50%;padding:4px;margin:0 8px 22px">${it.map(x=>`<a style="display:flex;gap:10px;align-items:center;padding:11px 12px;border-radius:12px;text-decoration:none;${x[0]==a?'background:var(--y);color:var(--ink);font-weight:600':'color:#E4E2F7'}"><i class="ti ${x[1]}" style="font-size:19px"></i>${x[2]}</a>`).join('')}<a style="margin-top:auto;display:flex;gap:10px;align-items:center;padding:11px 12px;color:#E4E2F7;text-decoration:none"><i class="ti ti-logout"></i>Miala</a></aside>`});
+
+const G=[["commissaire","RASELIARILALANIRINA Ratsimbason Eugénie",2018,2026,"v1757936074/FI_m3qhup.jpg"],["commissaire","RAHARIMANANA Falinirina",2013,2018,"v1757936072/Nini_cktoci.jpg"],["commissaire","RAVELONIRINA LIBERIA Marthe",2003,2013,"v1757936072/Marthe_yqujkb.jpg"],["commissaire","RAKOTOVAO Monique",2001,2003,"v1757936074/Monique_wgbc5x.jpg"],["commissaire","RESAMPA Bernadette",1996,2001,"v1757936073/Resampa_fwek2z.jpg"],["commissaire","BERATTO Eulalia",1969,1996,"v1757936073/Zoky_Lila_wz2jzh.jpg"],["commissaire","RAKOTOSON Noeline",1967,1969,"v1757936073/Noeline_qpmmzy.jpg"],["commissaire","RAZAFINDRAKOTO Victoire",1966,1967,"v1757936074/Victoire_yv9igu.jpg"],["commissaire","TAHINORO Berthe",1966,null,"v1757936075/Berthe_xt1ler.jpg"],["commissaire","RAZAIARINORO Julienne",1964,1966,"v1757936076/Julienne_zazptt.png"],["commissaire","RABARY Suzanne",1960,1964,"v1757936073/Rabary_Suzanne_qskx1s.jpg"]];
+document.getElementById('leaders').innerHTML=G.slice(1).map(g=>`<div><img class="img" src="https://res.cloudinary.com/daouxsiw3/image/upload/${g[4]}" style="height:200px;border-radius:18px"><div style="font-weight:600;font-size:14px;margin-top:10px;line-height:1.3">${g[1]}</div><div class="m" style="font-size:13px">${g[2]}${g[3]?' – '+g[3]:''}</div></div>`).join('')+`<div style="border-radius:18px;background:var(--lav);padding:18px;display:flex;flex-direction:column;justify-content:center"><div class="m" style="font-size:13px">Aomonie</div><div style="font-weight:600;font-size:14px;margin-top:6px">Père RANDRIANANDRASANA Parfait sj</div><div class="m" style="font-size:13px">2020</div></div>`;
+
+const E=[["Hetsika sy Fifanakalozana iraisam-pirenena","Ireto avy ireo hetsika sy fifanakalozana iraisam-pirenena andraisan'ny Fanilon'I Madagasikara anjara","https://i.postimg.cc/Jz80M1Yh/IMG-20240127-141213.jpg","ti-world"],["Traikefa Mampitombo Talenta","Manatanteraka fandaharam-panabeazana manokana iarahana amin’ireo skotisma zazavavy maneran-tany izay tantanan’ny AMGE (Association Mondiale des Guides et des Eclaireuses) sy fiaraha-miasa amin’ireo mpiara-miombon'antoka samihafa.","https://res.cloudinary.com/daouxsiw3/image/upload/v1759491780/FBM_jcdkei.jpg","ti-sparkles"],["Sahafanilo","Manana toerana iray antsoina hoe SAHAFANILO any amin’ny lalana mandeha Sadabe Antananarivo izahay izay entinay hampivoarana ny mpikambana sy ny mpiara-belona monina eny Ambanivohitra.","https://res.cloudinary.com/daouxsiw3/image/upload/v1759486822/Autocollant_Sahafanilo_4x_vkzgoe.png","ti-plant-2"],["Fiofanana","","https://i.postimg.cc/c4wCpKmj/IMG-20250126-113215-242.jpg","ti-school"],["Lasy sy An-tsaha","","https://i.postimg.cc/59H6mKFf/Surf-Smart-Family.jpg","ti-tent"]];
+document.getElementById('lahasaRows').innerHTML=E.map((e,i)=>{const img=`<img class="img" src="${e[2]}" style="height:320px;border-radius:26px;${e[0]=='Sahafanilo'?'object-fit:contain;background:var(--lav)':''}">`;const t=`<div><div style="display:flex;align-items:center;gap:12px"><div class="ic"><i class="ti ${e[3]}"></i></div><span class="m" style="font-size:14px;font-weight:600">0${i+1}</span></div><h2 class="h2" style="font-size:32px;margin:16px 0 12px">${e[0]}</h2>${e[1]?`<p class="m">${e[1]}</p>`:''}<a class="pill p-o sm" style="margin-top:20px"><i class="ti ti-arrow-right"></i></a></div>`;return `<div class="grid" style="grid-template-columns:1fr 1fr;gap:48px;align-items:center">${i%2?t+img:img+t}</div>`}).join('');
+
+const T=[["Free Being Me","Free Being Me (FBM) dia fandaharam-panabeazana izay mampiroborobo izao tontolo izao ho afaka amin’ny tebiteby ateraky ny bika aman’endrika. Nanomboka tamin’ny taona 2013 ny FBM, novolavolaina niaraka tamin’ny fiaraha-miasa amin’ny Skoto Zazavavy maneran-tany (WAGGGS), Dove Self-Esteem Project (DSEP)","v1761050717/FBM_15cm_dpxvkz.png"],["Action on Body Confidence","Action on Body Confidence (ABC) dia fandaharam-panabeazana izay nentina nanatsara ny Free Being Me (FBM) izay fiaraha-miasa iray ihany. Fa rehefa manana ny fahatokisan-tena ireo tovovavy sy vehivavy dia manampy ny hafa hanao toy izany koa.","v1761050717/ACC_emqh6a.png"],["Girl-Led Action on Climate Change","Girl-Led Action on Climate Change (GLACC) dia fandaharam-panabeazana vaovao izay novolavolaina niaraka tamin’ny Sampan-draharahan’ny Sakafo sy ny Fambolena eto amin’ny Firenena Mikambana (Food and Agriculture Organization FAO)","v1761050717/GLACC_digt0r.png"],["Girl Powered Nutrition","Ny Girl Powered Nutrition (GPN) dia fandaharam-panabeazana izay antsoina hoe «Ankizivavy matanjaka amin’ny fanjarian-tsakafo» izay iaraha-miasa amin’ny Nutrition International.","v1761050718/GPN_15cm_p23esx.png"],["Menstrual Hygiene Management","Menstrual Hygiene Management (MHM) dia fandaharam-panabeazana avy amin’ny Skoto Zazavavy maneran-tany izay miara-miasa a…","v1761050717/MHM_15cm_jenopx.png"],["Plastic Tide Turner Challenge","Plastic Tide Turner Challenge (PTTC) dia fandaharam-panabeazana ato anivon’yn Skoto Zazavavy maneran-tany ka anisan’ny m…","v1761050719/PTTC_15cm_tgy9vz.png"]];
+document.getElementById('traikefa').innerHTML=T.map(t=>`<div class="card" style="padding:24px"><div style="height:110px;display:flex;align-items:center"><img src="https://res.cloudinary.com/daouxsiw3/image/upload/${t[2]}" style="max-height:100px;max-width:150px"></div><h3 class="h3" style="margin:14px 0 8px">${t[0]}</h3><p class="m clamp4" style="font-size:14px">${t[1]}</p><i class="ti ti-arrow-right" style="font-size:20px;margin-top:12px;display:block"></i></div>`).join('');
+
+const N=[["Famindram-pitantanana teo anivon'ny Fanilon'I Madagasikara","Tontosa soa aman-tsara ny famindram-pitantanana teo anivon'ny Fanilon'I Madagasikara","v1793912254/fanilovitrine/files-1793912253061.jpg","Iombonana","19/09/2026"],["United Nations Framework on Climate Change (UNFCCC/CNUCC)","Mitondra ny feon'ny tovovavy sy ny tanora eny amin'ny sehatra iraisam-pirenena","v1793913307/fanilovitrine/files-1793913304743.jpg","Fanabeazana","12/06/2026"],["Forum Nasionaly FIMO: Fivorian'ny solontenan'ny FIMO manerana an'i Madagasikara","Nivory tao Ambolokandrina ny FIMO avy amin’ny diosezy rehetra mba hamolavola ny tolo-pibeazana ho an’ny ho avy.","v1794673660/fanilovitrine/files-1794673656410.jpg","Fanabeazana","27/03/2026"],["Conseil Mondial CICG","Notanterahina ny 11 sy 12 Jolay 2025 ny Fivoriambe ho an'ny Fivondronambe Iraisam-pirenena Katôlika ho an'ny Skoto Zazavavy (CICG)","v1761053595/fanilovitrine/files-1761053594395.jpg","Fifandraisana","12/07/2025"]];
+const card=n=>`<div class="card"><img class="img" src="https://res.cloudinary.com/daouxsiw3/image/upload/${n[2]}" style="height:200px"><div style="padding:20px"><div style="display:flex;justify-content:space-between;align-items:center"><span class="tag">${n[3]}</span><span class="m" style="font-size:13px">${n[4]}</span></div><h3 class="h3 clamp2" style="font-size:18px;margin:12px 0 8px">${n[0]}</h3><p class="m clamp2" style="font-size:14px">${n[1]}</p></div></div>`;
+document.getElementById('newsGrid').innerHTML=N.slice(0,3).map(card).join('');
+document.getElementById('newsMore').innerHTML=N.slice(0,3).map(card).join('');
+const NA=[["FORUM MONDIAL AMGE","Fanilon'I Madagasikara nandray anjara tamin'ny Forum Mondial AMGE 2026","v1793911084/fanilovitrine/files-1793911083486.jpg","Fifandraisana","28/10/2026"],...N];
+document.getElementById('newsRows').innerHTML=NA.map(n=>`<tr><td><img src="https://res.cloudinary.com/daouxsiw3/image/upload/${n[2]}" style="width:56px;height:42px;object-fit:cover;border-radius:8px"></td><td style="white-space:nowrap">${n[4]}</td><td style="font-weight:600;max-width:260px"><div class="clamp2">${n[0]}</div><span class="tag" style="margin-top:6px;font-weight:500">${n[3]}</span></td><td class="m" style="font-size:14px;max-width:280px"><div class="clamp2">${n[1]}</div></td><td style="text-align:right;white-space:nowrap"><span class="pill p-o sm" style="padding:8px"><i class="ti ti-edit"></i></span> <span class="pill p-o sm" style="padding:8px;color:#A32D2D"><i class="ti ti-trash"></i></span></td></tr>`).join('');
+</script>
+</body>
+</html>

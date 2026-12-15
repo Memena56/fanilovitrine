@@ -1,46 +1,31 @@
-<!-- Mobile dropdown -->
-<div class="lg:hidden mb-6 relative">
-  <button type="button"
-          (click)="isOpen = !isOpen"
-          class="w-full flex justify-between items-center border border-gray-300 rounded-lg bg-white py-2 px-3 text-gray-700 text-sm sm:text-base focus:outline-none focus:ring-2 focus:ring-[#2A255E]">
-    <span>Ato amin'ity fizaràna ity</span>
-    <svg class="h-5 w-5 text-gray-500 transform transition-transform"
-          [class.rotate-180]="isOpen"
-          xmlns="http://www.w3.org/2000/svg" fill="none"
-          viewBox="0 0 24 24" stroke="currentColor">
-      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-            d="M19 9l-7 7-7-7" />
-    </svg>
+<!-- Mobile / tablet: dropdown -->
+<div class="relative lg:hidden">
+  <button type="button" (click)="isOpen = !isOpen"
+          class="flex w-full items-center justify-between gap-3 rounded-2xl border border-line bg-white px-4 py-3 text-left font-medium cursor-pointer"
+          [attr.aria-expanded]="isOpen">
+    <span class="flex flex-col">
+      <span class="text-xs uppercase tracking-wider text-mute">Ato amin'ity fizaràna ity</span>
+      <span class="text-ink">{{ currentLabel }}</span>
+    </span>
+    <i class="ti ti-chevron-down text-xl transition-transform" [class.rotate-180]="isOpen" aria-hidden="true"></i>
   </button>
-
-  <div *ngIf="isOpen"
-        class="dropdown-content open absolute mt-1 w-full bg-white border border-gray-200 rounded-lg shadow-lg max-h-60 overflow-y-auto z-50">
-    <ul class="py-1">
-      <li *ngFor="let link of links">
-        <a (click)="navigateTo(link.path)"
-            [class.text-[#2A255E]]="currentPath === link.path"
-            [class.font-semibold]="currentPath === link.path"
-            class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 hover:text-[#2A255E] cursor-pointer whitespace-normal break-words">
-          {{ link.label }}
-        </a>
-      </li>
-    </ul>
+  <div *ngIf="isOpen" class="absolute z-30 mt-2 w-full overflow-hidden rounded-2xl border border-line bg-white shadow-xl">
+    <a *ngFor="let link of links" (click)="navigateTo(link.path)"
+       class="flex items-center gap-3 px-4 py-3 text-sm cursor-pointer hover:bg-lav-soft"
+       [ngClass]="currentPath === link.path ? 'bg-lav font-semibold text-ink-soft' : 'text-ink'">
+      <i class="ti text-lg" [ngClass]="link.icon" aria-hidden="true"></i>{{ link.label }}
+    </a>
   </div>
 </div>
 
-<!-- Desktop sidebar -->
+<!-- Desktop: vertical list -->
 <div class="hidden lg:block">
-  <h3 class="text-lg font-semibold text-[#2A255E] mb-4">Ato amin'ity fizaràna ity</h3>
-  <ul class="space-y-3">
-    <li *ngFor="let link of links">
-      <a (click)="navigateTo(link.path)"
-          [class.text-[#2A255E]]="currentPath === link.path"
-          [class.font-semibold]="currentPath === link.path"
-          [class.border-l-4]="currentPath === link.path"
-          [class.border-[#2A255E]]="currentPath === link.path"
-          class="text-gray-700 hover:text-[#2A255E] block transition pl-2 cursor-pointer">
-        {{ link.label }}
-      </a>
-    </li>
-  </ul>
+  <div class="mb-3 text-xs font-semibold uppercase tracking-[.08em] text-mute">Ato amin'ity fizaràna ity</div>
+  <nav class="flex flex-col gap-1">
+    <a *ngFor="let link of links" (click)="navigateTo(link.path)"
+       class="flex items-start gap-3 rounded-xl px-3.5 py-2.5 text-[15px] leading-snug cursor-pointer transition-colors"
+       [ngClass]="currentPath === link.path ? 'bg-ink text-white' : 'text-ink hover:bg-lav-soft'">
+      <i class="ti mt-0.5 text-lg" [ngClass]="link.icon" aria-hidden="true"></i>{{ link.label }}
+    </a>
+  </nav>
 </div>

@@ -1,87 +1,125 @@
 <!-- HERO -->
-<section class="relative isolate overflow-hidden bg-gray-900 py-12 sm:py-16">
-  <!-- Image de fond -->
-  <img src="/assets/header.webp" alt="" class="absolute inset-0 -z-10 h-full w-full object-cover object-center">
-
-  <!-- Contenu -->
-  <div class="mx-auto max-w-7xl px-6 lg:px-8 ">
-    <h2 class="text-5xl sm:text-6xl font-extrabold tracking-tight text-white leading-tight">Iza moa izahay?</h2>
-    <p class="mt-6 text-lg sm:text-xl text-gray-200 leading-relaxed max-w-3xl mr-auto text-left">
-      Ny Fanilon'I Madagasikara dia Fikambanam-panabeazana ho an'ny <br> zazavavy katôlika, mampihatra ny foto-kevitra skotisma
-      <br> araka ny namoronan'i Baden Powell azy.
-    </p>
-
-    <!-- Counters -->
-    <div class="mt-12 grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-4 justify-center">
-      <div class="flex flex-col-reverse gap-1">
-        <dt class="text-base text-gray-300">Mpikambana</dt>
-        <dd class="text-4xl font-bold text-white">{{ counters[0].value | number }}</dd>
-      </div>
-      <div class="flex flex-col-reverse gap-1">
-        <dt class="text-base text-gray-300">Diosezy</dt>
-        <dd class="text-4xl font-bold text-white">{{ counters[1].value }}</dd>
+<section class="bg-lav overflow-hidden">
+  <div class="container-x grid items-center gap-12 py-12 md:py-16 lg:grid-cols-[1.05fr_1fr] lg:gap-14 lg:py-20">
+    <div>
+      <span class="eyebrow">Fanilon'I Madagasikara</span>
+      <h1 class="h-display mt-5 mb-5 text-ink">Iza moa izahay?</h1>
+      <p class="text-lead max-w-xl">
+        Ny Fanilon'I Madagasikara dia Fikambanam-panabeazana ho an'ny zazavavy katôlika, mampihatra ny foto-kevitra skotisma
+        araka ny namoronan'i Baden Powell azy.
+      </p>
+      <div class="mt-8 flex flex-wrap gap-3">
+        <a routerLink="/mombamomba" class="btn btn-ink">Momba ny Fanilo <i class="ti ti-arrow-right" aria-hidden="true"></i></a>
+        <a routerLink="/lahasa" class="btn btn-sun">Lahasa</a>
       </div>
     </div>
 
-    <!-- Bouton flottant -->
-    <div class="mt-16 flex justify-center">
-      <button [routerLink]="['mombamomba']"
-        class="bg-[#ffe232] text-[#21205a] px-8 py-3 rounded-full hover:bg-[#e6a200] transition font-semibold shadow-lg animate-[float_3s_ease-in-out_infinite] cursor-pointer">
-        Momba ny Fanilo
-      </button>
+    <div class="relative pb-10 lg:pb-0">
+      <img src="/assets/header.webp" alt="Fanilon'I Madagasikara"
+           class="h-72 w-full rounded-[1.75rem] object-cover sm:h-96 lg:h-[26rem]" />
+      <div class="absolute bottom-0 left-4 flex gap-6 rounded-2xl bg-white px-5 py-4 shadow-[0_12px_30px_rgba(42,37,94,.15)] sm:left-[-1.5rem] sm:gap-7 sm:px-6 lg:bottom-[-1.5rem]">
+        <div>
+          <div class="text-2xl font-bold sm:text-3xl">{{ counters[0].value | number }}</div>
+          <div class="text-sm text-mute">Mpikambana</div>
+        </div>
+        <div class="border-l border-line pl-6 sm:pl-7">
+          <div class="text-2xl font-bold sm:text-3xl">{{ counters[1].value }}</div>
+          <div class="text-sm text-mute">Diosezy</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROGRAM LOGOS -->
+<section *ngIf="programs.length" class="border-b border-line py-10">
+  <div class="container-x text-center">
+    <a routerLink="/lahasa/traikefa-mampitombo-talenta" class="text-xs font-semibold uppercase tracking-[.12em] text-mute hover:text-ink">{{ programsTitle }}</a>
+    <div class="mt-6 flex flex-wrap items-center justify-center gap-x-8 gap-y-5 sm:gap-x-10">
+      <img *ngFor="let p of programs" [src]="p.image" [alt]="p.title" [title]="p.title"
+           class="h-12 w-auto object-contain sm:h-14" loading="lazy" />
     </div>
   </div>
 </section>
 
 <!-- VAOVAO -->
-<section id="news" class="relative isolate overflow-hidden bg-white pt-20 pb-16">
-  <div class="mx-auto max-w-7xl px-6 lg:px-8">
-    <h2 class="text-3xl font-extrabold text-center text-[#2A255E] mb-12">Vaovao</h2>
-
-    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
-      <div *ngFor="let news of newsItems"
-        class="relative h-64 sm:h-80 md:h-64 rounded-xl overflow-hidden cursor-pointer
-                transition-transform duration-300 ease-in-out
-                hover:scale-[1.02] hover:shadow-xl"
-        (click)="goToNewsDetail(news.slug)">
-
-        <img [src]="news.photo" [alt]="news.title" class="absolute inset-0 size-full object-cover object-center rounded-xl">
-        <div class="absolute inset-0 bg-gradient-to-t from-[#2A255E]/90 to-transparent p-6 flex flex-col justify-end">
-          <h3 class="text-white text-xl font-semibold">{{ news.title }}</h3>
-          <p class="text-gray-200 text-sm mt-1">{{ news.introduction }}</p>
-        </div>
+<section id="news" class="section">
+  <div class="container-x">
+    <div class="mb-8 flex flex-wrap items-end justify-between gap-4">
+      <div>
+        <span class="eyebrow eyebrow-soft">Vaovao</span>
+        <h2 class="h-section mt-3">Vaovao</h2>
       </div>
+      <a routerLink="/vaovao" class="btn btn-outline">Vaovao rehetra <i class="ti ti-arrow-right" aria-hidden="true"></i></a>
     </div>
 
-    <div class="mt-12 text-center">
-      <a href="vaovao"
-        class="inline-block bg-[#2A255E] text-white px-6 py-3 rounded-full font-medium text-base shadow-md
-                hover:bg-[#3b3795] transition-colors duration-300">
-        Vaovao rehetra
+    <div *ngIf="featuredNews" class="grid gap-6 lg:grid-cols-[1.25fr_1fr]">
+      <a [routerLink]="['/vaovao', featuredNews.slug]" class="group relative block overflow-hidden rounded-3xl">
+        <img [src]="featuredNews.photo" [alt]="featuredNews.title"
+             class="h-80 w-full object-cover transition-transform duration-500 group-hover:scale-105 sm:h-[28rem]" />
+        <div class="absolute inset-0 flex flex-col justify-end bg-gradient-to-t from-ink-deep/95 via-ink-deep/40 to-transparent p-6 sm:p-8 text-white">
+          <div class="flex flex-wrap gap-2">
+            <span *ngFor="let c of featuredNews.category" class="tag !bg-sun !text-ink">{{ c }}</span>
+          </div>
+          <h3 class="mt-3 text-2xl font-bold sm:text-3xl">{{ featuredNews.title }}</h3>
+          <p class="mt-2 text-white/85 line-clamp-2">{{ featuredNews.introduction }}</p>
+        </div>
+      </a>
+
+      <div class="flex flex-col gap-4">
+        <a *ngFor="let news of otherNews" [routerLink]="['/vaovao', news.slug]"
+           class="card card-hover flex gap-4">
+          <img [src]="news.photo" [alt]="news.title" class="h-32 w-32 shrink-0 object-cover sm:w-40" loading="lazy" />
+          <div class="py-3 pr-4">
+            <span *ngIf="news.category?.length" class="tag">{{ news.category?.[0] }}</span>
+            <h3 class="mt-2 font-semibold leading-snug line-clamp-2">{{ news.title }}</h3>
+            <p class="mt-1 text-sm text-mute line-clamp-2">{{ news.introduction }}</p>
+          </div>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NY ATAONAY -->
+<section id="events" class="section bg-lav-soft">
+  <div class="container-x">
+    <div class="mb-10 text-center">
+      <span class="eyebrow eyebrow-soft">Lahasa</span>
+      <h2 class="h-section mt-3">Ny ataonay</h2>
+    </div>
+
+    <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      <a *ngFor="let event of events" [routerLink]="['/lahasa', event.slug]" class="card card-hover flex flex-col">
+        <img [src]="event.photo" [alt]="event.title" class="h-48 w-full object-cover"
+             [ngClass]="event.slug === 'sahafanilo' ? '!object-contain bg-lav' : ''" loading="lazy" />
+        <div class="flex flex-1 flex-col p-5">
+          <div class="flex items-center gap-3">
+            <span class="icon-box"><i class="ti" [ngClass]="activityIcon(event.slug)" aria-hidden="true"></i></span>
+            <h3 class="text-lg font-bold leading-snug">{{ event.title }}</h3>
+            <i class="ti ti-arrow-up-right ml-auto text-xl text-mute" aria-hidden="true"></i>
+          </div>
+          <p *ngIf="event.introduction?.trim()" class="mt-3 text-sm text-mute line-clamp-3">{{ event.introduction }}</p>
+        </div>
       </a>
     </div>
   </div>
 </section>
 
-<!-- EVENTS -->
-<section id="events" class="relative isolate overflow-hidden bg-[#ffe232] pt-12 pb-20">
-  <div class="mx-auto max-w-7xl px-6 lg:px-8">
-    <h2 class="text-3xl font-bold text-center text-[#2A255E] mb-12">Ny ataonay</h2>
-
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-6">
-      <div *ngFor="let events of events"
-            class="bg-[#1b2451] rounded-xl overflow-hidden flex flex-col shadow-md
-                  transition duration-300 cursor-pointer hover:scale-[1.03] hover:shadow-xl"
-            (click)="goToEventDetail(events.slug)">
-
-        <div class="relative">
-          <img [src]="events.photo" [alt]="events.title" class="w-full h-40 object-cover" />
-        </div>
-        <div class="px-4 py-3 flex-grow">
-          <h3 class="text-white text-lg font-bold leading-tight mb-2">{{ events.title }}</h3>
-          <p class="text-gray-200 text-sm line-clamp-5">{{ events.introduction }}</p>
-        </div>
+<!-- IVOTOERANA -->
+<section class="section">
+  <div class="container-x">
+    <div class="grid overflow-hidden rounded-[1.75rem] bg-ink md:grid-cols-[1.3fr_1fr]">
+      <div class="p-8 text-white sm:p-12">
+        <i class="ti ti-shield-heart text-4xl text-sun" aria-hidden="true"></i>
+        <h2 class="h-section mt-4 text-white">Ivotoeran'ny Maherifo</h2>
+        <p class="mt-4 leading-relaxed text-[#CECBF6]">
+          Ivotoerana iray ahafahan'ny Fanilo sy ireo mpiara-miasa, mpiara-miombon'antoka, ray aman-dreny ary Fiarahamonina,
+          mitady fihainoana rehefa ilaina izany; mampahafantatra na mitoroka izay zava-mitranga any aminy manoloana ireo tsy rariny, tsindry hazo lena ary herisetra isan-karazany.
+        </p>
+        <a routerLink="/ivotoerana" class="btn btn-sun mt-7">Ivotoeran'ny Mahery fo <i class="ti ti-arrow-right" aria-hidden="true"></i></a>
       </div>
+      <img src="/assets/ivotoerana.jpg" alt="Ivotoeran'ny Maherifo" class="h-64 w-full object-cover md:h-full" loading="lazy" />
     </div>
   </div>
 </section>

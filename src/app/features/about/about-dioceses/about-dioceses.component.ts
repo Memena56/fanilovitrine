@@ -1,19 +1,17 @@
-import { Component, OnInit } from '@angular/core';
-import { CommonModule } from '@angular/common';
-import { AboutSidebarComponent } from '../about-sidebar/about-sidebar.component';
+import { Component } from '@angular/core';
+import { ComingSoonComponent, ComingSoonLink } from '../../../shared/components/coming-soon/coming-soon.component';
 
 @Component({
   selector: 'app-about-dioceses',
-  imports: [CommonModule, AboutSidebarComponent],
+  standalone: true,
+  imports: [ComingSoonComponent],
   templateUrl: './about-dioceses.component.html',
   styleUrl: './about-dioceses.component.css'
 })
-export class AboutDiocesesComponent implements OnInit {
-  animationClass = 'page-enter';
-
-  ngOnInit(): void {
-      setTimeout(() => {
-        this.animationClass = 'page-enter page-enter-active';
-      }, 50);
-  }
+export class AboutDiocesesComponent {
+  readonly links: ComingSoonLink[] = [
+    { label: "Tantaran'ny Fikambanana", path: '/mombamomba/tantara', icon: 'ti-history' },
+    { label: 'Rafitra sy Mpikambana', path: '/mombamomba/rafitra', icon: 'ti-sitemap' },
+    { label: 'Momba ny Fanilo', path: '/mombamomba', icon: 'ti-info-circle' },
+  ];
 }

@@ -14,6 +14,15 @@ export class AboutLeadersComponent implements OnInit {
   aumoniers: Gouvernance[] = [];
   commissaires: Gouvernance[] = [];
   loading = true;
+  tab: 'commissaire' | 'aumonier' = 'commissaire';
+
+  /** Selected list, most recent first. */
+  get list(): Gouvernance[] {
+    const l = this.tab === 'commissaire' ? this.commissaires : this.aumoniers;
+    return [...l].sort((a, b) => b.startYear - a.startYear);
+  }
+  get current(): Gouvernance | undefined { return this.list[0]; }
+  get others(): Gouvernance[] { return this.list.slice(1); }
   animationClass = 'page-enter';
 
   constructor(private aboutService: AboutService) {}

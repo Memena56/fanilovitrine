@@ -15,12 +15,12 @@ export class AboutSidebarComponent {
   isOpen = false;
 
   links = [
-    { path: 'mombamomba/tantara', label: "Tantaran'ny Fikambanana" },
-    { path: 'mombamomba/mpitondra', label: "Aomonie sy Filoha Iombonana nifandimby" },
-    { path: 'mombamomba/aim-panahy', label: "Lovam-panahin'ny Fikambanana" },
-    { path: 'mombamomba/rafitra', label: "Rafitra sy Mpikambana" },
-    { path: 'mombamomba/diosezy', label: "Diosezy misy Fanilon'i Madagasikara" },
-    { path: 'lahasa', label: "Lahasan'ny Fikambanana" }
+    { path: 'mombamomba/tantara', label: "Tantaran'ny Fikambanana", icon: 'ti-history' },
+    { path: 'mombamomba/mpitondra', label: "Aomonie sy Filoha Iombonana nifandimby", icon: 'ti-users' },
+    { path: 'mombamomba/aim-panahy', label: "Lovam-panahin'ny Fikambanana", icon: 'ti-flame' },
+    { path: 'mombamomba/rafitra', label: "Rafitra sy Mpikambana", icon: 'ti-sitemap' },
+    { path: 'mombamomba/diosezy', label: "Diosezy misy Fanilon'i Madagasikara", icon: 'ti-map-pin' },
+    { path: 'lahasa', label: "Lahasan'ny Fikambanana", icon: 'ti-briefcase' }
   ];
 
   constructor(private router: Router) {
@@ -31,6 +31,10 @@ export class AboutSidebarComponent {
       });
 
     this.currentPath = this.router.url.replace(/^\//, '');
+  }
+
+  get currentLabel(): string {
+    return this.links.find(l => l.path === this.currentPath)?.label ?? "Ato amin'ity fizaràna ity";
   }
 
   navigateTo(path: string) {
