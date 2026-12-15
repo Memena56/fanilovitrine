@@ -7,6 +7,7 @@ import { DomSanitizer, SafeHtml } from '@angular/platform-browser';
 import { Lightbox } from 'ngx-lightbox';
 import { LightboxModule } from 'ngx-lightbox';
 import { Router } from '@angular/router';
+import { SeoService } from '../../../core/seo.service';
 
 @Component({
   selector: 'app-news-detail',
@@ -31,7 +32,8 @@ export class NewsDetailComponent implements OnInit {
     private newsService: NewsService,
     private sanitizer: DomSanitizer,
     private lightbox: Lightbox,
-    private router: Router
+    private router: Router,
+    private seo: SeoService
   ) {}
 
   ngOnInit() {
@@ -48,6 +50,7 @@ export class NewsDetailComponent implements OnInit {
       next: (data) => {
         if(data) {
           this.newsItem = data;
+          this.seo.set({ title: data.title, description: data.introduction || data.content, image: data.photo, path: '/vaovao/' + data.slug });
           this.safeContent = this.sanitizer.bypassSecurityTrustHtml(data.content || '');
           this.prepareAlbum(data.othersPhotos || []);
           this.loadRelatedNews(data);

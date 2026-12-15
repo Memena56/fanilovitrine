@@ -6,7 +6,7 @@ import { BreadcrumbComponent } from './shared/components/breadcrum/breadcrum.com
 import { filter } from 'rxjs/operators';
 import { CommonModule } from '@angular/common';
 import { RouterModule } from '@angular/router';
-import { Title } from '@angular/platform-browser';
+import { SeoService } from './core/seo.service';
 import { Event } from '../app/features/events/events.service';
 import { trigger, transition, style, animate } from '@angular/animations';
 
@@ -46,7 +46,7 @@ export class AppComponent {
 
   private router = inject(Router);
   private activatedRoute = inject(ActivatedRoute);
-  private titleService = inject(Title);
+  private seo = inject(SeoService);
 
   constructor() {
     this.router.events.pipe(
@@ -65,19 +65,16 @@ export class AppComponent {
       }
 
       const data = route.snapshot.data;
-      console.log('Route data:', data);
+      const path = currentRoute ? '/' + currentRoute : '/';
+      const isPrivate = currentRoute === 'login' || currentRoute.endsWith('dashboard');
 
-      if (data['title']) {
-        this.titleService.setTitle(data['title']);
-      } else if (data['dynamicTitle']) {
+      if (data['dynamicTitle'] && data['event']) {
         const event = data['event'] as Event;
-        if (event && event.title) {
-          this.titleService.setTitle(`${event.title} - Fanilon'I Madagasikara`);
-        } else {
-          this.titleService.setTitle('Fanilon\'I Madagasikara');
-        }
+        this.seo.set({ title: event.title, description: event.introduction, image: event.photo, path });
       } else {
-        this.titleService.setTitle('Fanilon\'I Madagasikara');
+        // Pages that load their own content (news, products) refine this once loaded.
+        const notFound = route.snapshot.routeConfig?.path === '**';
+        this.seo.set({ title: data['title'], path, noindex: isPrivate || notFound });
       }
     });
   }
