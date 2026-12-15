@@ -4,6 +4,7 @@ import { RouterModule } from '@angular/router';
 import { EventsService, Event } from '../events/events.service';
 import { NewsService, News } from '../news/news.service';
 import { Router } from '@angular/router';
+import { HomeMapComponent } from './home-map/home-map.component';
 import { activityIcon, parseCards, ActivityCard } from '../../shared/activity-icons/activity-icons';
 // import { DiocesesMapComponent } from '../dioceses-map/dioceses-map.component';
 @Component({
@@ -11,7 +12,8 @@ import { activityIcon, parseCards, ActivityCard } from '../../shared/activity-ic
   standalone: true,
   imports: [
     CommonModule,
-    RouterModule
+    RouterModule,
+    HomeMapComponent
     // DiocesesMapComponent
   ],
   templateUrl: './home.component.html',
