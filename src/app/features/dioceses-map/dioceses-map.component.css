@@ -1,5 +1,22 @@
-    #map {
-    width: 100%;
-    height: 600px;
-    border-radius: 1rem;
-    }
+:host { display: block; }
+
+:host ::ng-deep .leaflet-container { background: transparent; font-family: inherit; }
+
+/* Faritra pins */
+:host ::ng-deep .fanilo-pin {
+  display: flex; align-items: flex-end; justify-content: center;
+  font-size: 26px; line-height: 1; color: #6d28d9;
+  filter: drop-shadow(0 2px 2px rgba(42, 37, 94, .35));
+  transition: transform .15s ease;
+}
+:host ::ng-deep .fanilo-pin:hover { transform: scale(1.15); color: #2A255E; }
+
+/* Pin name label */
+:host ::ng-deep .fanilo-pin-label {
+  background: #2A255E; color: #fff; border: 0; border-radius: 999px;
+  padding: 4px 12px; font-weight: 700; font-size: 14px; box-shadow: 0 6px 16px -6px rgba(42, 37, 94, .5);
+}
+:host ::ng-deep .fanilo-pin-label::before { border-top-color: #2A255E; }
+
+/* District hover label */
+:host ::ng-deep .fanilo-tip { border-radius: 12px; border: 1px solid #E6E4F5; color: #2A255E; font-size: 13px; }

@@ -1,8 +1,97 @@
-    <section id="map-section" class="relative isolate overflow-hidden bg-white py-20 sm:py-16">
-    <div class="mx-auto max-w-7xl px-6 lg:px-8">
-        <h2 class="text-3xl font-extrabold text-center text-[#2A255E] mb-12">
-        Fanilon’I Madagasikara manerana ny Diosezy
-        </h2>
-        <div id="map" class="rounded-2xl shadow-xl overflow-hidden" style="height: 600px;"></div>
+<div class="grid gap-6 lg:grid-cols-[minmax(0,1fr)_24rem] lg:items-start">
+  <!-- MAP -->
+  <div class="relative overflow-hidden rounded-3xl bg-lav-soft ring-1 ring-line">
+    <div #mapEl class="h-[70vh] min-h-[26rem] w-full lg:h-[44rem]" role="region" aria-label="Sarintanin'i Madagasikara: diosezy sy faritra misy Fanilo"></div>
+
+    <div *ngIf="loading" class="absolute inset-0 flex items-center justify-center text-mute">
+      <i class="ti ti-loader-2 mr-2 animate-spin" aria-hidden="true"></i> Mampiditra ny sarintany…
     </div>
-    </section>
+    <div *ngIf="failed" class="absolute inset-0 flex items-center justify-center p-6 text-center text-mute">
+      Tsy nety ny fampidirana ny sarintany. Andramo indray.
+    </div>
+
+    <!-- Legend -->
+    <div class="pointer-events-none absolute left-3 top-3 z-[500] rounded-2xl bg-white/95 px-4 py-3 text-sm shadow-sm ring-1 ring-line">
+      <div class="flex items-center gap-2"><span class="h-3.5 w-3.5 rounded-sm bg-[#93c5fd] ring-1 ring-[#1e3a8a]"></span> Diosezy</div>
+      <div class="mt-1.5 flex items-center gap-2"><span class="h-3.5 w-3.5 rounded-sm bg-[#8b5cf6]"></span> Distrika misy Fanilo</div>
+      <div class="mt-1.5 flex items-center gap-2"><i class="ti ti-map-pin-filled text-base text-[#6d28d9]" aria-hidden="true"></i> Faritra</div>
+    </div>
+  </div>
+
+  <!-- SIDE LIST -->
+  <aside class="rounded-3xl bg-white p-5 ring-1 ring-line sm:p-6 lg:sticky lg:top-28 lg:max-h-[44rem] lg:overflow-y-auto" aria-live="polite">
+
+    <!-- 1. All dioceses -->
+    <ng-container *ngIf="!selectedDiocese">
+      <h2 class="text-xl font-bold text-ink">Diosezy {{ dioceses.length }}</h2>
+      <p class="mt-1 text-sm text-mute">{{ totalFaritra }} faritra · {{ totalFivondronana }} fivondronana voasoratra</p>
+      <p class="mt-3 text-sm text-mute">Tsindrio ny diosezy iray eo amin'ny sarintany na eto ambany.</p>
+      <ul class="mt-4 divide-y divide-line">
+        <li *ngFor="let d of dioceses">
+          <button type="button" (click)="selectDiocese(d)"
+                  class="flex w-full items-center justify-between gap-3 py-2.5 text-left hover:text-ink-soft">
+            <span class="font-semibold text-ink">{{ d.name }}</span>
+            <span class="shrink-0 text-sm text-mute">
+              <ng-container *ngIf="d.faritra.length">{{ d.faritra.length }} faritra</ng-container>
+              <i class="ti ti-chevron-right ml-1" aria-hidden="true"></i>
+            </span>
+          </button>
+        </li>
+      </ul>
+    </ng-container>
+
+    <!-- 2. One diocese: its faritra -->
+    <ng-container *ngIf="selectedDiocese && !selectedFaritra">
+      <button type="button" (click)="backToAll()" class="inline-flex items-center gap-1 text-sm font-semibold text-ink-soft hover:text-ink">
+        <i class="ti ti-arrow-left" aria-hidden="true"></i> Diosezy rehetra
+      </button>
+      <h2 class="mt-3 text-2xl font-bold text-ink">Diosezy {{ selectedDiocese.name }}</h2>
+
+      <p *ngIf="!selectedDiocese.faritra.length && !selectedDiocese.otherFivondronana.length" class="mt-4 text-mute">
+        Mbola tsy misy faritra voasoratra ho an'ity diosezy ity.
+      </p>
+
+      <div *ngFor="let g of faritraGroups" class="mt-5">
+        <h3 *ngIf="g.vikaria" class="text-xs font-semibold uppercase tracking-[.12em] text-mute">{{ g.vikaria }}</h3>
+        <h3 *ngIf="!g.vikaria" class="text-xs font-semibold uppercase tracking-[.12em] text-mute">Faritra</h3>
+        <ul class="mt-2 grid gap-2">
+          <li *ngFor="let f of g.items">
+            <button type="button" (click)="selectFaritra(f)"
+                    class="flex w-full items-center justify-between gap-3 rounded-2xl bg-lav-soft px-4 py-3 text-left transition-colors hover:bg-lav">
+              <span class="flex items-center gap-2 font-semibold text-ink">
+                <i class="ti text-lg" [ngClass]="f.pin ? 'ti-map-pin-filled text-[#6d28d9]' : 'ti-map-pin-off text-mute'" aria-hidden="true"></i>
+                {{ f.name }}
+              </span>
+              <span class="shrink-0 text-sm text-mute">{{ f.fivondronana.length }} fiv. <i class="ti ti-chevron-right" aria-hidden="true"></i></span>
+            </button>
+          </li>
+        </ul>
+      </div>
+
+      <div *ngIf="selectedDiocese.otherFivondronana.length" class="mt-6">
+        <h3 class="text-xs font-semibold uppercase tracking-[.12em] text-mute">Fivondronana {{ selectedDiocese.faritra.length ? 'hafa' : '' }}</h3>
+        <ul class="mt-2 grid gap-1.5 text-ink">
+          <li *ngFor="let v of selectedDiocese.otherFivondronana" class="flex gap-2"><i class="ti ti-point-filled mt-1 text-xs text-sun" aria-hidden="true"></i>{{ v }}</li>
+        </ul>
+      </div>
+    </ng-container>
+
+    <!-- 3. One faritra: its fivondronana -->
+    <ng-container *ngIf="selectedDiocese && selectedFaritra">
+      <button type="button" (click)="backToDiocese()" class="inline-flex items-center gap-1 text-sm font-semibold text-ink-soft hover:text-ink">
+        <i class="ti ti-arrow-left" aria-hidden="true"></i> Diosezy {{ selectedDiocese.name }}
+      </button>
+      <p class="mt-3 text-xs font-semibold uppercase tracking-[.12em] text-mute">
+        Faritra<ng-container *ngIf="selectedFaritra.vikaria"> · Vikaria {{ selectedFaritra.vikaria }}</ng-container>
+      </p>
+      <h2 class="mt-1 flex items-center gap-2 text-2xl font-bold text-ink">
+        <i class="ti ti-map-pin-filled text-[#6d28d9]" aria-hidden="true"></i>{{ selectedFaritra.name }}
+      </h2>
+      <h3 class="mt-5 text-xs font-semibold uppercase tracking-[.12em] text-mute">Fivondronana ({{ selectedFaritra.fivondronana.length }})</h3>
+      <p *ngIf="!selectedFaritra.fivondronana.length" class="mt-2 text-mute">Mbola tsy misy fivondronana voasoratra.</p>
+      <ul class="mt-2 grid gap-2">
+        <li *ngFor="let v of selectedFaritra.fivondronana" class="rounded-2xl bg-lav-soft px-4 py-2.5 font-medium text-ink">{{ v }}</li>
+      </ul>
+    </ng-container>
+  </aside>
+</div>
