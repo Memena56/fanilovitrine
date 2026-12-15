@@ -26,6 +26,18 @@ export class ContactComponent {
   notificationMessage = '';
   sending = false;
 
+  /** 3-step form: 1 Antony, 2 Mombamomba, 3 Zava-nitranga */
+  step = 1;
+  readonly steps = ['Antony', 'Mombamomba', 'Zava-nitranga'];
+
+  next() {
+    if (this.step < 3) this.step++;
+  }
+
+  back() {
+    if (this.step > 1) this.step--;
+  }
+
   readonly genres = [
     { value: 'lahy', label: 'Lahy' },
     { value: 'vavy', label: 'Vavy' },
@@ -53,6 +65,7 @@ export class ContactComponent {
         this.notificationType = 'success';
         this.sending = false;
         this.resetForm();
+        this.step = 1;
         this.autoCloseNotification();
       },
       error: (err) => {

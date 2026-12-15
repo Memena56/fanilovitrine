@@ -16,18 +16,26 @@
 }
 
 html, body { height: 100%; }
+/* Larger base text on bigger screens: everything sized in rem grows with it */
+html { font-size: 100%; }
+@media (min-width: 768px) { html { font-size: 106.25%; } }   /* 17px */
+@media (min-width: 1280px) { html { font-size: 112.5%; } }   /* 18px */
 html, body { overflow-x: clip; } /* keep off-screen menus from widening the page on phones */
-body { margin: 0; font-family: var(--font-sans); color: var(--color-ink); -webkit-font-smoothing: antialiased; }
+body { margin: 0; font-size: 1.0625rem; line-height: 1.6; font-family: var(--font-sans); color: var(--color-ink); -webkit-font-smoothing: antialiased; }
 
 @layer components {
-  .container-x { width: 100%; max-width: 72rem; margin-inline: auto; padding-inline: 1.25rem; }
+  .container-x { width: 100%; max-width: 86rem; margin-inline: auto; padding-inline: 1.25rem; }
   @media (min-width: 640px) { .container-x { padding-inline: 2rem; } }
-  @media (min-width: 1024px) { .container-x { padding-inline: 2.5rem; } }
+  @media (min-width: 1024px) { .container-x { padding-inline: 3rem; } }
+  /* Full-width bar: content runs to the screen edges (header, top news bar) */
+  .edge-x { width: 100%; padding-inline: 1.25rem; }
+  @media (min-width: 640px) { .edge-x { padding-inline: 2rem; } }
+  @media (min-width: 1024px) { .edge-x { padding-inline: 3rem; } }
 
-  .btn { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; border-radius: 9999px; padding: .75rem 1.4rem; font-weight: 600; font-size: .95rem; line-height: 1.2; transition: background-color .2s, color .2s, border-color .2s, transform .2s; cursor: pointer; text-decoration: none; border: 1.5px solid transparent; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; border-radius: 9999px; padding: .8rem 1.5rem; font-weight: 600; font-size: 1rem; line-height: 1.2; transition: background-color .2s, color .2s, border-color .2s, transform .2s; cursor: pointer; text-decoration: none; border: 1.5px solid transparent; }
   .btn:active { transform: scale(.98); }
   .btn:disabled { opacity: .6; cursor: not-allowed; }
-  .btn-sm { padding: .5rem 1rem; font-size: .85rem; }
+  .btn-sm { padding: .55rem 1.1rem; font-size: .9rem; }
   .btn-ink { background: var(--color-ink); color: #fff; }
   .btn-ink:hover { background: var(--color-ink-soft); }
   .btn-sun { background: var(--color-sun); color: var(--color-ink); }
@@ -38,30 +46,30 @@ body { margin: 0; font-family: var(--font-sans); color: var(--color-ink); -webki
   .btn-danger { background: #fff; color: #A32D2D; border-color: var(--color-line); }
   .btn-danger:hover { border-color: #A32D2D; background: #FCEBEB; }
 
-  .eyebrow { display: inline-block; font-size: .75rem; letter-spacing: .08em; text-transform: uppercase; font-weight: 600; color: var(--color-ink); background: var(--color-sun); padding: .3rem .8rem; border-radius: 9999px; }
+  .eyebrow { display: inline-block; font-size: .8rem; letter-spacing: .08em; text-transform: uppercase; font-weight: 600; color: var(--color-ink); background: var(--color-sun); padding: .3rem .8rem; border-radius: 9999px; }
   .eyebrow-soft { background: var(--color-lav); color: var(--color-ink-soft); }
 
   .card { background: #fff; border: 1px solid var(--color-line); border-radius: 1.25rem; overflow: hidden; }
   .card-hover { transition: transform .25s, box-shadow .25s, border-color .25s; }
   .card-hover:hover { transform: translateY(-4px); box-shadow: 0 14px 30px rgba(42,37,94,.12); border-color: transparent; }
 
-  .tag { display: inline-block; font-size: .75rem; font-weight: 600; color: var(--color-ink-soft); background: var(--color-lav); padding: .2rem .65rem; border-radius: 9999px; }
-  .chip { display: inline-flex; align-items: center; gap: .4rem; padding: .5rem 1rem; border-radius: 9999px; border: 1.5px solid var(--color-line); font-size: .875rem; font-weight: 500; background: #fff; color: var(--color-ink); cursor: pointer; transition: all .2s; }
+  .tag { display: inline-block; font-size: .8rem; font-weight: 600; color: var(--color-ink-soft); background: var(--color-lav); padding: .2rem .65rem; border-radius: 9999px; }
+  .chip { display: inline-flex; align-items: center; gap: .4rem; padding: .5rem 1rem; border-radius: 9999px; border: 1.5px solid var(--color-line); font-size: .95rem; font-weight: 500; background: #fff; color: var(--color-ink); cursor: pointer; transition: all .2s; }
   .chip:hover { border-color: var(--color-ink); }
   .chip-on, .chip-on:hover { background: var(--color-ink); color: #fff; border-color: var(--color-ink); }
 
   .icon-box { width: 2.75rem; height: 2.75rem; border-radius: .9rem; background: var(--color-lav); color: var(--color-ink); display: inline-flex; align-items: center; justify-content: center; font-size: 1.35rem; flex: none; }
 
-  .field-label { display: block; font-size: .875rem; font-weight: 600; margin-bottom: .4rem; color: var(--color-ink); }
-  .field { width: 100%; border: 1.5px solid var(--color-line); border-radius: .8rem; padding: .7rem .9rem; font: inherit; font-size: .95rem; color: var(--color-ink); background: #fff; transition: border-color .2s, box-shadow .2s; }
+  .field-label { display: block; font-size: .95rem; font-weight: 600; margin-bottom: .4rem; color: var(--color-ink); }
+  .field { width: 100%; border: 1.5px solid var(--color-line); border-radius: .8rem; padding: .7rem .9rem; font: inherit; font-size: 1rem; color: var(--color-ink); background: #fff; transition: border-color .2s, box-shadow .2s; }
   .field:focus { outline: none; border-color: var(--color-ink); box-shadow: 0 0 0 3px rgba(42,37,94,.12); }
 
   .section { padding-block: 3.5rem; }
   @media (min-width: 768px) { .section { padding-block: 4.5rem; } }
-  .h-display { font-size: clamp(2.2rem, 5vw, 3.4rem); line-height: 1.05; font-weight: 700; letter-spacing: -.01em; }
-  .h-section { font-size: clamp(1.7rem, 3.5vw, 2.4rem); line-height: 1.1; font-weight: 700; letter-spacing: -.01em; }
-  .text-lead { font-size: 1.05rem; line-height: 1.7; color: var(--color-mute); }
-  @media (min-width: 768px) { .text-lead { font-size: 1.15rem; } }
+  .h-display { font-size: clamp(2.3rem, 5vw, 3.8rem); line-height: 1.05; font-weight: 700; letter-spacing: -.01em; }
+  .h-section { font-size: clamp(1.8rem, 3.5vw, 2.6rem); line-height: 1.1; font-weight: 700; letter-spacing: -.01em; }
+  .text-lead { font-size: 1.1rem; line-height: 1.7; color: var(--color-mute); }
+  @media (min-width: 768px) { .text-lead { font-size: 1.2rem; } }
 
   /* Fanilo identity pattern (sampana symbols, white on transparent) */
   .fanilo-pattern { background-image: url('/assets/fanilo-pattern-tile.png'); background-repeat: repeat; background-position: center; background-size: 220px auto; }

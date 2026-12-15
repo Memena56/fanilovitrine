@@ -1,5 +1,5 @@
 <article *ngIf="newsItem" class="pb-6">
-  <header class="container-x max-w-4xl pt-10 md:pt-14">
+  <header class="container-x max-w-5xl pt-10 md:pt-14">
     <a routerLink="/vaovao" class="inline-flex items-center gap-1 text-sm font-medium text-ink-soft hover:underline">
       <i class="ti ti-arrow-left" aria-hidden="true"></i> Miverina amin’ny lisitry ny vaovao
     </a>
@@ -11,17 +11,17 @@
     <p class="text-lead mt-5">{{ newsItem.introduction }}</p>
   </header>
 
-  <div class="container-x mt-8 max-w-5xl md:mt-10">
+  <div class="container-x mt-8 max-w-6xl md:mt-10">
     <img [src]="newsItem.photo" [alt]="newsItem.title"
          class="h-64 w-full rounded-[1.75rem] object-cover sm:h-96 lg:h-[30rem]" />
   </div>
 
-  <div class="container-x max-w-3xl">
+  <div class="container-x max-w-4xl">
     <div class="prose prose-lg max-w-none py-10" [innerHTML]="safeContent"></div>
   </div>
 
   <!-- Gallery -->
-  <div *ngIf="newsItem.othersPhotos?.length" class="container-x max-w-5xl">
+  <div *ngIf="newsItem.othersPhotos?.length" class="container-x max-w-6xl">
     <div class="mb-4 flex items-center justify-between">
       <h2 class="text-2xl font-bold">Sary hafa</h2>
       <div class="flex gap-2">

@@ -1,29 +1,29 @@
 <!-- Latest news bar (onja-style announcement strip) -->
 <a *ngIf="latestNews" [routerLink]="['/vaovao', latestNews.slug]"
    class="block bg-ink text-white hover:bg-ink-soft transition-colors">
-  <div class="container-x flex items-center justify-center gap-3 py-2 text-xs sm:text-sm">
-    <span class="hidden sm:inline-flex items-center rounded-full bg-sun px-2.5 py-0.5 text-[11px] font-semibold uppercase tracking-wider text-ink">Vaovao</span>
+  <div class="edge-x flex items-center justify-center gap-3 py-2.5 text-sm sm:text-base">
+    <span class="hidden sm:inline-flex items-center rounded-full bg-sun px-3 py-0.5 text-xs font-semibold uppercase tracking-wider text-ink">Vaovao</span>
     <span class="truncate">{{ latestNews.introduction || latestNews.title }}</span>
     <i class="ti ti-arrow-right text-sun shrink-0" aria-hidden="true"></i>
   </div>
 </a>
 
 <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-line">
-  <nav class="container-x flex items-center justify-between gap-4 py-3" aria-label="Global">
+  <nav class="edge-x flex items-center justify-between gap-4 py-3 lg:py-4" aria-label="Global">
     <a routerLink="/" class="flex items-center gap-3 shrink-0">
-      <img class="h-11 w-auto" src="/assets/logofim.png" alt="Fanilon'I Madagasikara" />
+      <img class="h-14 w-auto lg:h-[4.5rem]" src="/assets/logofim.png" alt="Fanilon'I Madagasikara" />
     </a>
 
-    <div class="hidden lg:flex items-center gap-1">
+    <div class="hidden lg:flex flex-1 items-center justify-center gap-1">
       <a *ngFor="let link of links" [routerLink]="link.path"
-         class="relative rounded-full px-4 py-2 text-[15px] font-medium transition-colors hover:bg-lav-soft"
+         class="relative rounded-full px-4 py-2 text-[1.05rem] font-medium xl:px-5 transition-colors hover:bg-lav-soft"
          [ngClass]="isActive(link.path) ? 'text-ink-soft bg-lav-soft' : 'text-ink'">
         {{ link.label }}
       </a>
     </div>
 
     <div class="flex items-center gap-2">
-      <a routerLink="/ivotoerana" class="btn btn-sm hidden sm:inline-flex"
+      <a routerLink="/ivotoerana" class="btn hidden sm:inline-flex"
          [ngClass]="isActive('/ivotoerana') ? 'btn-ink' : 'btn-sun'">
         Ivotoeran'ny Mahery fo <i class="ti ti-arrow-right" aria-hidden="true"></i>
       </a>

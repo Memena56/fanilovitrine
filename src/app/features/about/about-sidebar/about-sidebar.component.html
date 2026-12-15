@@ -23,7 +23,7 @@
   <div class="mb-3 text-xs font-semibold uppercase tracking-[.08em] text-mute">Ato amin'ity fizaràna ity</div>
   <nav class="flex flex-col gap-1">
     <a *ngFor="let link of links" (click)="navigateTo(link.path)"
-       class="flex items-start gap-3 rounded-xl px-3.5 py-2.5 text-[15px] leading-snug cursor-pointer transition-colors"
+       class="flex items-start gap-3 rounded-xl px-3.5 py-2.5 text-[0.95rem] leading-snug cursor-pointer transition-colors"
        [ngClass]="currentPath === link.path ? 'bg-ink text-white' : 'text-ink hover:bg-lav-soft'">
       <i class="ti mt-0.5 text-lg" [ngClass]="link.icon" aria-hidden="true"></i>{{ link.label }}
     </a>
