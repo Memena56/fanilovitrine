@@ -2,6 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ActivatedRoute, Router } from '@angular/router';
 import { ArticlesService, Article } from '../articles.service';
+import { SeoService } from '../../../core/seo.service';
 
 @Component({
   standalone: true,
@@ -18,7 +19,8 @@ export class ArticleDetailComponent implements OnInit {
   constructor(
     private route: ActivatedRoute,
     public router: Router,
-    private articleService: ArticlesService
+    private articleService: ArticlesService,
+    private seo: SeoService
   ) {}
 
   ngOnInit(): void {
@@ -32,6 +34,7 @@ export class ArticleDetailComponent implements OnInit {
     this.articleService.getArticleBySlug(slug).subscribe({
       next: data => {
         this.article = data;
+        this.seo.set({ title: data.title, description: data.description, image: data.images?.[0], path: '/shop/' + data.slug });
       },
       error: () => this.router.navigate(['/404'])
     });

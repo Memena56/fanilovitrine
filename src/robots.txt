@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+Disallow: /login
+Disallow: /vaovao/dashboard
+Disallow: /shop/articles-dashboard
+Disallow: /ivotoerana/dashboard
+
+Sitemap: https://fanilonimadagasikara.mg/sitemap.xml
