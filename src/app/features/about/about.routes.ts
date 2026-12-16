@@ -1,4 +1,5 @@
 import { Routes } from "@angular/router";
+import { authGuard } from "../../core/auth.guard";
 import { AboutComponent } from "./about.component";
 import { AboutHistoryComponent } from "./about-history/about-history.component";
 import { AboutLeadersComponent } from "./about-leaders/about-leaders.component";
@@ -24,5 +25,9 @@ export const aboutRoutes: Routes = [
     },
     { path: 'diosezy', component: AboutDiocesesComponent,
         data: { title: 'Diosezy - Fanilon\'I Madagasikara'}
+    },
+    { path: 'dashboard', canActivate: [authGuard],
+        loadComponent: () => import('./about-dashboard/about-dashboard.component').then(m => m.AboutDashboardComponent),
+        data: { title: 'Momba ny Fanilo - Admin' }
     }
 ]

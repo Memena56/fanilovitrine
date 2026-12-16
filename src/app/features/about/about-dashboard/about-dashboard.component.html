@@ -1,0 +1,66 @@
+<app-admin-shell active="about">
+  <div class="mb-6 flex flex-wrap items-center justify-between gap-3">
+    <div>
+      <h1 class="h-section">Momba ny Fanilo</h1>
+      <p class="mt-1 text-sm text-mute">Ireo sary eo amin'ny pejy "Momba ny Fanilo". Ovay ny lohateny, ny fanazavana na ny sary, dia tsindrio "Tehirizina".</p>
+    </div>
+    <a routerLink="/mombamomba" target="_blank" class="btn btn-outline"><i class="ti ti-external-link" aria-hidden="true"></i> Hijery ny pejy</a>
+  </div>
+
+  <p *ngIf="error" class="card p-4 text-red-700">{{ error }}</p>
+
+  <div class="flex flex-col gap-4">
+    <form *ngFor="let t of tiles; let i = index" (ngSubmit)="save(t)"
+          class="card grid gap-5 p-4 sm:p-5 md:grid-cols-[14rem_1fr_auto]">
+
+      <!-- Photo -->
+      <div>
+        <div class="relative aspect-[4/3] overflow-hidden rounded-2xl" [ngClass]="t.contain ? 'bg-lav' : 'bg-ink-deep'">
+          <img [src]="t.preview || t.image" alt="" class="h-full w-full" [ngClass]="t.contain ? 'object-contain p-3' : 'object-cover'" />
+          <span class="absolute left-2 top-2 inline-flex h-8 w-8 items-center justify-center rounded-full bg-white text-ink shadow">
+            <i class="ti" [ngClass]="t.icon" aria-hidden="true"></i>
+          </span>
+        </div>
+        <label class="btn btn-outline mt-2 w-full cursor-pointer !text-sm">
+          <i class="ti ti-photo-up" aria-hidden="true"></i> Hanova sary
+          <input type="file" accept="image/jpeg,image/png,image/webp" class="sr-only" (change)="onFile(t, $event)" />
+        </label>
+        <label class="mt-2 flex items-center gap-2 text-sm text-mute">
+          <input type="checkbox" [(ngModel)]="t.contain" [name]="'contain' + i" (ngModelChange)="t.saved = false" />
+          Asehoy manontolo ny sary (ho an'ny tabilao)
+        </label>
+      </div>
+
+      <!-- Text -->
+      <div class="flex min-w-0 flex-col gap-3">
+        <div class="text-xs font-semibold uppercase tracking-wider text-mute">0{{ i + 1 }} · Mankany amin'ny {{ t.link }}</div>
+        <label class="block">
+          <span class="text-sm font-semibold">Lohateny</span>
+          <input [(ngModel)]="t.title" [name]="'title' + i" required maxlength="120" (ngModelChange)="t.saved = false"
+                 class="mt-1 w-full rounded-xl border border-line px-3 py-2 focus:border-ink focus:outline-none" />
+        </label>
+        <label class="block">
+          <span class="text-sm font-semibold">Fanazavana fohy</span>
+          <textarea [(ngModel)]="t.text" [name]="'text' + i" rows="3" maxlength="400" (ngModelChange)="t.saved = false"
+                    class="mt-1 w-full rounded-xl border border-line px-3 py-2 focus:border-ink focus:outline-none"></textarea>
+        </label>
+        <div class="flex items-center gap-3">
+          <button type="submit" class="btn btn-ink" [disabled]="t.saving || !t.title.trim()">
+            <i class="ti" [ngClass]="t.saving ? 'ti-loader-2 animate-spin' : 'ti-device-floppy'" aria-hidden="true"></i> Tehirizina
+          </button>
+          <span *ngIf="t.saved" class="text-sm font-semibold text-green-700"><i class="ti ti-check" aria-hidden="true"></i> Voatahiry</span>
+        </div>
+      </div>
+
+      <!-- Order -->
+      <div class="flex gap-2 md:flex-col">
+        <button type="button" class="btn btn-outline btn-icon" title="Hampakatra" (click)="move(i, -1)" [disabled]="i === 0 || ordering">
+          <i class="ti ti-arrow-up" aria-hidden="true"></i>
+        </button>
+        <button type="button" class="btn btn-outline btn-icon" title="Hampidina" (click)="move(i, 1)" [disabled]="i === tiles.length - 1 || ordering">
+          <i class="ti ti-arrow-down" aria-hidden="true"></i>
+        </button>
+      </div>
+    </form>
+  </div>
+</app-admin-shell>

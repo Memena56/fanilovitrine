@@ -11,10 +11,11 @@ import { AuthService } from '../../../core/auth.service';
   templateUrl: './admin-shell.component.html',
 })
 export class AdminShellComponent {
-  @Input() active: 'news' | 'shop' | 'ivo' = 'news';
+  @Input() active: 'news' | 'about' | 'shop' | 'ivo' = 'news';
 
   readonly items = [
     { key: 'news', path: '/vaovao/dashboard', icon: 'ti-news', label: 'Vaovao' },
+    { key: 'about', path: '/mombamomba/dashboard', icon: 'ti-info-circle', label: 'Momba ny Fanilo' },
     { key: 'shop', path: '/shop/articles-dashboard', icon: 'ti-shopping-bag', label: 'My Fanilo Shop' },
     { key: 'ivo', path: '/ivotoerana/dashboard', icon: 'ti-shield-heart', label: "Ivotoeran'ny Maherifo" },
   ];

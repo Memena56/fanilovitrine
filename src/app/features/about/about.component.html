@@ -10,7 +10,11 @@
 
 <!-- Bento grid: photo tiles of different sizes, title and text over the photo -->
 <section id="about-us" class="section">
-  <div class="container-x grid auto-rows-[17rem] gap-4 sm:grid-cols-2 sm:auto-rows-[18rem] lg:grid-cols-4 lg:gap-5">
+  <!-- placeholders while the tiles load -->
+  <div *ngIf="loading" class="container-x grid auto-rows-[17rem] gap-4 sm:grid-cols-2 sm:auto-rows-[18rem] lg:grid-cols-4 lg:gap-5" aria-hidden="true">
+    <div *ngFor="let n of [0,1,2,3,4,5]" class="animate-pulse rounded-[1.5rem] bg-lav" [ngClass]="tileSize(n)"></div>
+  </div>
+  <div *ngIf="!loading" class="container-x grid auto-rows-[17rem] gap-4 sm:grid-cols-2 sm:auto-rows-[18rem] lg:grid-cols-4 lg:gap-5">
     <a *ngFor="let s of sections; let i = index" [routerLink]="s.link"
        class="group relative isolate flex flex-col justify-end overflow-hidden rounded-[1.5rem] p-6 sm:p-7"
        [ngClass]="[tileSize(i), s.contain ? 'bg-lav text-ink' : 'bg-ink-deep text-white']">
