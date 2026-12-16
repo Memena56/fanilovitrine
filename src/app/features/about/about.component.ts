@@ -19,7 +19,7 @@ export class AboutComponent implements OnInit {
   constructor(private aboutSections: AboutSectionsService) {}
 
   ngOnInit(): void {
-    this.aboutSections.getAll().subscribe({
+    this.aboutSections.getAllOrDefault().subscribe({
       next: tiles => { this.sections = tiles; this.loading = false; },
       error: () => { this.loading = false; },
     });

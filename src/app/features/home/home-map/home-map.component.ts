@@ -53,7 +53,7 @@ export class HomeMapComponent implements OnInit, AfterViewInit, OnDestroy {
   ngOnInit(): void {
     forkJoin({
       shapes: this.http.get<HomeShapes>('/assets/map/madagascar-home.json'),
-      dioceses: this.diocesesService.getAll(),
+      dioceses: this.diocesesService.getAllOrDefault(),
     }).subscribe({
       next: ({ shapes, dioceses }) => {
         const areas: Area[] = shapes.areas.map(a => ({ name: a.name, diocese: a.diocese, polys: toPolys(a.d) }));
