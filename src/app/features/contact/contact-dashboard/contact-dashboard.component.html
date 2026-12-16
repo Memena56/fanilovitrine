@@ -45,7 +45,27 @@
           </button>
         </div>
       </div>
-      <p class="mt-3 whitespace-pre-line leading-relaxed">{{ contact.message }}</p>
+      <div class="mt-3 grid gap-4" [ngClass]="contact.audio ? 'md:grid-cols-[1fr_minmax(16rem,22rem)]' : ''">
+        <p *ngIf="contact.message?.trim(); else noText" class="whitespace-pre-line leading-relaxed">{{ contact.message }}</p>
+        <ng-template #noText><p class="text-sm italic text-mute">Tsy nisy soratra: feo ihany no nalefa.</p></ng-template>
+
+        <!-- Voice recording: the address is fetched only when an admin asks to listen (it expires after an hour). -->
+        <div *ngIf="contact.audio" class="rounded-xl bg-lav-soft p-3">
+          <div class="mb-2 flex items-center gap-2 text-sm font-semibold">
+            <i class="ti ti-microphone" aria-hidden="true"></i> Feo voaraikitra
+            <span *ngIf="contact.audio.duration" class="font-normal text-mute">· {{ duration(contact.audio.duration) }}</span>
+          </div>
+          <audio *ngIf="audioUrls[contact._id!] as url; else loadAudio" [src]="url" controls autoplay preload="auto"
+                 class="w-full" (error)="audioFailed(contact)"></audio>
+          <ng-template #loadAudio>
+            <button type="button" class="btn btn-outline btn-sm" (click)="listen(contact)" [disabled]="audioLoading[contact._id!]">
+              <i class="ti ti-player-play-filled" aria-hidden="true"></i>
+              {{ audioLoading[contact._id!] ? 'Miandry…' : 'Henoy ny feo' }}
+            </button>
+            <p *ngIf="audioErrors[contact._id!]" class="mt-2 text-sm text-[#A32D2D]">{{ audioErrors[contact._id!] }}</p>
+          </ng-template>
+        </div>
+      </div>
     </article>
     <div *ngIf="filteredContacts.length === 0" class="rounded-2xl border border-dashed border-line bg-white px-6 py-14 text-center text-mute">
       <i class="ti ti-inbox text-3xl" aria-hidden="true"></i>

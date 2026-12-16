@@ -17,6 +17,11 @@ export class ContactDashboardComponent implements OnInit {
   contacts: Contact[] = [];
   filteredContacts: Contact[] = [];
 
+  /** Signed (short-lived) addresses of the voice recordings, by report id, once asked for. */
+  audioUrls: Record<string, string> = {};
+  audioLoading: Record<string, boolean> = {};
+  audioErrors: Record<string, string> = {};
+
   selectedFait: string = 'all';
   selectedStatus: string = 'all';
   sortOrder: 'asc' | 'desc' = 'desc';
@@ -107,6 +112,35 @@ export class ContactDashboardComponent implements OnInit {
         error: (err) => console.error('Erreur suppression:', err),
       });
     }
+  }
+
+  duration(seconds: number): string {
+    const s = Math.round(seconds);
+    return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
+  }
+
+  listen(contact: Contact) {
+    const id = contact._id!;
+    this.audioLoading[id] = true;
+    delete this.audioErrors[id];
+    this.contactService.getAudioUrl(id).subscribe({
+      next: ({ url }) => {
+        this.audioUrls[id] = url;
+        this.audioLoading[id] = false;
+      },
+      error: (err) => {
+        console.error('Erreur audio:', err);
+        this.audioLoading[id] = false;
+        this.audioErrors[id] = "Tsy azo henoina ny feo. Andramo indray.";
+      },
+    });
+  }
+
+  /** The signed address expired or failed: go back to the button so it can be asked for again. */
+  audioFailed(contact: Contact) {
+    const id = contact._id!;
+    delete this.audioUrls[id];
+    this.audioErrors[id] = "Tsy azo henoina ny feo. Andramo indray.";
   }
 
   logout() {

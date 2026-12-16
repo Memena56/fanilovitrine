@@ -12,6 +12,8 @@ export interface Contact {
   diosezy?: string;
   fait: 'fampahafantarana' | 'fitorohana' | 'fitoriana';
   message: string;
+  /** Voice recording, if the person recorded one. Listen through getAudioUrl (admins only). */
+  audio?: { format?: string; duration?: number; bytes?: number };
   status?: 'traite' | 'non-traite';
   createdAt?: string;
 }
@@ -25,8 +27,24 @@ export class ContactService {
 
   constructor(private http: HttpClient) {}
 
-  createContact(contactData: Partial<Contact>): Observable<Contact> {
-    return this.http.post<Contact>(this.contactsUrl, contactData);
+  /**
+   * Send a report. With a voice recording it goes as form data (the file in "audio");
+   * text-only reports stay plain JSON.
+   */
+  createContact(contactData: Partial<Contact>, audio?: Blob | null): Observable<Pick<Contact, '_id' | 'createdAt'>> {
+    if (!audio) return this.http.post<Contact>(this.contactsUrl, contactData);
+    const form = new FormData();
+    Object.entries(contactData).forEach(([key, value]) => {
+      if (value !== undefined && value !== null) form.append(key, String(value));
+    });
+    const ext = audio.type.includes('mp4') ? 'm4a' : audio.type.includes('ogg') ? 'ogg' : 'webm';
+    form.append('audio', audio, `feo.${ext}`);
+    return this.http.post<Contact>(this.contactsUrl, form);
+  }
+
+  /** Admins only: a short-lived address to play a report's voice recording. */
+  getAudioUrl(id: string): Observable<{ url: string; expiresAt: string }> {
+    return this.http.get<{ url: string; expiresAt: string }>(`${this.contactsUrl}/${id}/audio`);
   }
 
   getContacts(): Observable<Contact[]> {

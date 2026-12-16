@@ -1,0 +1,57 @@
+<div class="card p-5">
+  <div class="flex items-start gap-4">
+    <span class="icon-box" [ngClass]="state === 'recording' ? '!bg-[#FCEBEB] !text-[#A32D2D]' : ''">
+      <i class="ti" [ngClass]="state === 'recording' ? 'ti-microphone animate-pulse' : 'ti-microphone'" aria-hidden="true"></i>
+    </span>
+    <div class="min-w-0 flex-1">
+      <div class="text-lg font-semibold">Raketo ny feonao</div>
+      <p class="text-sm text-mute">Azonao atao ny miresaka fa tsy manoratra. {{ maxSeconds / 60 }} minitra farafahabetsany.</p>
+    </div>
+  </div>
+
+  <!-- Not recording yet -->
+  <div *ngIf="supported && (state === 'idle' || state === 'starting')" class="mt-4">
+    <button type="button" class="btn btn-ink btn-sm" (click)="start()" [disabled]="state === 'starting'">
+      <i class="ti ti-player-record-filled text-[#ff6b6b]" aria-hidden="true"></i>
+      {{ state === 'starting' ? 'Miandry ny mikrô…' : 'Manomboka mandrakitra' }}
+    </button>
+  </div>
+
+  <!-- Recording -->
+  <div *ngIf="state === 'recording'" class="mt-4 flex flex-wrap items-center gap-4" role="status" aria-live="polite">
+    <span class="inline-flex items-center gap-2 font-semibold text-[#A32D2D]">
+      <span class="h-2.5 w-2.5 animate-pulse rounded-full bg-[#E05555]" aria-hidden="true"></span>
+      Mandrakitra…
+    </span>
+    <span class="font-mono tabular-nums">{{ format(elapsed) }} / {{ limitLabel }}</span>
+    <button type="button" class="btn btn-outline btn-sm ml-auto" (click)="stop()">
+      <i class="ti ti-player-stop-filled" aria-hidden="true"></i> Ajanony
+    </button>
+    <div class="h-1.5 w-full rounded-full bg-line">
+      <div class="h-1.5 rounded-full bg-[#E05555] transition-all" [style.width.%]="elapsed / maxSeconds * 100"></div>
+    </div>
+  </div>
+
+  <!-- Recorded: listen back, delete, record again -->
+  <div *ngIf="state === 'recorded'" class="mt-4">
+    <p class="text-sm font-medium"><i class="ti ti-circle-check text-[#2f7d32]" aria-hidden="true"></i>
+      Voaraikitra ny feonao ({{ format(elapsed) }}). Henoy alohan'ny handefasana.</p>
+    <audio [src]="playbackUrl" controls preload="metadata" class="mt-2 w-full"></audio>
+    <div class="mt-3 flex flex-wrap gap-2">
+      <button type="button" class="btn btn-outline btn-sm" (click)="remove(); start()">
+        <i class="ti ti-refresh" aria-hidden="true"></i> Raketo indray
+      </button>
+      <button type="button" class="btn btn-danger btn-sm" (click)="remove()">
+        <i class="ti ti-trash" aria-hidden="true"></i> Fafana
+      </button>
+    </div>
+  </div>
+
+  <p *ngIf="notice" class="mt-3 text-sm text-mute"><i class="ti ti-info-circle" aria-hidden="true"></i> {{ notice }}</p>
+  <p *ngIf="error" class="mt-3 flex gap-2 rounded-xl bg-[#FCEBEB] px-3 py-2 text-sm text-[#A32D2D]" role="alert">
+    <i class="ti ti-microphone-off mt-0.5" aria-hidden="true"></i> {{ error }}
+  </p>
+  <p *ngIf="!supported && !error" class="mt-3 text-sm text-mute">
+    <i class="ti ti-microphone-off" aria-hidden="true"></i> Tsy afaka mandrakitra feo amin'ity navigateur ity. Soraty eto ambany ny zava-nitranga.
+  </p>
+</div>

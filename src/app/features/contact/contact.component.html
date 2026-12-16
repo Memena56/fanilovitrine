@@ -88,8 +88,11 @@
 
       <!-- Step 3: Zava-nitranga -->
       <div *ngIf="step === 3" class="mt-8 fade-in-up">
-        <label class="mb-4 block text-2xl font-bold" for="message">Zava-nitranga</label>
-        <textarea id="message" name="message" [(ngModel)]="contactData.message" rows="8" maxlength="5000" required class="field"></textarea>
+        <h2 class="text-2xl font-bold">Zava-nitranga</h2>
+        <p class="mb-5 mt-1 text-mute">Raketo amin'ny feonao, na soraty, na izy roa.</p>
+        <app-voice-recorder [(value)]="voice" (recordingChange)="recording = $event"></app-voice-recorder>
+        <label class="field-label mt-6" for="message">Soraty eto ny zava-nitranga</label>
+        <textarea id="message" name="message" [(ngModel)]="contactData.message" rows="8" maxlength="5000" class="field"></textarea>
       </div>
 
       <!-- Navigation -->
@@ -100,7 +103,7 @@
         <button *ngIf="step < 3" type="submit" class="btn btn-ink ml-auto">
           Manaraka <i class="ti ti-arrow-right" aria-hidden="true"></i>
         </button>
-        <button *ngIf="step === 3" type="submit" class="btn btn-ink ml-auto !px-8" [disabled]="sending || !contactData.message.trim()">
+        <button *ngIf="step === 3" type="submit" class="btn btn-ink ml-auto !px-8" [disabled]="!canSend">
           Alefa <i class="ti ti-send" aria-hidden="true"></i>
         </button>
       </div>
