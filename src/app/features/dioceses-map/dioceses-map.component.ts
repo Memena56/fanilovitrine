@@ -88,7 +88,7 @@ export class DiocesesMapComponent implements AfterViewInit, OnDestroy {
     forkJoin({
       districts: this.http.get<GeoJSON.FeatureCollection>('/assets/map/districts.json'),
       borders: this.http.get<GeoJSON.Feature>('/assets/map/diocese-borders.json'),
-      dioceses: this.diocesesService.getAll(),
+      dioceses: this.diocesesService.getAllOrDefault(),
     }).subscribe({
       next: ({ districts, borders, dioceses }) => {
         this.dioceses = dioceses;
