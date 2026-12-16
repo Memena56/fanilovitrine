@@ -1,5 +1,6 @@
-import { Component, OnInit, OnDestroy, ElementRef, ViewChild } from '@angular/core';
+import { Component, OnInit, OnDestroy, ElementRef, ViewChild, HostListener } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
 import { RouterModule } from '@angular/router';
 import { EventsService, Event } from '../events/events.service';
 import { NewsService, News } from '../news/news.service';
@@ -29,6 +30,33 @@ export class HomeComponent implements OnInit, OnDestroy {
   animationDuration = 2000;
 
   newsItems: News[] = [];
+
+  /** YouTube videos shown in the "Horonantsary" section. Titles as on the channel. */
+  readonly youtubeChannel = 'https://www.youtube.com/@seraserafanilonimadagasikara';
+  readonly videos = [
+    { id: 'NKM0vEy4lO0', title: "Fizotran'ny Lasy Fanantenana 2025 - Ambanja" },
+    { id: '6SX3NjFkQWo', title: "Fanokafana ny Lasy Fanantenana 2025 - Ambanja" },
+    { id: 'W-uJHWoTnGw', title: "Fambolen-kazo tao Ivotoerana Sahafanilo Fanilon'i Madagasikara Sadabe" },
+    { id: 'djXjJNvhBkE', title: 'Fanomanana Lasy Nasionaly Ambanja 2025' }
+  ];
+  /** Video open in the big player window (the YouTube player only loads once a video is clicked). */
+  openVideo: { title: string; src: SafeResourceUrl } | null = null;
+
+  playVideo(v: { id: string; title: string }): void {
+    this.openVideo = {
+      title: v.title,
+      src: this.sanitizer.bypassSecurityTrustResourceUrl(
+        `https://www.youtube-nocookie.com/embed/${encodeURIComponent(v.id)}?autoplay=1&rel=0`)
+    };
+    document.documentElement.style.overflow = 'hidden';
+  }
+
+  @HostListener('document:keydown.escape')
+  closeVideo(): void {
+    if (!this.openVideo) return;
+    this.openVideo = null;
+    document.documentElement.style.overflow = '';
+  }
   events: Event[] = [];
   /** Program logos shown in the strip under the hero (from the 'Traikefa Mampitombo Talenta' cards). */
   programs: ActivityCard[] = [];
@@ -88,6 +116,7 @@ export class HomeComponent implements OnInit, OnDestroy {
 
   ngOnDestroy(): void {
     clearInterval(this.programsTimer);
+    document.documentElement.style.overflow = '';
   }
   readonly activityIcon = activityIcon;
 
@@ -115,7 +144,8 @@ export class HomeComponent implements OnInit, OnDestroy {
   constructor(
     private newsService: NewsService,
     private eventsService: EventsService,
-    private router: Router
+    private router: Router,
+    private sanitizer: DomSanitizer
   ) { }
 
   ngOnInit(): void {
