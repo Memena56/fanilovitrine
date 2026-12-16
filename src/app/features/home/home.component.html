@@ -144,6 +144,68 @@
   </div>
 </section>
 
+<!-- HORONANTSARY: YouTube videos, the player loads only when a video is clicked -->
+<section id="videos" class="section bg-lav-soft">
+  <div class="container-x">
+    <div class="mb-8 flex flex-wrap items-end justify-between gap-4">
+      <div>
+        <span class="eyebrow">YouTube</span>
+        <h2 class="h-section mt-4">Horonantsary</h2>
+        <p class="mt-2 text-mute">Ireo hetsika farany nataon'ny Fanilo, jereo eto avy hatrany.</p>
+      </div>
+      <a [href]="youtubeChannel" target="_blank" rel="noopener" class="btn btn-outline">
+        <i class="ti ti-brand-youtube-filled text-xl text-[#FF0033]" aria-hidden="true"></i> Jereo ny fantsona YouTube
+        <i class="ti ti-external-link" aria-hidden="true"></i>
+      </a>
+    </div>
+
+    <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+      <article *ngFor="let v of videos" class="card flex flex-col">
+        <div class="relative aspect-video overflow-hidden bg-black">
+            <button type="button" (click)="playVideo(v)" [attr.aria-label]="'Jereo: ' + v.title"
+                    class="group absolute inset-0 h-full w-full cursor-pointer">
+              <img [src]="'https://i.ytimg.com/vi/' + v.id + '/hqdefault.jpg'" alt="" loading="lazy"
+                   class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" />
+              <span class="absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-black/30"></span>
+              <svg class="absolute left-1/2 top-1/2 h-12 w-[68px] -translate-x-1/2 -translate-y-1/2 transition-transform group-hover:scale-110" viewBox="0 0 68 48" aria-hidden="true">
+                <path class="fill-[#212121] opacity-80 transition-colors group-hover:fill-[#FF0033] group-hover:opacity-100"
+                      d="M66.52 7.74c-.78-2.93-2.49-5.41-5.42-6.19C55.79.13 34 0 34 0S12.21.13 6.9 1.55c-2.93.78-4.63 3.26-5.42 6.19C.06 13.05 0 24 0 24s.06 10.95 1.48 16.26c.78 2.93 2.49 5.41 5.42 6.19C12.21 47.87 34 48 34 48s21.79-.13 27.1-1.55c2.93-.78 4.64-3.26 5.42-6.19C67.94 34.95 68 24 68 24s-.06-10.95-1.48-16.26z"/>
+                <path d="M45 24 27 14v20" fill="#fff"/>
+              </svg>
+              <span class="absolute bottom-2.5 right-3 flex items-center gap-1 text-sm font-semibold text-white">
+                <i class="ti ti-brand-youtube-filled text-xl" aria-hidden="true"></i> YouTube
+              </span>
+            </button>
+        </div>
+        <div class="flex-1 p-4 sm:p-5">
+          <h3 class="font-bold leading-snug line-clamp-2">{{ v.title }}</h3>
+          <div class="mt-2 flex items-center gap-1.5 text-sm text-mute">
+            <i class="ti ti-brand-youtube-filled text-base text-[#FF0033]" aria-hidden="true"></i> Fanilon'I Madagasikara
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+
+  <!-- Big player window: opens over the page when a video is clicked; closes with ✕, Escape or a click outside -->
+  <div *ngIf="openVideo" class="fixed inset-0 z-[100] flex items-center justify-center bg-black/85 p-3 sm:p-8"
+       role="dialog" aria-modal="true" [attr.aria-label]="openVideo.title" (click)="closeVideo()">
+    <div class="w-full max-w-[min(72rem,calc((100vh-8rem)*16/9))]" (click)="$event.stopPropagation()">
+      <div class="mb-3 flex items-center justify-between gap-4 text-white">
+        <h3 class="text-base font-semibold leading-snug sm:text-lg line-clamp-1">{{ openVideo.title }}</h3>
+        <button type="button" (click)="closeVideo()" aria-label="Hidio"
+                class="inline-flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center rounded-full bg-white/15 text-2xl hover:bg-white hover:text-ink">
+          <i class="ti ti-x" aria-hidden="true"></i>
+        </button>
+      </div>
+      <div class="relative aspect-video w-full overflow-hidden rounded-2xl bg-black">
+        <iframe [src]="openVideo.src" [title]="openVideo.title" class="absolute inset-0 h-full w-full border-0"
+                allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- IVOTOERANA -->
 <section class="section">
   <div class="container-x">

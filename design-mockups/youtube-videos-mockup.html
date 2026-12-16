@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="mg">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fanilo – mockup horonantsary YouTube</title>
+<link href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css">
+<style>
+:root{--ink:#2A255E;--ink2:#21205a;--ink3:#3b3795;--y:#FFD600;--lav:#EEEDFE;--lav2:#F6F5FD;--line:#E6E4F5;--mut:#5b5880;--yt:#FF0033}
+*{box-sizing:border-box}
+body{margin:0;background:#E9E8F1;font-family:'Albert Sans',sans-serif;color:var(--ink)}
+a{color:inherit}
+.toc{position:sticky;top:0;z-index:10;background:#fff;border-bottom:1px solid var(--line);padding:10px 24px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:13px}
+.toc b{margin-right:8px}.toc a{text-decoration:none;padding:4px 10px;border-radius:99px;background:var(--lav2)}
+.note{max-width:1200px;margin:28px auto 0;background:#fff;border-radius:14px;padding:20px 26px;font-size:15px;line-height:1.6;color:var(--mut)}
+.note b{color:var(--ink)}
+.lab{max-width:1200px;margin:40px auto 10px;font-size:13px;color:var(--mut);display:flex;gap:10px;align-items:center}
+.lab code{background:#fff;padding:2px 8px;border-radius:6px;color:var(--ink)}
+.frame{max-width:1200px;margin:0 auto;background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 10px 40px rgba(42,37,94,.12)}
+.w{max-width:1100px;margin:0 auto;padding:0 40px}
+.sec{padding:72px 0}.lav{background:var(--lav)}.lav2{background:var(--lav2)}
+h1,h2,h3{margin:0;font-weight:700;letter-spacing:-.01em}
+.h1{font-size:54px;line-height:1.05}.h2{font-size:38px;line-height:1.1}
+.m{color:var(--mut);line-height:1.65;font-size:16px;margin:0}
+.pill{display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:12px 22px;font-size:15px;font-weight:600;text-decoration:none;border:1.5px solid var(--line);background:#fff;cursor:pointer;font-family:inherit}
+.pill:hover{border-color:var(--ink)}
+.pill .ti-brand-youtube-filled{color:var(--yt);font-size:20px}
+.eb{display:inline-block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;font-weight:600;color:var(--ink);background:var(--y);padding:4px 12px;border-radius:99px}
+.chip{display:inline-flex;padding:8px 16px;border-radius:99px;border:1.5px solid var(--line);font-size:14px;font-weight:500;background:#fff}
+.chip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.card{background:#fff;border:1px solid var(--line);border-radius:20px;overflow:hidden}
+.head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:32px}
+.clamp2{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.ghost{height:10px;border-radius:6px;background:#ECEBF5;display:block}
+
+/* ---- YouTube player: thumbnail first, real YouTube player after the click ---- */
+.yt{position:relative;aspect-ratio:16/9;background:#000;overflow:hidden;cursor:pointer;display:block;width:100%;border:0;padding:0}
+.yt img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s}
+.yt:hover img{transform:scale(1.04)}
+.yt::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.55),transparent 45%,rgba(0,0,0,.35))}
+.yt .play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:2;width:68px;height:48px;transition:transform .2s}
+.yt .play path.bg{fill:#212121;fill-opacity:.8;transition:fill .2s,fill-opacity .2s}
+.yt:hover .play path.bg,.yt:focus-visible .play path.bg{fill:var(--yt);fill-opacity:1}
+.yt:hover .play{transform:translate(-50%,-50%) scale(1.06)}
+.yt .brand{position:absolute;right:12px;bottom:10px;z-index:2;display:flex;align-items:center;gap:5px;color:#fff;font-size:13px;font-weight:600;font-family:Roboto,Arial,sans-serif}
+.yt .brand i{font-size:22px;color:#fff}
+.yt .ch{position:absolute;left:12px;top:10px;z-index:2;display:flex;align-items:center;gap:8px;color:#fff;font-size:14px;font-weight:500;font-family:Roboto,Arial,sans-serif;text-align:left}
+.yt .ch img{width:32px;height:32px;border-radius:50%;background:#fff;object-fit:contain;padding:2px}
+.yt iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.yt.on::after,.yt.on .play,.yt.on .brand,.yt.on .ch{display:none}
+
+.vcard .body{padding:16px 18px 18px}
+.vcard h3{font-size:17px;line-height:1.3}
+.meta{display:flex;align-items:center;gap:6px;margin-top:8px;font-size:13px;color:var(--mut)}
+.meta .ti-brand-youtube-filled{color:var(--yt);font-size:17px}
+
+/* Option B: playlist */
+.list button{all:unset;box-sizing:border-box;display:flex;gap:14px;align-items:center;width:100%;padding:10px;border-radius:16px;cursor:pointer}
+.list button:hover{background:var(--lav2)}
+.list button.cur{background:var(--lav)}
+.list .th{position:relative;width:150px;flex:none;aspect-ratio:16/9;border-radius:10px;overflow:hidden;background:#000}
+.list .th img{width:100%;height:100%;object-fit:cover}
+.list .th .ti{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#fff;font-size:26px;background:rgba(0,0,0,.25)}
+.list button.cur .th .ti::before{content:"\eb6a"}
+.list h4{margin:0;font-size:15px;line-height:1.3;font-weight:600}
+.list small{display:block;margin-top:4px;color:var(--mut);font-size:12.5px}
+.list button.cur small{color:var(--ink3);font-weight:600}
+
+@media (max-width:900px){.g4{grid-template-columns:1fr 1fr!important}.gB{grid-template-columns:1fr!important}.w{padding:0 20px}}
+@media (max-width:560px){.g4{grid-template-columns:1fr!important}.h2{font-size:30px}}
+
+.tag{font-size:12px;font-weight:600;color:var(--ink3);background:var(--lav);padding:3px 10px;border-radius:99px;display:inline-block}
+.tag.ytt{background:#FFE5EA;color:#C4001F;display:inline-flex;align-items:center;gap:4px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+button.chip{font-family:inherit;cursor:pointer;color:var(--ink)}
+.yt-chip .ti{color:var(--yt);font-size:17px;margin-right:4px}
+.yt-chip.on .ti{color:#fff}
+.sm{padding:7px 14px;font-size:13px}
+.pager{display:flex;justify-content:center;align-items:center;gap:14px;margin-top:40px}
+.feat{position:relative;display:block;border-radius:24px;overflow:hidden;min-height:440px;text-decoration:none;background:var(--lav)}
+.feat img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.feat .ov{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:30px;color:#fff;background:linear-gradient(to top,rgba(33,32,90,.95),rgba(33,32,90,.4) 50%,transparent)}
+.feat .ov .tag{background:var(--y);color:var(--ink);align-self:flex-start}
+.side{display:flex;gap:16px;text-decoration:none}
+.side img{width:150px;height:128px;object-fit:cover;flex:none}
+.side>div{padding:12px 16px 12px 0}
+.side h3{font-size:16px;line-height:1.3;margin-top:8px}
+.bigfeat{display:grid;grid-template-columns:1.3fr 1fr;border-radius:26px;margin-bottom:36px;text-decoration:none}
+.bigfeat img{width:100%;height:360px;object-fit:cover;display:block;background:var(--lav)}
+.bigfeat>div{padding:40px;display:flex;flex-direction:column;justify-content:center}
+.ncard{display:flex;flex-direction:column;text-decoration:none}
+.ncard>img{width:100%;height:210px;object-fit:cover;display:block;background:var(--lav)}
+.ncard .yt{aspect-ratio:auto;height:210px}
+.ncard .body{padding:18px 20px 20px;flex:1}
+.ncard .top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.ncard h3{font-size:18px;line-height:1.3;margin-top:10px}
+.ncard p{font-size:14px;margin-top:8px}
+.vblock{background:var(--lav2);border-radius:26px;padding:28px;margin-bottom:36px}
+@media (max-width:900px){.g3{grid-template-columns:1fr 1fr!important}.bigfeat{grid-template-columns:1fr}}
+@media (max-width:560px){.g3{grid-template-columns:1fr!important}}
+</style>
+</head>
+<body>
+
+<div class="toc"><b>Fanilo · horonantsary YouTube</b>
+<a href="#optA">A · Fandraisana (Home)</a><a href="#optB">B · Vaovao: sokajy manokana</a><a href="#optC">C · Vaovao: afangaro amin'ny vaovao</a></div>
+
+<div class="note">
+<b>Ahoana no fiasan'ny video?</b> Each video first shows its YouTube thumbnail, the YouTube play button and the channel name, so it reads as a YouTube video.
+On click, the real YouTube player replaces the picture and the video plays right on the site (views still count on the channel). <b>Click any video to try it.</b><br>
+The news shown here are the 5 real news from the site's API today. Video titles come from YouTube. Section texts ("Horonantsary", "Jereo ny fantsona YouTube"…) are suggested wording.
+</div>
+
+<!-- ================= OPTION A: HOME ================= -->
+<div class="lab" id="optA"><b>A · Home</b><code>/</code> the Vaovao section as today, then a new Horonantsary section just under it</div>
+<div class="frame">
+ <section class="sec">
+  <div class="w">
+   <div class="head"><h2 class="h2">Vaovao</h2><span class="pill">Vaovao rehetra <i class="ti ti-arrow-right"></i></span></div>
+   <div class="gB" style="display:grid;grid-template-columns:1.25fr 1fr;gap:24px">
+    <a class="feat" id="homeFeat"></a>
+    <div id="homeSide" style="display:flex;flex-direction:column;gap:16px"></div>
+   </div>
+  </div>
+ </section>
+
+ <section class="sec lav2">
+  <div class="w">
+   <div class="head">
+    <div>
+     <span class="eb">YouTube</span>
+     <h2 class="h2" style="margin-top:14px">Horonantsary</h2>
+     <p class="m" style="margin-top:8px">Ireo hetsika farany nataon'ny Fanilo, jereo eto avy hatrany.</p>
+    </div>
+    <a class="pill" href="https://www.youtube.com/@seraserafanilonimadagasikara" target="_blank" rel="noopener">
+     <i class="ti ti-brand-youtube-filled"></i> Jereo ny fantsona YouTube <i class="ti ti-external-link" style="font-size:16px"></i></a>
+   </div>
+   <div class="g4" id="gridA" style="display:grid;grid-template-columns:repeat(4,1fr);gap:20px"></div>
+  </div>
+ </section>
+
+ <section class="sec" style="padding-top:0">
+  <div class="w"><div style="border-radius:28px;background:var(--ink);padding:40px;color:#fff">
+   <i class="ti ti-shield-heart" style="font-size:36px;color:var(--y)"></i>
+   <h2 class="h2" style="margin-top:12px">Ivotoeran'ny Maherifo</h2>
+   <p style="color:#CECBF6;margin:10px 0 0">… the section stays as it is</p></div></div>
+ </section>
+</div>
+
+<!-- ================= OPTION B: VAOVAO, separate block ================= -->
+<div class="lab" id="optB"><b>B · Vaovao</b><code>/vaovao</code> latest news first, then a video block, then the other news</div>
+<div class="frame">
+ <section class="lav" style="padding:48px 0">
+  <div class="w">
+   <span class="eb">Vaovao</span>
+   <h1 class="h1" style="margin-top:18px">Vaovao</h1>
+   <div class="chips" style="margin-top:24px"><span class="m" style="font-size:14px"><i class="ti ti-filter"></i> Sivana</span><span class="chip">Fanabeazana</span><span class="chip">Fampivoarana</span><span class="chip">Fifandraisana</span><span class="chip">Fiofanana</span><span class="chip">Fitantanana</span><span class="chip">Iombonana</span></div>
+  </div>
+ </section>
+ <section class="sec" style="padding-top:44px">
+  <div class="w">
+   <a class="card bigfeat" id="pageFeatB"></a>
+
+   <div class="vblock">
+    <div class="head" style="margin-bottom:22px">
+     <h2 style="font-size:26px;display:flex;align-items:center;gap:10px"><i class="ti ti-brand-youtube-filled" style="color:var(--yt);font-size:32px"></i> Horonantsary farany</h2>
+     <a class="pill" href="https://www.youtube.com/@seraserafanilonimadagasikara" target="_blank" rel="noopener" style="padding:9px 16px;font-size:14px">Fantsona YouTube <i class="ti ti-external-link" style="font-size:15px"></i></a>
+    </div>
+    <div class="gB" style="display:grid;grid-template-columns:1.6fr 1fr;gap:24px;align-items:start">
+     <div>
+      <div class="card" style="border-radius:22px"><div id="mainB"></div></div>
+      <h3 id="mainTitle" style="font-size:21px;margin-top:14px"></h3>
+      <div class="meta"><i class="ti ti-brand-youtube-filled"></i> Fanilon'I Madagasikara</div>
+     </div>
+     <div class="list" id="listB" style="display:flex;flex-direction:column;gap:4px"></div>
+    </div>
+   </div>
+
+   <div class="g3" id="gridB" style="display:grid;grid-template-columns:repeat(3,1fr);gap:24px"></div>
+   <div class="pager"><span class="pill sm"><i class="ti ti-chevron-left"></i> Taloha</span><span class="m" style="font-size:14px">Pejy 1 / 1</span><span class="pill sm">Afara <i class="ti ti-chevron-right"></i></span></div>
+  </div>
+ </section>
+</div>
+
+<!-- ================= OPTION C: VAOVAO, mixed ================= -->
+<div class="lab" id="optC"><b>C · Vaovao</b><code>/vaovao</code> videos are cards in the same grid as the news, sorted by date, with a "Horonantsary" filter</div>
+<div class="frame">
+ <section class="lav" style="padding:48px 0">
+  <div class="w">
+   <span class="eb">Vaovao</span>
+   <h1 class="h1" style="margin-top:18px">Vaovao</h1>
+   <div class="chips" id="chipsC" style="margin-top:24px"><span class="m" style="font-size:14px"><i class="ti ti-filter"></i> Sivana</span>
+    <button class="chip yt-chip" data-f="video"><i class="ti ti-brand-youtube-filled"></i> Horonantsary</button><button class="chip" data-f="Fanabeazana">Fanabeazana</button><span class="chip">Fampivoarana</span><button class="chip" data-f="Fifandraisana">Fifandraisana</button><span class="chip">Fiofanana</span><span class="chip">Fitantanana</span><button class="chip" data-f="Iombonana">Iombonana</button></div>
+  </div>
+ </section>
+ <section class="sec" style="padding-top:44px">
+  <div class="w">
+   <a class="card bigfeat" id="pageFeatC"></a>
+   <div class="g3" id="gridC" style="display:grid;grid-template-columns:repeat(3,1fr);gap:24px"></div>
+   <div class="pager"><span class="pill sm"><i class="ti ti-chevron-left"></i> Taloha</span><span class="m" style="font-size:14px">Pejy 1 / 1</span><span class="pill sm">Afara <i class="ti ti-chevron-right"></i></span></div>
+  </div>
+ </section>
+</div>
+
+<div style="height:60px"></div>
+
+<script>
+const CHANNEL = "Fanilon'I Madagasikara";
+const LOGO = "https://fanilonimadagasikara.mg/assets/logofim.png";
+const VIDEOS = [
+  { id: "NKM0vEy4lO0", title: "Fizotran'ny Lasy Fanantenana 2025 - Ambanja" },
+  { id: "6SX3NjFkQWo", title: "Fanokafana ny Lasy Fanantenana 2025 - Ambanja" },
+  { id: "W-uJHWoTnGw", title: "Fambolen-kazo tao Ivotoerana Sahafanilo Fanilon'i Madagasikara Sadabe" },
+  { id: "djXjJNvhBkE", title: "Fanomanana Lasy Nasionaly Ambanja 2025" }
+];
+const PLAY = '<svg class="play" viewBox="0 0 68 48" aria-hidden="true"><path class="bg" d="M66.52 7.74c-.78-2.93-2.49-5.41-5.42-6.19C55.79.13 34 0 34 0S12.21.13 6.9 1.55c-2.93.78-4.63 3.26-5.42 6.19C.06 13.05 0 24 0 24s.06 10.95 1.48 16.26c.78 2.93 2.49 5.41 5.42 6.19C12.21 47.87 34 48 34 48s21.79-.13 27.1-1.55c2.93-.78 4.64-3.26 5.42-6.19C67.94 34.95 68 24 68 24s-.06-10.95-1.48-16.26z"/><path d="M45 24 27 14v20" fill="#fff"/></svg>';
+
+function player(v, showChannel) {
+  return `<button type="button" class="yt" data-id="${v.id}" aria-label="Jereo: ${v.title.replace(/"/g,'&quot;')}">
+    <img src="https://i.ytimg.com/vi/${v.id}/hqdefault.jpg" alt="" loading="lazy">
+    ${showChannel ? `<span class="ch"><img src="${LOGO}" alt="">${CHANNEL}</span>` : ''}
+    ${PLAY}
+    <span class="brand"><i class="ti ti-brand-youtube-filled"></i>YouTube</span>
+  </button>`;
+}
+// Swap the thumbnail for the real YouTube player (privacy-enhanced domain)
+function start(el) {
+  if (el.classList.contains('on')) return;
+  el.classList.add('on');
+  el.insertAdjacentHTML('beforeend',
+    `<iframe src="https://www.youtube-nocookie.com/embed/${el.dataset.id}?autoplay=1&rel=0" title="YouTube video"
+      allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`);
+}
+document.addEventListener('click', e => { const el = e.target.closest('.yt'); if (el) start(el); });
+
+// Option A
+document.getElementById('gridA').innerHTML = VIDEOS.map(v => `
+  <article class="card vcard">${player(v, false)}
+    <div class="body"><h3 class="clamp2">${v.title}</h3>
+      <div class="meta"><i class="ti ti-brand-youtube-filled"></i>${CHANNEL}</div></div>
+  </article>`).join('');
+
+// Option B
+function showB(i, autoplay) {
+  const v = VIDEOS[i];
+  document.getElementById('mainB').innerHTML = player(v, true);
+  document.getElementById('mainTitle').textContent = v.title;
+  document.querySelectorAll('#listB button').forEach((b, j) => b.classList.toggle('cur', j === i));
+  if (autoplay) start(document.querySelector('#mainB .yt'));
+}
+document.getElementById('listB').innerHTML = VIDEOS.map((v, i) => `
+  <button type="button" data-i="${i}">
+    <span class="th"><img src="https://i.ytimg.com/vi/${v.id}/mqdefault.jpg" alt=""><i class="ti ti-player-play-filled"></i></span>
+    <span><h4 class="clamp2">${v.title}</h4><small>${i === 0 ? 'Mandeha izao' : CHANNEL}</small></span>
+  </button>`).join('');
+document.getElementById('listB').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  showB(+b.dataset.i, true);
+  document.querySelectorAll('#listB small').forEach((s, j) => s.textContent = j === +b.dataset.i ? 'Mandeha izao' : CHANNEL);
+});
+showB(0, false);
+
+// ---------- Real news from https://fanilonimadagasikara.mg/api/news (5 items today) ----------
+const CLD = "https://res.cloudinary.com/daouxsiw3/image/upload/";
+const NEWS = [
+  { title: "FORUM MONDIAL AMGE", cat: "Fifandraisana", date: "2026-10-28", photo: CLD+"v1793911084/fanilovitrine/files-1793911083486.jpg", intro: "Fanilon'I Madagasikara nandray anjara tamin'ny Forum Mondial AMGE 2026" },
+  { title: "Famindram-pitantanana teo anivon'ny Fanilon'I Madagasikara", cat: "Iombonana", date: "2026-09-19", photo: CLD+"v1793912254/fanilovitrine/files-1793912253061.jpg", intro: "Tontosa soa aman-tsara ny famindram-pitantanana teo anivon'ny Fanilon'I Madagasikara" },
+  { title: "United Nations Framework on Climate Change (UNFCCC/CNUCC)", cat: "Fanabeazana", date: "2026-06-12", photo: CLD+"v1793913307/fanilovitrine/files-1793913304743.jpg", intro: "Mitondra ny feon'ny tovovavy sy ny tanora eny amin'ny sehatra iraisam-pirenena" },
+  { title: "Forum Nasionaly FIMO: Fivorian'ny solontenan'ny FIMO manerana an'i Madagasikara", cat: "Fanabeazana", date: "2026-03-27", photo: CLD+"v1794673660/fanilovitrine/files-1794673656410.jpg", intro: "Nivory tao Ambolokandrina ny FIMO avy amin'ny diosezy rehetra mba hamolavola ny tolo-pibeazana ho an'ny ho avy." },
+  { title: "Conseil Mondial CICG", cat: "Fifandraisana", date: "2025-07-12", photo: CLD+"v1761053595/fanilovitrine/files-1761053594395.jpg", intro: "Notanterahina ny 11 sy 12 Jolay 2025 ny Fivoriambe ho an'ny Fivondronambe Iraisam-pirenena Katôlika ho an'ny Skoto Zazavavy (CICG)" }
+];
+const fmt = d => d.split('-').reverse().join('/');
+
+// Home: Vaovao section as today (latest = 4 news)
+const L = NEWS.slice(0, 4);
+document.getElementById('homeFeat').innerHTML = `<img src="${L[0].photo}" alt=""><div class="ov"><span class="tag">${L[0].cat}</span>
+  <h3 style="font-size:28px;margin-top:12px">${L[0].title}</h3><p style="margin:8px 0 0;opacity:.85">${L[0].intro}</p></div>`;
+document.getElementById('homeSide').innerHTML = L.slice(1).map(n => `<a class="card side"><img src="${n.photo}" alt="">
+  <div><span class="tag">${n.cat}</span><h3 class="clamp2">${n.title}</h3><p class="m clamp2" style="font-size:14px;margin-top:4px">${n.intro}</p></div></a>`).join('');
+
+// Vaovao page pieces
+const featHTML = n => `<img src="${n.photo}" alt=""><div><div style="display:flex;gap:10px;align-items:center"><span class="tag">${n.cat}</span>
+  <span class="m" style="font-size:14px"><i class="ti ti-calendar"></i> ${fmt(n.date)}</span></div>
+  <h2 class="h2" style="font-size:32px;margin:14px 0 12px">${n.title}</h2><p class="m">${n.intro}</p>
+  <i class="ti ti-arrow-right" style="font-size:26px;margin-top:22px"></i></div>`;
+const newsCard = n => `<a class="card ncard" data-cat="${n.cat}"><img src="${n.photo}" alt="" loading="lazy"><div class="body">
+  <div class="top"><span class="tag">${n.cat}</span><span class="m" style="font-size:12px">${fmt(n.date)}</span></div>
+  <h3 class="clamp2">${n.title}</h3><p class="m clamp3">${n.intro}</p></div></a>`;
+
+// Option B
+document.getElementById('pageFeatB').innerHTML = featHTML(NEWS[0]);
+document.getElementById('gridB').innerHTML = NEWS.slice(1).map(newsCard).join('');
+
+// Option C: videos mixed with the news by date (video dates are placeholders until we store them)
+const VDATES = ["2025-08-20", "2025-08-15", "2026-01-10", "2025-08-05"];
+const vidCard = (v, i) => `<article class="card ncard" data-cat="video">${player(v, false)}<div class="body">
+  <div class="top"><span class="tag ytt"><i class="ti ti-brand-youtube-filled"></i> Horonantsary</span><span class="m" style="font-size:12px">${fmt(VDATES[i])}</span></div>
+  <h3 class="clamp2">${v.title}</h3><div class="meta">${CHANNEL}</div></div></article>`;
+const mixed = [...NEWS.slice(1).map(n => ({ d: n.date, html: newsCard(n) })),
+               ...VIDEOS.map((v, i) => ({ d: VDATES[i], html: vidCard(v, i) }))]
+  .sort((a, b) => b.d.localeCompare(a.d));
+document.getElementById('pageFeatC').innerHTML = featHTML(NEWS[0]);
+document.getElementById('gridC').innerHTML = mixed.map(x => x.html).join('');
+document.getElementById('chipsC').addEventListener('click', e => {
+  const b = e.target.closest('button.chip'); if (!b) return;
+  const on = !b.classList.contains('on');
+  document.querySelectorAll('#chipsC .chip').forEach(c => c.classList.remove('on'));
+  b.classList.toggle('on', on);
+  const f = on ? b.dataset.f : null;
+  document.getElementById('pageFeatC').style.display = f ? 'none' : '';
+  document.querySelectorAll('#gridC .ncard').forEach(c => c.style.display = !f || c.dataset.cat === f ? '' : 'none');
+});
+</script>
+</body>
+</html>
