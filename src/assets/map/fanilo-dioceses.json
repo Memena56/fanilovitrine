@@ -8,46 +8,63 @@
   "faritra": [
    {
     "name": "Ambanja",
+    "fivondronana": [
+     "Cathédrale Saint Joseph Ambanja"
+    ],
     "pin": [
      -13.6815,
      48.4528
-    ],
-    "fivondronana": []
-   },
-   {
-    "name": "Befandriana Nord",
-    "pin": [
-     -15.1515,
-     48.7914
-    ],
-    "fivondronana": [
-     "Ambodimotso-sud",
-     "Befandriana Nord"
     ]
    },
    {
-    "name": "Maherivaratra",
+    "name": "Befandriana Nord",
+    "fivondronana": [
+     "Ambodimotso-Sud",
+     "Amboditsoa Sud",
+     "Befandriana Nord",
+     "Fim"
+    ],
+    "pin": [
+     -15.1515,
+     48.7914
+    ]
+   },
+   {
+    "name": "Diana",
+    "fivondronana": [
+     "Amboditsoa Sud"
+    ]
+   },
+   {
+    "name": "NE",
+    "fivondronana": [
+     "Maherivaratra"
+    ],
     "pin": [
      -13.5051,
      48.6631
-    ],
-    "fivondronana": [
-     "Maherivaratra"
     ]
    },
    {
     "name": "Nosy Be Hell Ville",
+    "fivondronana": [
+     "Ambatoloaka",
+     "Dzamandzar",
+     "Fiv",
+     "Hell Ville",
+     "Notre Dame de Rosaire",
+     "St Pierre et Paul"
+    ],
     "pin": [
      -13.4054,
      48.2743
-    ],
-    "fivondronana": [
-     "St Pierre et Paul"
     ]
    }
   ],
   "otherFivondronana": [
    "Befandriana Nord",
+   "Bemaneviky",
+   "Fivma",
    "Maherivaratra"
   ]
  },
@@ -69,21 +86,37 @@
   "faritra": [
    {
     "name": "Ambositra",
+    "fivondronana": [
+     "Ambatofinandrahana",
+     "Ambositra"
+    ],
     "pin": [
      -20.5328,
      47.2451
-    ],
+    ]
+   },
+   {
+    "name": "Ambositra Ville",
     "fivondronana": [
-     "Ambatofinandrahana",
      "Ambositra",
-     "Mb Janne Delanoue Ambohimiadana",
-     "MD Christophe"
+     "Mb Jeanne Delanoue Ambohimiadana",
+     "Md Christophe"
+    ],
+    "pin": [
+     -20.5328,
+     47.2451
     ]
    },
    {
     "name": "Isotry",
     "fivondronana": [
      "Ilanivato"
+    ]
+   },
+   {
+    "name": "Mahamasina",
+    "fivondronana": [
+     "Anosibe"
     ]
    }
   ],
@@ -98,404 +131,384 @@
   "faritra": [
    {
     "name": "Alasora",
-    "vikaria": "Afovoany",
+    "fivondronana": [
+     "Alasora",
+     "Anganomasina",
+     "Samboranto",
+     "Tanjonandriana"
+    ],
     "pin": [
      -18.9553,
      47.5675
-    ],
+    ]
+   },
+   {
+    "name": "Ambatobe",
     "fivondronana": [
-     "Tanjonandriana"
+     "Ambatobe"
+    ],
+    "pin": [
+     -18.8794,
+     47.5586
+    ]
+   },
+   {
+    "name": "Ambatomanoina",
+    "fivondronana": [
+     "Ambatomanoina",
+     "Ambohibary Volena",
+     "Amboniakondro Atsimo"
+    ],
+    "pin": [
+     -18.8631,
+     47.6598
+    ]
+   },
+   {
+    "name": "Ambohidratrimo",
+    "fivondronana": [
+     "Alakamisy Anosiala",
+     "Ambohidratrimo",
+     "Angodonina",
+     "Imerinafovoany",
+     "Soamanandray"
+    ],
+    "pin": [
+     -18.6766,
+     47.4264
+    ]
+   },
+   {
+    "name": "Ambohitrimanjaka",
+    "fivondronana": [],
+    "pin": [
+     -18.8675,
+     47.4538
     ]
    },
    {
     "name": "Andohalo",
-    "vikaria": "Afovoany",
+    "fivondronana": [
+     "Ambanidia",
+     "Ambavahaditokana",
+     "Ambohidempona",
+     "Ambohipo",
+     "Andrainarivo",
+     "Anganomasina",
+     "Fenomanana",
+     "Mandroseza",
+     "Manjakaray",
+     "MD Don Bosco XV Ambanidia",
+     "Sahandravola",
+     "St Joseph Mahamasina",
+     "Tsiadana",
+     "Vangaindrano"
+    ],
     "pin": [
      -18.9177,
      47.5314
-    ],
+    ]
+   },
+   {
+    "name": "Andriampamaky",
     "fivondronana": [
-     "Ambanidia",
-     "Ambohipo",
-     "Andrainarivo",
-     "Fenomanana",
-     "Mandroseza",
-     "St Joseph Mahamasina",
-     "Tsiadana"
+     "Ambiatibe",
+     "Ambohitra",
+     "Andriapamaky"
+    ],
+    "pin": [
+     -18.7362,
+     47.7709
+    ]
+   },
+   {
+    "name": "Anjomakely",
+    "fivondronana": [
+     "Ambohijanaka",
+     "Anjomakely"
+    ],
+    "pin": [
+     -18.7795,
+     47.4813
+    ]
+   },
+   {
+    "name": "Anjozorobe",
+    "fivondronana": [
+     "Anjozorobe"
+    ],
+    "pin": [
+     -18.4012,
+     47.882
     ]
    },
    {
     "name": "Antanimena",
-    "vikaria": "Afovoany",
-    "pin": [
-     -18.8976,
-     47.5208
-    ],
     "fivondronana": [
      "Anosisoa",
      "Anosivavaka",
      "Antanimena",
      "Antohomadinika",
      "Antsahamasina",
+     "Fenomanana",
      "Tsaramasay"
+    ],
+    "pin": [
+     -18.8976,
+     47.5208
+    ]
+   },
+   {
+    "name": "Avaratra",
+    "fivondronana": [
+     "Faha-111 Saint Vincent de Paul Vonelina"
     ]
    },
    {
     "name": "Faravohitra",
-    "vikaria": "Afovoany",
+    "fivondronana": [
+     "35eme Soavimasoandro",
+     "Ambanidia",
+     "Ambatobe",
+     "Analamahitsy",
+     "Andravoahangy",
+     "Ankadivato",
+     "Faravohitra",
+     "Manjakaray",
+     "Tiavintsoak Renne"
+    ],
     "pin": [
      -18.9097,
      47.5298
-    ],
-    "fivondronana": [
-     "35eme Soavimasoandro",
-     "Ambatobe",
-     "Andravoahangy",
-     "Ankadivato",
-     "Faravohitra"
     ]
    },
    {
     "name": "Fenoarivo",
-    "vikaria": "Afovoany",
+    "fivondronana": [
+     "99ème",
+     "Ambaniala",
+     "Ambohimasina",
+     "Ambohimiarina",
+     "Faliarivo",
+     "Fenoarivo"
+    ],
     "pin": [
      -18.933,
      47.4354
-    ],
+    ]
+   },
+   {
+    "name": "Imerinafovoany",
     "fivondronana": [
-     "Ambohimasina"
+     "Ambatolampy",
+     "Ambatolampy Antehiroka",
+     "Andranoro",
+     "Imerinafovoany",
+     "Ivato base",
+     "Ivato Base Militaire",
+     "Ivato Ste Thérèse"
+    ],
+    "pin": [
+     -18.8419,
+     47.4667
+    ]
+   },
+   {
+    "name": "Imerintsiatosika",
+    "fivondronana": [
+     "Imerintsiatosika",
+     "Mahitsiarivo",
+     "Mb Agnès Mahitsiarivo",
+     "Mb Angèle",
+     "Mb Angèle Merici",
+     "Mb Angèle Merici 74ème",
+     "Mb Jeanne d'Arc",
+     "Mb Thérèse d'Avila",
+     "Sabotsy Antongona"
+    ],
+    "pin": [
+     -18.9812,
+     47.3239
     ]
    },
    {
     "name": "Isotry",
-    "vikaria": "Afovoany",
-    "pin": [
-     -18.91,
-     47.5161
-    ],
     "fivondronana": [
+     "67 ha",
      "Andohatapenaka",
      "Ilanivato",
      "Isotry"
+    ],
+    "pin": [
+     -18.91,
+     47.5161
+    ]
+   },
+   {
+    "name": "Itaosy",
+    "fivondronana": [
+     "Itaosy"
+    ],
+    "pin": [
+     -18.9181,
+     47.4708
+    ]
+   },
+   {
+    "name": "Itaosy Atsimo",
+    "fivondronana": [
+     "58ème Ambavahaditokana",
+     "Ambaniala",
+     "Ambavahaditokana",
+     "St Michel",
+     "St Michel Itaosy"
+    ],
+    "pin": [
+     -18.93,
+     47.47
+    ]
+   },
+   {
+    "name": "Itaosy Avaratra",
+    "fivondronana": [
+     "Bemasoandro Itaosy",
+     "Faha-111 Saint Vincent de Paul Vonelina",
+     "Fiv Manampisoa",
+     "Saint Jean XXIII",
+     "Saint Jean XXIII Avaratsena",
+     "Saint Jean XXIII Itaosy",
+     "Saint Vincent de Paul Vonelina",
+     "Vonelina"
+    ],
+    "pin": [
+     -18.905,
+     47.47
     ]
    },
    {
     "name": "Mahamasina",
-    "vikaria": "Afovoany",
-    "pin": [
-     -18.9184,
-     47.5248
-    ],
     "fivondronana": [
      "Ambatonilita",
+     "Ambohipo",
+     "Ano",
      "Anosibe",
      "Anosizato",
      "Mahamasina",
      "Providence Amparibe",
      "Soanierana",
-     "St Joseph Mahamasina"
-    ]
-   },
-   {
-    "name": "Malaza",
-    "vikaria": "Afovoany",
-    "pin": [
-     -18.8023,
-     47.545
+     "St Joseph Mahamasina",
+     "St Michel Amparibe"
     ],
-    "fivondronana": [
-     "Mahabo"
-    ]
-   },
-   {
-    "name": "Mangasoavina",
-    "vikaria": "Afovoany",
     "pin": [
-     -18.9025,
-     47.537
-    ],
-    "fivondronana": [
-     "Akamasoa",
-     "Antsobolo",
-     "Saint Jean Bosco",
-     "Sainte Croix Ampahibe",
-     "Soamanandrariny"
-    ]
-   },
-   {
-    "name": "Ambohidratrimo",
-    "vikaria": "Andrefana",
-    "pin": [
-     -18.6766,
-     47.4264
-    ],
-    "fivondronana": [
-     "Alakamisy Anosiala",
-     "Ambohidratrimo",
-     "Angodonina",
-     "Soamanandray"
-    ]
-   },
-   {
-    "name": "Ambohitrimanjaka",
-    "vikaria": "Andrefana",
-    "pin": [
-     -18.8675,
-     47.4538
-    ],
-    "fivondronana": []
-   },
-   {
-    "name": "Imerinafovoany",
-    "vikaria": "Andrefana",
-    "pin": [
-     -18.8419,
-     47.4667
-    ],
-    "fivondronana": [
-     "Ambatolampy Antehiroka",
-     "Andranoro",
-     "Imerinafovoany",
-     "Ivato base militaire"
-    ]
-   },
-   {
-    "name": "Imerintsiatosika",
-    "vikaria": "Andrefana",
-    "pin": [
-     -18.9812,
-     47.3239
-    ],
-    "fivondronana": [
-     "Mb Angèle Mericïi",
-     "Mb Jeanne d'Arc",
-     "Sabotsy Antongona"
-    ]
-   },
-   {
-    "name": "Itaosy Atsimo",
-    "vikaria": "Andrefana",
-    "pin": [
-     -18.93,
-     47.47
-    ],
-    "fivondronana": [
-     "Ambaniala",
-     "St Michel Itaosy"
+     -18.9184,
+     47.5248
     ]
    },
    {
     "name": "Mahitsy",
-    "vikaria": "Andrefana",
-    "pin": [
-     -18.7482,
-     47.3453
-    ],
     "fivondronana": [
      "Ambohitraivo",
      "Mahitsy"
-    ]
-   },
-   {
-    "name": "Antanimena",
-    "vikaria": "Atsimo",
-    "pin": [
-     -18.8976,
-     47.5208
     ],
-    "fivondronana": [
-     "Antanimena"
-    ]
-   },
-   {
-    "name": "Alasora",
-    "vikaria": "Atsinanana",
     "pin": [
-     -18.9553,
-     47.5675
-    ],
-    "fivondronana": [
-     "Tanjonandriana"
+     -18.7482,
+     47.3453
     ]
    },
    {
     "name": "Malaza",
-    "vikaria": "Atsinanana",
-    "pin": [
-     -18.8023,
-     47.545
-    ],
     "fivondronana": [
-     "Ankadisoa"
-    ]
-   },
-   {
-    "name": "Ambatomanoina",
-    "vikaria": "Avaratra",
-    "pin": [
-     -18.8631,
-     47.6598
-    ],
-    "fivondronana": [
-     "Ambatomanoina"
-    ]
-   },
-   {
-    "name": "Andriampamaky",
-    "vikaria": "Avaratra",
-    "pin": [
-     -18.7362,
-     47.7709
-    ],
-    "fivondronana": [
-     "Ambiatibe",
-     "Ambohitra",
-     "Andriapamaky"
-    ]
-   },
-   {
-    "name": "Anjozorobe",
-    "vikaria": "Avaratra",
-    "pin": [
-     -18.4012,
-     47.882
-    ],
-    "fivondronana": [
-     "Anjozorobe"
-    ]
-   },
-   {
-    "name": "Talata Volonondry",
-    "vikaria": "Avaratra",
-    "pin": [
-     -18.7493,
-     47.6434
-    ],
-    "fivondronana": [
-     "Manjakasoa",
-     "Sadabe",
-     "Talata Volonondry"
-    ]
-   },
-   {
-    "name": "Fenoarivo",
-    "vikaria": "Manodidina Andrefana",
-    "pin": [
-     -18.933,
-     47.4354
-    ],
-    "fivondronana": [
-     "99ème",
-     "Ambohimasina",
-     "Faliarivo"
-    ]
-   },
-   {
-    "name": "Imerintsiatosika",
-    "vikaria": "Manodidina Andrefana",
-    "pin": [
-     -18.9812,
-     47.3239
-    ],
-    "fivondronana": [
-     "Mahitsiarivo",
-     "Mb Angèle Mericii 74ème",
-     "Mb Jeanne d Arc",
-     "Mb Thérèse d' Avilla",
-     "Mb Thérèse Davilla"
-    ]
-   },
-   {
-    "name": "Itaosy Atsimo",
-    "vikaria": "Manodidina Andrefana",
-    "pin": [
-     -18.93,
-     47.47
-    ],
-    "fivondronana": [
-     "Ambavahaditokana"
-    ]
-   },
-   {
-    "name": "Itaosy Avaratra",
-    "vikaria": "Manodidina Andrefana",
-    "pin": [
-     -18.905,
-     47.47
-    ],
-    "fivondronana": [
-     "Bemasoandro Itaosy",
-     "Fiv Manampisoa",
-     "Saint Vincent de Paul Vonelina",
-     "Vonelina"
-    ]
-   },
-   {
-    "name": "Alasora",
-    "vikaria": "Manodidina Atsinanana",
-    "pin": [
-     -18.9553,
-     47.5675
-    ],
-    "fivondronana": [
-     "Samboranto",
-     "Tanjonandriana"
-    ]
-   },
-   {
-    "name": "Anjomakely",
-    "vikaria": "Manodidina Atsinanana",
-    "pin": [
-     -18.7795,
-     47.4813
-    ],
-    "fivondronana": [
-     "Ambohijanaka",
-     "Anjomakely"
-    ]
-   },
-   {
-    "name": "Malaza",
-    "vikaria": "Manodidina Atsinanana",
-    "pin": [
-     -18.8023,
-     47.545
-    ],
-    "fivondronana": [
+     "108ème MB Barbara Sahandravola",
      "44ème Ankadisoa",
-     "86 eme Mb Julie Billart Ifarihy",
+     "86eme Mb Julie Billart Ifarihy",
+     "Ambatofotsy",
      "Ambohijanaka",
      "Ambohitsoa",
      "Anjomakely",
      "Ankadisoa",
      "Anosimahavelona",
+     "Antananarivo",
      "Ifarihy",
      "Mahabo",
      "Mahalavolona",
      "Malaza",
+     "MB Cathérine Labouré",
      "Sahandravola",
+     "Soavina 45ème",
      "Tanjombato"
+    ],
+    "pin": [
+     -18.8023,
+     47.545
+    ]
+   },
+   {
+    "name": "Mangasoavina",
+    "fivondronana": [
+     "Akamasoa",
+     "Antsobolo",
+     "Chappelle Sainte Croix Ampahibe",
+     "Laha 62ème",
+     "Saint Jean Bosco",
+     "Sainte Croix Ampahibe",
+     "Soamanandrariny",
+     "St Jean Bosco Mangasoavina"
+    ],
+    "pin": [
+     -18.9025,
+     47.537
     ]
    },
    {
     "name": "Namehana",
-    "vikaria": "Manodidina Atsinanana",
-    "pin": [
-     -18.8299,
-     47.5431
-    ],
     "fivondronana": [
      "Ambatofotsy",
+     "Ambohimanga",
      "Ambohimanga Rova",
+     "Anosiarivo",
      "Anosy Avaratra",
+     "Belanitra",
      "Ilafy",
+     "Ivato base",
+     "Manankasina",
      "Namehana",
      "Soamiandalana",
      "Soavinimerina"
+    ],
+    "pin": [
+     -18.8299,
+     47.5431
+    ]
+   },
+   {
+    "name": "Talata Volonondry",
+    "fivondronana": [
+     "Manjakasoa",
+     "Sadabe",
+     "Talata Volonondry"
+    ],
+    "pin": [
+     -18.7493,
+     47.6434
+    ]
+   },
+   {
+    "name": "Tsarafaritra",
+    "fivondronana": [
+     "Mb Angèle"
+    ],
+    "pin": [
+     -18.9356,
+     47.5288
     ]
    }
   ],
-  "otherFivondronana": []
+  "otherFivondronana": [
+   "Ambohijanaka",
+   "Antsobolo",
+   "Imerinafovoany",
+   "MD Don Bosco XV Ambanidia"
+  ]
  },
  {
   "name": "Antsirabe",
@@ -503,7 +516,18 @@
    -19.866,
    47.033
   ],
-  "faritra": [],
+  "faritra": [
+   {
+    "name": "Antsirabe",
+    "fivondronana": [
+     "Ecole Picôt de la Clorivière Atsongo"
+    ],
+    "pin": [
+     -19.8714,
+     47.0347
+    ]
+   }
+  ],
   "otherFivondronana": [
    "Md Luigi Orione Antsampanimahazo Faratsiho",
    "Notre Dame de la Salette ANDRANOMANELATRA",
@@ -514,6 +538,7 @@
    "Sainte Catherine Fenomanana",
    "Sainte Catherine Vinaninony",
    "Sainte Faustine Antsiriribe",
+   "Sainte Jeanne d'Arc Ambatotokana Antsiriribe",
    "Sainte Ritha Ambohibary Antsiriribe",
    "Sainte Rosalie AMBOHITOMPOINA"
   ]
@@ -527,44 +552,101 @@
   "faritra": [
    {
     "name": "Andapa",
+    "fivondronana": [
+     "Immaculée Conception"
+    ],
     "pin": [
      -14.6623,
      49.6518
-    ],
+    ]
+   },
+   {
+    "name": "Antalaha",
     "fivondronana": [
-     "Immaculée Conception Andapa"
+     "Fo Madion'i Maria",
+     "Saint Joseph Ankoalabe"
+    ],
+    "pin": [
+     -14.9012,
+     50.281
     ]
    },
    {
     "name": "Antsiranana",
+    "fivondronana": [
+     "Fo Masin'i Jesoa",
+     "Fo Masin'i Jesoa Katedraly",
+     "Kristy Mpanjaka",
+     "Notre Dame de l'Assomption",
+     "St Michel Arrachart",
+     "St Pierre et Paul",
+     "Victoire Rasoamanarivo"
+    ],
     "pin": [
      -12.278,
      49.2914
-    ],
+    ]
+   },
+   {
+    "name": "Diego",
     "fivondronana": [
-     "Fo masin'i Jesoa",
-     "Kristy Mpanjaka",
+     "Fo Masin'i Jesoa",
      "Md François d'Assise",
      "Md Michel Arrachart",
      "Notre Dame de l'Assomption",
      "St Pierre et Paul",
      "Victoire Rasoamanarivo"
+    ],
+    "pin": [
+     -12.278,
+     49.2914
+    ]
+   },
+   {
+    "name": "Diego I",
+    "fivondronana": [
+     "Notre Dame de l'Assomption",
+     "Notre Dame de l'Assomption Tanambao",
+     "St François D'Assise"
+    ],
+    "pin": [
+     -12.278,
+     49.2914
+    ]
+   },
+   {
+    "name": "Diego-Suarez",
+    "fivondronana": [
+     "Fo Masin'i Jesoa",
+     "Kristy Mpanjaka",
+     "Notre Dame de l'Assomption",
+     "St Michel Arrachart",
+     "St Pierre et Paul",
+     "Victoire Rasoamanarivo"
+    ],
+    "pin": [
+     -12.278,
+     49.2914
     ]
    },
    {
     "name": "Sambava",
+    "fivondronana": [
+     "Antanifotsy",
+     "Fo Madion'i Maria",
+     "Saint François Xavier",
+     "Saint Paul Ambodisatrana",
+     "Sainte Thérèse Sambava Centre"
+    ],
     "pin": [
      -14.255,
      50.1557
-    ],
-    "fivondronana": [
-     "Antanifotsy",
-     "Fo Madion'i Maria Antanifotsy",
-     "Saint Paul Ambodisatrana"
     ]
    }
   ],
-  "otherFivondronana": []
+  "otherFivondronana": [
+   "Saint Paul Ambodisatrana"
+  ]
  },
  {
   "name": "Farafangana",
@@ -583,13 +665,13 @@
   ],
   "faritra": [],
   "otherFivondronana": [
-   "Cathédrale Saint Maurice fenoarivo Antsinana",
    "Jacque Desire Laval",
    "Mananara Nord",
    "Md Jean Marie Vianney Maroantsetra",
    "Saint Esprit Vavatenina",
    "Saint Maurice Cathedral Fenoarivo Antsinana",
-   "Sainte Jeanne D'Arc Mananara Nord"
+   "Sainte Jeanne D'Arc Mananara Nord",
+   "Soaneirana Ivongo"
   ]
  },
  {
@@ -619,7 +701,6 @@
    }
   ],
   "otherFivondronana": [
-   "Ambatomena",
    "FIVMA Ambalavao",
    "Fivma Ipasa",
    "FIVMA Nasandratrony",
@@ -644,70 +725,86 @@
   "faritra": [
    {
     "name": "Ambatoboeny",
-    "pin": [
-     -16.4706,
-     46.7193
-    ],
     "fivondronana": [
      "Ambatoboeny",
      "Andranomamy",
+     "Anjiajia",
      "Ankarambilo",
      "Betongoa"
+    ],
+    "pin": [
+     -16.4706,
+     46.7193
+    ]
+   },
+   {
+    "name": "Antanimalandy",
+    "fivondronana": [
+     "Antanimasaja"
+    ],
+    "pin": [
+     -15.7096,
+     46.357
     ]
    },
    {
     "name": "Antanimasaja",
-    "pin": [
-     -15.7138,
-     46.3388
-    ],
     "fivondronana": [
+     "Ambodimanga",
      "Ambondrona",
      "Antanimalandy",
      "Antanimasaja",
      "Belobaka",
-     "Mère Théresa",
+     "Mère Thérèsa",
      "Tsararano",
      "Tsararivotra"
+    ],
+    "pin": [
+     -15.7138,
+     46.3388
     ]
    },
    {
     "name": "Maevatanana",
-    "pin": [
-     -16.9497,
-     46.8283
-    ],
     "fivondronana": [
      "Fanahy masina",
      "Mahatsinjo RN4."
+    ],
+    "pin": [
+     -16.9497,
+     46.8283
     ]
    },
    {
     "name": "Marovoay",
+    "fivondronana": [
+     "Marovoay"
+    ],
     "pin": [
      -16.1088,
      46.642
-    ],
-    "fivondronana": [
-     "Marovoay"
     ]
    },
    {
     "name": "Tsaramandroso",
-    "pin": [
-     -16.3626,
-     47.0448
-    ],
     "fivondronana": [
      "Amborovy",
+     "Chapelle Militaire",
      "Katedraly",
      "Mahabibo",
      "Tsaramandroso"
+    ],
+    "pin": [
+     -16.3626,
+     47.0448
     ]
    }
   ],
   "otherFivondronana": [
    "Amborovy",
+   "Antanimalandy",
+   "Antanimasaja",
+   "Belobaka",
    "Mitsinjo",
    "Namakia"
   ]
@@ -730,26 +827,32 @@
   "faritra": [
    {
     "name": "Antsenavolo",
+    "fivondronana": [
+     "Kianjavato"
+    ],
     "pin": [
      -21.3906,
      48.0467
-    ],
-    "fivondronana": [
-     "Kianjavato"
     ]
    },
    {
     "name": "Mananjary",
+    "fivondronana": [
+     "Kianjavato",
+     "MB Agnès",
+     "MB Elisabeth",
+     "MD François Xavier",
+     "MD Ignace De Loyola"
+    ],
     "pin": [
      -21.2385,
      48.3463
-    ],
-    "fivondronana": [
-     "MD François Xavier"
     ]
    }
   ],
-  "otherFivondronana": []
+  "otherFivondronana": [
+   "MD François Xavier"
+  ]
  },
  {
   "name": "Miarinarivo",
@@ -757,7 +860,41 @@
    -18.833,
    46.516
   ],
-  "faritra": [],
+  "faritra": [
+   {
+    "name": "Analavory",
+    "fivondronana": [
+     "Mandrevo",
+     "Masina Maria Mpanjakavavy Analavory"
+    ],
+    "pin": [
+     -18.9746,
+     46.7162
+    ]
+   },
+   {
+    "name": "Ankazofotsy",
+    "fivondronana": [
+     "Ankazofotsy"
+    ]
+   },
+   {
+    "name": "Antsahatanteraka",
+    "fivondronana": [
+     "Antsahatanteraka"
+    ]
+   },
+   {
+    "name": "Morarano",
+    "fivondronana": [
+     "Morarano"
+    ],
+    "pin": [
+     -18.9056,
+     47.3125
+    ]
+   }
+  ],
   "otherFivondronana": []
  },
  {
@@ -769,15 +906,16 @@
   "faritra": [
    {
     "name": "Moramanga",
-    "pin": [
-     -18.9471,
-     48.2304
-    ],
     "fivondronana": [
      "Ambarilava",
+     "Anosimasina",
      "Botovasoa",
      "Fo Masin'i Jesoa Katedraly",
      "Katedraly"
+    ],
+    "pin": [
+     -18.9471,
+     48.2304
     ]
    }
   ],
@@ -801,46 +939,46 @@
   "faritra": [
    {
     "name": "Ambatolahy",
+    "fivondronana": [
+     "Mb Anne"
+    ],
     "pin": [
      -20.0125,
      45.5386
-    ],
-    "fivondronana": [
-     "Mb Anne",
-     "Mba Anne"
     ]
    },
    {
     "name": "Mahabo",
+    "fivondronana": [
+     "Anjà",
+     "Ankiliabo",
+     "Saint Joseph"
+    ],
     "pin": [
      -20.687,
      45.2454
-    ],
-    "fivondronana": [
-     "Saint Joseph"
     ]
    },
    {
     "name": "Miandrivazo",
+    "fivondronana": [
+     "Md Piera"
+    ],
     "pin": [
      -19.5312,
      45.4588
-    ],
-    "fivondronana": [
-     "Md Piera"
     ]
    },
    {
     "name": "Morondava",
+    "fivondronana": [
+     "Fo Masin'i Jesoa",
+     "Md Benoît",
+     "St Jean Paul II"
+    ],
     "pin": [
      -20.2951,
      44.2786
-    ],
-    "fivondronana": [
-     "Fo Masin'i Jesoa",
-     "Fo Masin'i Kesoa",
-     "Md Benooît",
-     "St Jean Paul II"
     ]
    }
   ],
@@ -855,28 +993,29 @@
   "faritra": [
    {
     "name": "Mampikony",
-    "pin": [
-     -16.0931,
-     47.6427
-    ],
     "fivondronana": [
      "Ambodisatrana",
      "Ambohitoaka",
+     "Mampikony",
      "St Joseph",
      "St Trinité",
      "Ste Trinité Masina Fenohasina"
+    ],
+    "pin": [
+     -16.0931,
+     47.6427
     ]
    },
    {
     "name": "Mandritsara",
-    "pin": [
-     -15.8443,
-     48.8239
-    ],
     "fivondronana": [
      "Notre Dame de Rosaire",
      "Ste Famille",
      "Ste Therèse"
+    ],
+    "pin": [
+     -15.8443,
+     48.8239
     ]
    }
   ],
@@ -890,32 +1029,24 @@
   ],
   "faritra": [
    {
-    "name": "Amboasary",
+    "name": "Amboasary Atsimo",
+    "fivondronana": [
+     "Amboasary Atsimo"
+    ],
     "pin": [
      -25.0359,
      46.3853
-    ],
-    "fivondronana": [
-     "Amboasary"
     ]
    },
    {
     "name": "Ambondro",
+    "fivondronana": [
+     "Ambondro"
+    ],
     "pin": [
      -25.2152,
      45.824
-    ],
-    "fivondronana": [
-     "Ambondro"
     ]
-   },
-   {
-    "name": "Ambovombe",
-    "pin": [
-     -25.1784,
-     46.0877
-    ],
-    "fivondronana": []
    },
    {
     "name": "Anosy",
@@ -923,28 +1054,15 @@
      "Fiv Katedraly",
      "Tanambao"
     ]
-   },
-   {
-    "name": "Antanimora",
-    "pin": [
-     -24.819,
-     45.6576
-    ],
-    "fivondronana": [
-     "Antanimora"
-    ]
-   },
-   {
-    "name": "Bekily",
-    "pin": [
-     -24.2704,
-     45.4179
-    ],
-    "fivondronana": []
    }
   ],
   "otherFivondronana": [
-   "Amboasary"
+   "Amboasary",
+   "FIVMA Amboasary",
+   "FIVMA Ambondro",
+   "FIVMA Ambovombe",
+   "Fivma Antanimora",
+   "FIVMA Bekily"
   ]
  },
  {
@@ -962,7 +1080,18 @@
    -23.35,
    43.666
   ],
-  "faritra": [],
+  "faritra": [
+   {
+    "name": "Sakaraha",
+    "fivondronana": [
+     "Sakaraha"
+    ],
+    "pin": [
+     -22.9119,
+     44.5324
+    ]
+   }
+  ],
   "otherFivondronana": []
  },
  {

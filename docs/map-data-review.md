@@ -32,65 +32,51 @@ Diocese borders do not follow district borders exactly. This is a first draft by
 
 Known mismatch: **Imerintsiatosika** is listed under Antananarivo (Vikaria Andrefana / Manodidina Andrefana) but lies in Arivonimamo district, which the draft gives to Miarinarivo. The pin stays with Antananarivo.
 
-## 2. Changes made while cleaning the list
+## 2. Updates from the list of 16 December 2026
 
-- "Foibe" (headquarters) is not a diocese: left off the map.
-- Antananarivo Vikaria Manodidina Andrefana: "Imeritsiatosika" treated as "Imerintsiatosika".
-- Antananarivo Vikaria Manodidina Andrefana: "Imeritsitosika" treated as "Imerintsiatosika".
-- Antananarivo Vikaria Andrefana: "Imerinafovoanay" treated as "Imerinafovoany".
-- Antsiranana: "Diego" treated as "Antsiranana".
-- Antsiranana: "Diego01" looks like a team or code, not a place: left off the map.
-- Antsiranana: "Secteur Nord" looks like a team or code, not a place: left off the map.
-- Antananarivo: "Fifa Itaosy" looks like a team or code, not a place: left off the map.
-- Antananarivo: "EkiFa VA" looks like a team or code, not a place: left off the map.
-- Antananarivo: "EkiFa" looks like a team or code, not a place: left off the map.
-- Antananarivo: "EkiVEMO HA" looks like a team or code, not a place: left off the map.
-- Antananarivo: "Filoha Vikaria" looks like a team or code, not a place: left off the map.
-- Antananarivo: "Ekipa Vikaria" looks like a team or code, not a place: left off the map.
-- Antananarivo: "EkiVEMO AFO" looks like a team or code, not a place: left off the map.
-- Antananarivo: "EkiVEMO VA" looks like a team or code, not a place: left off the map.
-- Antananarivo: "EkiVEMO TA" looks like a team or code, not a place: left off the map.
-- Antananarivo: "EkiVEMO Fifandraisana" looks like a team or code, not a place: left off the map.
-- Antananarivo: "EkiVEMO Vona Iray" looks like a team or code, not a place: left off the map.
-- Antananarivo Vikaria Afovoany: "Farahovitra" treated as "Faravohitra".
-- Antananarivo Vikaria Afovoany: "Ma" treated as "Mahamasina".
-- Antananarivo Vikaria Avaratra: "Andrepamaky" treated as "Andriampamaky".
-- Taolagnaro: "FIVMA Amboasary" -> faritra "Amboasary".
-- Taolagnaro: "FIVMA Ambovombe" -> faritra "Ambovombe".
-- Taolagnaro: "FIVMA Bekily" -> faritra "Bekily".
-- Taolagnaro: "Fivma Antanimora" -> faritra "Antanimora".
-- Taolagnaro: "FIVMA Ambondro" -> faritra "Ambondro".
-- Ambositra: "Ambositra ville" treated as "Ambositra".
-- Ambositra: "Ambositra VILLE" treated as "Ambositra".
-- Ambositra: "Ambositra Ville" treated as "Ambositra".
-- Ambanja: "NE" treated as "Maherivaratra".
-- Fivondronana "Ivato Base" treated as "Ivato base militaire".
-- Fivondronana "Fo madion'i Maria" treated as "Fo Madion'i Maria Antanifotsy".
-- Fivondronana "Immaculée Conception" treated as "Immaculée Conception Andapa".
-- Fivondronana "Immaculée conception" treated as "Immaculée Conception Andapa".
-- Fivondronana "Jacque Desire Lava" treated as "Jacque Desire Laval".
+The 15 dioceses in that list (Ambanja, Ambositra, Antananarivo, Antsirabe, Antsiranana, Fenoarivo Atsinanana, Fianarantsoa, Mahajanga, Mananjary, Miarinarivo, Moramanga, Morondava, Port-Bergé, Taolagnaro, Toliara) were replaced with it, names kept as written. Entries marked "(fivondronana)" are shown as "Fivondronana mahaleo tena" (independent fivondronana). Antananarivo is no longer grouped by vikaria, as the list has no vikaria.
+
+Changes made:
+
+- Names written in capitals are shown in normal case (e.g. MANDRITSARA → Mandritsara), and "_" as a space.
+- The same fivondronana written twice in one faritra is shown once.
+- Antananarivo: faritra "Fifa Itaosy" is a team or code with no fivondronana, so it is not shown.
+- Antananarivo: faritra "Filoha Vikaria" is a team or code with no fivondronana, so it is not shown.
+- Antananarivo / Mahamasina: "Ashley Kutcher - Love You From A Distance" is not a fivondronana name, so it is not shown.
+- Antsiranana: faritra "Diego01" is a team or code with no fivondronana, so it is not shown.
+- Antsiranana: faritra "Secteur Nord" is a team or code with no fivondronana, so it is not shown.
+
+Please check:
+
+- Antsiranana has several faritra for the same town: Antsiranana, Diego, Diego I and Diego-Suarez. They share one pin. If they are one faritra, merge them in your list.
+- Ambositra lists faritra "Isotry" and "Mahamasina" (with Ilanivato and Anosibe), which are Antananarivo names.
+- Ambanja has "NE" (pinned at Maherivaratra) and "Diana" (a region, no pin).
 
 ## 3. Faritra listed without a pin
 
-- Taolagnaro: Anosy
+- Ambanja: Diana
+- Ambositra: Isotry
+- Ambositra: Mahamasina
+- Antananarivo: Avaratra
 - Fianarantsoa: Atsimo
 - Fianarantsoa: Avaratra
-- Ambositra: Isotry
-  (sectors such as Atsimo/Avaratra/Anosy, or a place I could not find near the diocese)
+- Miarinarivo: Ankazofotsy
+- Miarinarivo: Antsahatanteraka
+- Taolagnaro: Anosy
 
-Approximate pins: Itaosy Atsimo and Itaosy Avaratra are placed just south and north of Itaosy.
+(areas or sectors such as Atsimo, Avaratra, Anosy, Diana; names I could not place with certainty near the diocese; or names listed under an unexpected diocese)
+
+Approximate pins: Itaosy Atsimo and Itaosy Avaratra are just south and north of Itaosy. Antalaha was placed by hand on the town.
 
 ## 4. Dioceses with nothing in the list yet
 
-- Toamasina
 - Ambatondrazaka
-- Miarinarivo
-- Tsiroanomandidy
-- Maintirano
-- Ihosy
 - Farafangana
-- Toliara
+- Ihosy
+- Maintirano
 - Morombe
+- Toamasina
+- Tsiroanomandidy
 
 ## Sources
 
