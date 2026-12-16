@@ -2,6 +2,7 @@ import { Component } from '@angular/core';
 import { Router, NavigationEnd } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { filter } from 'rxjs/operators';
+import { AboutSectionsService } from '../about-sections.service';
 
 @Component({
   selector: 'app-about-sidebar',
@@ -23,7 +24,15 @@ export class AboutSidebarComponent {
     { path: 'lahasa', label: "Lahasan'ny Fikambanana", icon: 'ti-briefcase' }
   ];
 
-  constructor(private router: Router) {
+  constructor(private router: Router, aboutSections: AboutSectionsService) {
+    // The menu follows the tiles edited in admin (the list above shows while they load).
+    aboutSections.getAll().subscribe({
+      next: tiles => {
+        if (tiles.length) this.links = tiles.map(t => ({ path: t.link.replace(/^\//, ''), label: t.title, icon: t.icon }));
+      },
+      error: () => {},
+    });
+
     this.router.events
       .pipe(filter(event => event instanceof NavigationEnd))
       .subscribe((event: any) => {

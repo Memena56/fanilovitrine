@@ -2,6 +2,15 @@ import { Component, OnInit } from '@angular/core';
 import { Router, NavigationEnd, ActivatedRoute, RouterModule } from '@angular/router';
 import { filter } from 'rxjs/operators';
 import { CommonModule } from '@angular/common';
+import { Injectable } from '@angular/core';
+import { BehaviorSubject } from 'rxjs';
+
+/** Lets a page give the last breadcrumb a readable name (e.g. a page title from the database). */
+@Injectable({ providedIn: 'root' })
+export class BreadcrumbLabel {
+  readonly label$ = new BehaviorSubject<{ url: string; label: string } | null>(null);
+  set(url: string, label: string) { this.label$.next({ url, label }); }
+}
 
 interface Breadcrumb {
   label: string;
@@ -21,14 +30,16 @@ interface Breadcrumb {
 export class BreadcrumbComponent implements OnInit {
   breadcrumbs: Breadcrumb[] = [];
 
-  constructor(private router: Router, private route: ActivatedRoute) {}
+  constructor(private router: Router, private route: ActivatedRoute, private custom: BreadcrumbLabel) {}
 
   ngOnInit() {
     this.router.events.pipe(
       filter(event => event instanceof NavigationEnd)
     ).subscribe(() => {
       this.breadcrumbs = this.buildBreadcrumb(this.route.root);
+      this.applyCustom();
     });
+    this.custom.label$.subscribe(() => this.applyCustom());
   }
 
   buildBreadcrumb(route: ActivatedRoute, url: string = '', breadcrumbs: Breadcrumb[] = []): Breadcrumb[] {
@@ -56,6 +67,12 @@ export class BreadcrumbComponent implements OnInit {
     }
 
     return breadcrumbs;
+  }
+
+  private applyCustom() {
+    const c = this.custom.label$.value;
+    const last = this.breadcrumbs[this.breadcrumbs.length - 1];
+    if (c && last && last.url === c.url) last.label = c.label;
   }
 
   private capitalize(s: string): string {

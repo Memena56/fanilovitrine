@@ -1,4 +1,4 @@
-import { Component, OnInit, AfterViewInit, ViewChildren, QueryList, ElementRef } from '@angular/core';
+import { Component, OnInit, AfterViewInit, ViewChildren, QueryList, ElementRef, HostListener } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { EventsService } from '../events.service';
 import { ActivatedRoute, RouterModule } from '@angular/router';
@@ -88,5 +88,34 @@ export class HetsikaIraisamPirenenaDetailComponent implements OnInit, AfterViewI
 
   closeImage(): void {
     this.selectedImage = null;
+  }
+
+  /** Hetsika in view, highlighted in the quick links. */
+  current = 0;
+
+  /** Short codes written in brackets in the title, e.g. "(GOLD)" -> GOLD, "(VSC) ... (VSI)" -> VSC · VSI. */
+  tag(card: Card): string {
+    const codes = [...(card.title || '').matchAll(/\(([A-Z]{2,6})\)/g)].map(m => m[1]);
+    return codes.join(' · ');
+  }
+
+  /** Label for the quick links when there is no code: the title up to ":" or "(". */
+  shortTitle(card: Card): string {
+    return (card.title || '').split(/[:(]/)[0].trim();
+  }
+
+  scrollTo(i: number) {
+    document.getElementById('hetsika-' + i)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  /** Highlight the hetsika that crosses the middle of the screen. */
+  @HostListener('window:scroll')
+  onScroll() {
+    const line = window.innerHeight * 0.45;
+    for (let i = this.cards.length - 1; i >= 0; i--) {
+      const el = document.getElementById('hetsika-' + i);
+      if (el && el.getBoundingClientRect().top <= line) { this.current = i; return; }
+    }
+    this.current = 0;
   }
 }

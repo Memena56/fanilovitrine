@@ -1,6 +1,7 @@
-"""After fanilo-dioceses.json changes: mark the districts that contain a faritra pin of
-their own diocese (purple on the maps), report pins outside their diocese, and rebuild the
-home page map (madagascar-home.json: shapes, pins and totals).
+"""Checks the pins of fanilo-dioceses.json (reports pins outside their own diocese) and
+rebuilds the home page map shapes (madagascar-home.json, one outline per district).
+The live maps now take dioceses, faritra and fivondronana from the database (edited in
+admin) and colour the purple districts themselves.
 
 Usage: python3 -I scripts/map/update-areas.py
 """
@@ -64,17 +65,16 @@ def ring_simplify(r, tol):
     h = len(r) // 2  # closed ring: two halves, so start == end does not collapse it
     return dp(r[:h + 1], tol)[:-1] + dp(r[h:], tol)
 
-land, fan = [], []
+# One simplified outline per district: the home page colours the purple ones itself
+# from the dioceses in the database (pins, faritra counts and totals come from there too).
+areas = []
 for f in districts['features']:
+    rings = []
     for poly in f['geometry']['coordinates']:
         r = ring_simplify([P(*p) for p in poly[0]], 0.9)
-        if len(r) < 4: continue
-        (fan if f['properties']['fanilo'] else land).append('M' + 'L'.join(f'{x} {y}' for x, y in r) + 'Z')
-home['land'] = ''.join(land); home['fanilo'] = ''.join(fan)
-home['dioceses'] = [dict(zip(('x', 'y'), P(d['seat'][1], d['seat'][0])), name=d['name'], faritra=len(d['faritra']))
-                    for d in data]
-home['totals'] = {'dioceses': len(data), 'faritra': sum(len(d['faritra']) for d in data),
-                  'fivondronana': sum(len(f['fivondronana']) for d in data for f in d['faritra'])
-                                  + sum(len(d['otherFivondronana']) for d in data)}
+        if len(r) >= 4: rings.append('M' + 'L'.join(f'{x} {y}' for x, y in r) + 'Z')
+    if rings:
+        areas.append({'name': f['properties']['district'], 'diocese': f['properties']['diocese'], 'd': ''.join(rings)})
+home = {'width': home['width'], 'height': home['height'], 'borders': home['borders'], 'areas': areas}
 json.dump(home, open(D + 'madagascar-home.json', 'w', encoding='utf-8'), separators=(',', ':'), ensure_ascii=False)
-print('home totals:', home['totals'])
+print('home map areas:', len(areas))

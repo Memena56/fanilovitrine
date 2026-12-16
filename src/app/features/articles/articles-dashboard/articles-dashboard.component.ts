@@ -5,6 +5,7 @@ import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { environment } from '../../../../environments/environment';
 import { ArticlesService, Article } from '../articles.service';
 import { AuthService } from '../../../core/auth.service';
+import { ConfirmService } from '../../../shared/components/confirm-dialog/confirm.service';
 import { AdminShellComponent } from '../../../shared/components/admin-shell/admin-shell.component';
 import { CategoryService } from '../../categories/category.service';
 import { CategoryNode } from '../../categories/category-node.model';
@@ -45,7 +46,8 @@ export class ArticlesDashboardComponent implements OnInit {
     private articlesService: ArticlesService,
     private authService: AuthService,
     private categoryService: CategoryService,
-    private http: HttpClient
+    private http: HttpClient,
+    private confirm: ConfirmService
   ) {}
 
   ngOnInit(): void {
@@ -168,6 +170,7 @@ export class ArticlesDashboardComponent implements OnInit {
   }
 
   async submitArticle() {
+    if (this.isEditing && !(await this.confirm.save(`ny entana "${this.title}"`, 'Hiseho avy hatrany ao amin\'ny My Fanilo Shop ny fanovana.'))) return;
     const token = localStorage.getItem('access_token') || '';
     const headers = new HttpHeaders().set('Authorization', `Bearer ${token}`);
 
@@ -209,8 +212,8 @@ export class ArticlesDashboardComponent implements OnInit {
     }
   }
 
-  deleteArticle(id: string) {
-    if (!confirm('Voulez-vous vraiment supprimer cet article ?')) return;
+  async deleteArticle(id: string) {
+    if (!(await this.confirm.delete('ity entana ity'))) return;
 
     const token = localStorage.getItem('access_token') || '';
     const headers = new HttpHeaders().set('Authorization', `Bearer ${token}`);

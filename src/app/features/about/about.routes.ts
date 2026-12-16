@@ -1,4 +1,5 @@
 import { Routes } from "@angular/router";
+import { authGuard } from "../../core/auth.guard";
 import { AboutComponent } from "./about.component";
 import { AboutHistoryComponent } from "./about-history/about-history.component";
 import { AboutLeadersComponent } from "./about-leaders/about-leaders.component";
@@ -24,5 +25,21 @@ export const aboutRoutes: Routes = [
     },
     { path: 'diosezy', component: AboutDiocesesComponent,
         data: { title: 'Diosezy - Fanilon\'I Madagasikara'}
+    },
+    { path: 'pejy/:id',
+        loadComponent: () => import('./about-page/about-page.component').then(m => m.AboutPageComponent),
+        data: { title: 'Momba ny Fanilo - Fanilon\'I Madagasikara' }
+    },
+    { path: 'diosezy/dashboard', canActivate: [authGuard],
+        loadComponent: () => import('../dioceses-map/map-dashboard/map-dashboard.component').then(m => m.MapDashboardComponent),
+        data: { title: 'Sarintany - Admin' }
+    },
+    { path: 'mpitondra/dashboard', canActivate: [authGuard],
+        loadComponent: () => import('./leaders-dashboard/leaders-dashboard.component').then(m => m.LeadersDashboardComponent),
+        data: { title: 'Mpitondra - Admin' }
+    },
+    { path: 'dashboard', canActivate: [authGuard],
+        loadComponent: () => import('./about-dashboard/about-dashboard.component').then(m => m.AboutDashboardComponent),
+        data: { title: 'Momba ny Fanilo - Admin' }
     }
 ]

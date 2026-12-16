@@ -10,6 +10,7 @@ import { Editor, Toolbar } from 'ngx-editor';
 import { environment } from '../../../../environments/environment';
 import { AuthService } from '../../../core/auth.service';
 import { AdminShellComponent } from '../../../shared/components/admin-shell/admin-shell.component';
+import { ConfirmService } from '../../../shared/components/confirm-dialog/confirm.service';
 
 @Component({
   standalone: true,
@@ -45,7 +46,8 @@ export class NewsDashboardComponent implements OnInit {
     private newsService: NewsService,
     private authService: AuthService,
     private http: HttpClient,
-    private router: Router
+    private router: Router,
+    private confirm: ConfirmService
   ) {}
 
   ngOnInit(): void {
@@ -144,6 +146,7 @@ export class NewsDashboardComponent implements OnInit {
   }
 
   async submitNews() {
+    if (this.isEditing && !(await this.confirm.save(`ny vaovao "${this.title}"`, 'Hiseho avy hatrany eo amin\'ny tranonkala ny fanovana.'))) return;
     const token = localStorage.getItem('access_token') || '';
     const headers = new HttpHeaders().set('Authorization', `Bearer ${token}`);
 
@@ -189,8 +192,9 @@ export class NewsDashboardComponent implements OnInit {
     }
   }
 
-  deleteNews(id: string) {
-    if (confirm('Hofafana tokoa ve ity vaovao ity?')) {
+  async deleteNews(id: string) {
+    const n = this.allNews.find(x => x._id === id);
+    if (await this.confirm.delete(n ? `ny vaovao "${n.title}"` : 'ity vaovao ity')) {
       this.newsService.deleteNews(id).subscribe({
         next: () => this.getAllNews(),
         error: (err) => {
