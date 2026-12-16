@@ -5,10 +5,11 @@ import { CommonModule } from '@angular/common';
 import { ContactService, Contact } from './contact.service';
 import { Router } from '@angular/router';
 import { AuthService } from '../../core/auth.service';
+import { VoiceRecorderComponent, VoiceRecording } from './voice-recorder/voice-recorder.component';
 
 @Component({
   selector: 'app-contact',
-  imports: [FormsModule, HttpClientModule, CommonModule],
+  imports: [FormsModule, HttpClientModule, CommonModule, VoiceRecorderComponent],
   standalone: true,
   templateUrl: './contact.component.html'
 })
@@ -23,8 +24,17 @@ export class ContactComponent {
     message: ''
   };
 
+  /** Voice recording for the "Zava-nitranga" step (optional, with or instead of the text). */
+  voice: VoiceRecording | null = null;
+  recording = false;
+
   notificationMessage = '';
   sending = false;
+
+  /** A report needs the written text, a recording, or both. */
+  get canSend(): boolean {
+    return !this.sending && !this.recording && (!!this.contactData.message.trim() || !!this.voice);
+  }
 
   /** 3-step form: 1 Antony, 2 Mombamomba, 3 Zava-nitranga */
   step = 1;
@@ -57,9 +67,9 @@ export class ContactComponent {
   ) {}
 
   onSubmit() {
-    if (this.sending) return;
+    if (!this.canSend) return;
     this.sending = true;
-    this.contactService.createContact(this.contactData).subscribe({
+    this.contactService.createContact(this.contactData, this.voice?.blob).subscribe({
       next: () => {
         this.notificationMessage = "Misaotra! Nalefa soa aman-tsara ny hafatrao.";
         this.notificationType = 'success';
@@ -70,7 +80,9 @@ export class ContactComponent {
       },
       error: (err) => {
         console.error(err);
-        this.notificationMessage = "Nisy olana tamin'ny fandefasana ny hafatra.";
+        this.notificationMessage = this.voice
+          ? "Nisy olana tamin'ny fandefasana. Andramo indray, na soraty ny zava-nitranga."
+          : "Nisy olana tamin'ny fandefasana ny hafatra.";
         this.notificationType = 'error';
         this.sending = false;
         this.autoCloseNotification();
@@ -79,6 +91,7 @@ export class ContactComponent {
   }
 
   resetForm() {
+    this.voice = null;
     this.contactData = {
       genre: 'tsy-ambara',
       age: 0,
