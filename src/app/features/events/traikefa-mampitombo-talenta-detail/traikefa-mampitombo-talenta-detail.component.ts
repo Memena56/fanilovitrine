@@ -18,8 +18,6 @@ interface Card {
 })
 
 export class TraikefaMampitomboTalentaDetailComponent {
-  showAll = false;
-  expandedIndexes = new Set<number>();
   introduction = '';
   title = '';
   photo = '';
@@ -55,13 +53,25 @@ export class TraikefaMampitomboTalentaDetailComponent {
 
   }
 
-  toggleReadMore(i: number) {
-    this.expandedIndexes.has(i)
-      ? this.expandedIndexes.delete(i)
-      : this.expandedIndexes.add(i);
+  /** Programme shown in the large panel. */
+  active = 0;
+
+  get prevIndex(): number { return (this.active - 1 + this.cards.length) % this.cards.length; }
+  get nextIndex(): number { return (this.active + 1) % this.cards.length; }
+
+  select(i: number) {
+    this.active = (i + this.cards.length) % this.cards.length;
+    // On phones the panel is below the tabs: bring it into view.
+    if (window.innerWidth < 1024) {
+      setTimeout(() => document.getElementById('tmt-panel')?.scrollIntoView({ behavior: 'smooth', block: 'start' }));
+    }
   }
 
-  isExpanded(i: number): boolean {
-    return this.expandedIndexes.has(i);
+  /** Short name: code in the logo file name (GPN_15cm_xxx.png -> GPN), or the title if already short. */
+  shortName(c: Card): string {
+    if (c.title && c.title.length <= 10) return c.title;
+    const file = (c.image || '').split('/').pop() || '';
+    const code = file.split(/[_.]/)[0];
+    return /^[A-Z]{2,6}$/.test(code) ? code : c.title;
   }
 }

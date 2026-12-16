@@ -17,4 +17,17 @@ export class AboutComponent {
     { link: ['diosezy'], title: "Diosezy misy Fanilon'i Madagasikara", text: 'Fantaro ireo diosezy samihafa misy Fanilo manerana an’i Madagasikara.', icon: 'ti-map-pin', image: 'https://res.cloudinary.com/daouxsiw3/image/upload/v1760792859/Andohalo-Cathedral-in-Antananarivo-Madagascar_osl9t7.webp' },
     { link: ['/lahasa'], title: "Lahasan'ny Fikambanana", text: 'Fantaro ny asa sy hetsika ataon’ny Fanilon’i Madagasikara.', icon: 'ti-briefcase', image: 'https://res.cloudinary.com/daouxsiw3/image/upload/v1759500726/IMG_0174_-_Copie_zl9uzv.jpg' },
   ];
+
+  /** Bento layout on computers: tile 1 is big, tiles 2-3 stack beside it, 4-6 share the row below. */
+  tileSize(i: number): string {
+    const sizes = [
+      'sm:col-span-2 lg:col-span-2 lg:row-span-2', // Tantara
+      'lg:col-span-2',                             // Aomonie sy Filoha
+      'lg:col-span-2',                             // Lovam-panahy
+      'lg:col-span-1',                             // Rafitra (organigramme)
+      'lg:col-span-2',                             // Diosezy
+      'sm:col-span-2 lg:col-span-1',               // Lahasa
+    ];
+    return sizes[i] ?? '';
+  }
 }

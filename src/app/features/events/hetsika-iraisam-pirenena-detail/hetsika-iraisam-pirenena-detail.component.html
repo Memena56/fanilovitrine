@@ -5,30 +5,58 @@
     <a routerLink="/lahasa" class="inline-flex items-center gap-1 text-sm text-[#CECBF6] hover:text-white"><i class="ti ti-arrow-left" aria-hidden="true"></i> Lahasa</a>
     <h1 class="h-display mt-4 max-w-3xl">{{ title }}</h1>
     <p *ngIf="introduction" class="mt-5 max-w-2xl text-lg leading-relaxed text-[#E4E2F7]">{{ introduction }}</p>
-    <div class="mt-6 flex flex-wrap gap-5 text-sm text-[#CECBF6]">
-      <span *ngIf="location"><i class="ti ti-map-pin" aria-hidden="true"></i> {{ location }}</span>
-      <span *ngIf="cards.length"><i class="ti ti-layout-grid" aria-hidden="true"></i> {{ cards.length }}</span>
-    </div>
   </div>
 </section>
 
-<section class="section bg-lav-soft">
-  <div class="container-x flex flex-col gap-5">
-    <article *ngFor="let card of cards; index as i" class="card grid md:grid-cols-[16rem_1fr]">
-      <button type="button" class="block h-56 w-full overflow-hidden bg-lav md:h-full cursor-zoom-in"
-              (click)="openImage(card.image)" [disabled]="!card.image">
-        <img *ngIf="card.image; else noImg" [src]="card.image" [alt]="card.title" class="h-full w-full object-cover" loading="lazy" />
-        <ng-template #noImg><span class="flex h-full items-center justify-center"><i class="ti ti-world text-5xl text-ink-soft" aria-hidden="true"></i></span></ng-template>
-      </button>
-      <div class="p-6 sm:p-8">
-        <button type="button" (click)="toggleExpanded(i)" class="flex w-full items-start justify-between gap-4 text-left cursor-pointer">
-          <h2 class="text-xl font-bold">{{ card.title }}</h2>
-          <i class="ti ti-chevron-down mt-1 text-xl transition-transform" [ngClass]="{ 'rotate-180': isExpanded(i) }" aria-hidden="true"></i>
+<!-- Quick links to each hetsika -->
+<nav *ngIf="cards.length" class="sticky top-0 z-30 border-b border-line bg-white/90 backdrop-blur" aria-label="Hetsika">
+  <div class="container-x flex gap-2 overflow-x-auto py-3 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+    <button *ngFor="let card of cards; index as i" type="button" (click)="scrollTo(i)"
+            class="shrink-0 rounded-full px-4 py-1.5 text-sm font-semibold transition-colors"
+            [ngClass]="current === i ? 'bg-ink text-white' : 'bg-lav-soft text-ink hover:bg-lav'">
+      {{ tag(card) || shortTitle(card) }}
+    </button>
+  </div>
+</nav>
+
+<!-- One row per hetsika, photo and text alternating sides -->
+<section class="section">
+  <div class="container-x flex flex-col gap-16 lg:gap-24">
+    <article *ngFor="let card of cards; index as i" [id]="'hetsika-' + i"
+             class="grid scroll-mt-24 items-center gap-8 lg:grid-cols-2 lg:gap-14">
+
+      <!-- Photo, or a branded tile when there is no photo -->
+      <div [ngClass]="i % 2 ? 'lg:order-2' : ''">
+        <button *ngIf="card.image; else tile" type="button" (click)="openImage(card.image)"
+                class="group block aspect-[4/3] w-full cursor-zoom-in overflow-hidden rounded-[1.75rem] bg-lav"
+                [attr.aria-label]="'Sary: ' + card.title">
+          <img [src]="card.image" [alt]="card.title" loading="lazy"
+               class="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
         </button>
-        <p #contentRef class="mt-3 leading-relaxed text-mute whitespace-pre-line" [class.line-clamp-5]="!isExpanded(i)">{{ card.content }}</p>
-        <button *ngIf="showReadMore[i]" (click)="toggleExpanded(i)"
-                class="mt-3 inline-flex items-center gap-1 text-sm font-semibold text-ink-soft hover:underline cursor-pointer">
+        <ng-template #tile>
+          <div class="relative flex aspect-[4/3] w-full items-center justify-center overflow-hidden rounded-[1.75rem] bg-ink">
+            <div class="fanilo-pattern absolute inset-0 opacity-10" aria-hidden="true"></div>
+            <div class="relative text-center">
+              <i class="ti ti-world text-5xl text-sun" aria-hidden="true"></i>
+              <div *ngIf="tag(card)" class="mt-3 text-4xl font-bold tracking-wide text-white sm:text-5xl">{{ tag(card) }}</div>
+            </div>
+          </div>
+        </ng-template>
+      </div>
+
+      <!-- Text -->
+      <div>
+        <div class="flex items-center gap-3">
+          <span class="text-5xl font-bold leading-none text-lav">{{ i + 1 | number:'2.0-0' }}</span>
+          <span *ngIf="tag(card)" class="eyebrow">{{ tag(card) }}</span>
+        </div>
+        <h2 class="mt-4 text-2xl font-bold leading-snug text-ink sm:text-3xl">{{ card.title }}</h2>
+        <p #contentRef class="mt-4 whitespace-pre-line text-[1.05rem] leading-relaxed text-[#3d3a63]"
+           [class.line-clamp-6]="!isExpanded(i)">{{ card.content }}</p>
+        <button *ngIf="showReadMore[i]" type="button" (click)="toggleExpanded(i)"
+                class="mt-4 inline-flex items-center gap-1 font-semibold text-ink-soft hover:underline">
           {{ isExpanded(i) ? 'Ahena' : 'Tohiny' }}
+          <i class="ti" [ngClass]="isExpanded(i) ? 'ti-chevron-up' : 'ti-chevron-down'" aria-hidden="true"></i>
         </button>
       </div>
     </article>
@@ -36,7 +64,7 @@
 
   <div *ngIf="selectedImage" class="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4" (click)="closeImage()">
     <div class="relative max-h-[90vh] max-w-4xl" (click)="$event.stopPropagation()">
-      <button (click)="closeImage()" class="absolute -top-3 -right-3 z-10 inline-flex h-10 w-10 items-center justify-center rounded-full bg-white text-ink shadow cursor-pointer" aria-label="Close">
+      <button (click)="closeImage()" class="absolute -top-3 -right-3 z-10 inline-flex h-10 w-10 items-center justify-center rounded-full bg-white text-ink shadow cursor-pointer" aria-label="Hidy">
         <i class="ti ti-x text-xl" aria-hidden="true"></i>
       </button>
       <img [src]="selectedImage" alt="" class="max-h-[90vh] rounded-2xl object-contain shadow-xl" />

@@ -5,33 +5,53 @@
     <a routerLink="/lahasa" class="inline-flex items-center gap-1 text-sm text-[#CECBF6] hover:text-white"><i class="ti ti-arrow-left" aria-hidden="true"></i> Lahasa</a>
     <h1 class="h-display mt-4 max-w-3xl">{{ title }}</h1>
     <p *ngIf="introduction" class="mt-5 max-w-2xl text-lg leading-relaxed text-[#E4E2F7]">{{ introduction }}</p>
-    <div class="mt-6 flex flex-wrap gap-5 text-sm text-[#CECBF6]">
-      <span *ngIf="location"><i class="ti ti-map-pin" aria-hidden="true"></i> {{ location }}</span>
-      <span *ngIf="cards.length"><i class="ti ti-layout-grid" aria-hidden="true"></i> {{ cards.length }}</span>
-    </div>
   </div>
 </section>
 
-<section class="section bg-lav-soft">
+<!-- Programme explorer: logos as tabs, the chosen programme in a large panel -->
+<section *ngIf="cards.length" class="section bg-lav-soft">
   <div class="container-x">
-    <div *ngIf="cards?.length" class="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
-      <article *ngFor="let card of cards; index as i" class="card flex flex-col p-6"
-               [class.hidden]="!showAll && i >= 6">
-        <div class="flex h-24 items-center">
-          <img *ngIf="card.image" [src]="card.image" [alt]="card.title" class="max-h-24 max-w-[10rem] object-contain" loading="lazy" />
-        </div>
-        <h2 class="mt-4 text-lg font-bold">{{ card.title }}</h2>
-        <p class="mt-2 text-sm leading-relaxed text-mute whitespace-pre-line" [class.line-clamp-5]="!isExpanded(i)">{{ card.content }}</p>
-        <button *ngIf="card.content.length > 250" (click)="toggleReadMore(i)"
-                class="mt-3 inline-flex items-center gap-1 self-start text-sm font-semibold text-ink-soft hover:underline cursor-pointer">
-          {{ isExpanded(i) ? 'Ahena' : 'Tohiny' }}
-          <i class="ti" [ngClass]="isExpanded(i) ? 'ti-chevron-up' : 'ti-chevron-down'" aria-hidden="true"></i>
+
+    <!-- Logo tabs: a wrapping grid on computers, a swipeable row on phones -->
+    <div class="-mx-5 overflow-x-auto px-5 pb-2 sm:mx-0 sm:overflow-visible sm:px-0" role="tablist" aria-label="Fandaharam-panabeazana">
+      <div class="flex gap-3 sm:grid sm:grid-cols-5 lg:grid-cols-10">
+        <button *ngFor="let c of cards; let i = index" type="button" role="tab"
+                [attr.aria-selected]="i === active" [attr.aria-controls]="'tmt-panel'"
+                (click)="select(i)"
+                class="group flex w-28 shrink-0 flex-col items-center gap-2 rounded-2xl p-3 text-center transition-all sm:w-auto"
+                [ngClass]="i === active ? 'bg-white shadow-[0_12px_30px_-14px_rgba(42,37,94,.45)] ring-2 ring-ink' : 'bg-white/60 ring-1 ring-line hover:bg-white'">
+          <span class="flex h-16 w-16 items-center justify-center">
+            <img *ngIf="c.image" [src]="c.image" [alt]="" class="max-h-full max-w-full object-contain transition-transform group-hover:scale-110" loading="lazy" />
+          </span>
+          <span class="text-xs font-bold leading-tight" [ngClass]="i === active ? 'text-ink' : 'text-mute'">{{ shortName(c) }}</span>
         </button>
-      </article>
+      </div>
     </div>
 
-    <div *ngIf="!showAll && cards.length > 6" class="mt-10 text-center">
-      <button (click)="showAll = true" class="btn btn-ink">Hijery hafa</button>
-    </div>
+    <!-- Selected programme -->
+    <article *ngIf="cards[active] as c" id="tmt-panel" role="tabpanel"
+             class="mt-8 grid overflow-hidden rounded-[1.75rem] bg-white ring-1 ring-line lg:grid-cols-[22rem_1fr]">
+      <div class="relative flex flex-col items-center justify-center gap-6 bg-ink p-10 text-center text-white">
+        <span class="absolute left-6 top-6 text-sm font-semibold text-white/60">{{ active + 1 | number:'2.0-0' }} / {{ cards.length | number:'2.0-0' }}</span>
+        <span class="flex h-44 w-44 items-center justify-center rounded-full bg-white p-7 shadow-xl">
+          <img *ngIf="c.image" [src]="c.image" [alt]="c.title" class="max-h-full max-w-full object-contain" />
+        </span>
+        <span class="eyebrow">{{ shortName(c) }}</span>
+      </div>
+
+      <div class="flex flex-col p-7 sm:p-10">
+        <h2 class="text-2xl font-bold text-ink sm:text-3xl">{{ c.title }}</h2>
+        <p class="mt-5 whitespace-pre-line text-[1.05rem] leading-relaxed text-[#3d3a63]">{{ c.content }}</p>
+
+        <div class="mt-auto flex items-center justify-between gap-3 pt-8">
+          <button type="button" (click)="select(active - 1)" class="btn btn-outline">
+            <i class="ti ti-arrow-left" aria-hidden="true"></i> <span class="hidden sm:inline">{{ shortName(cards[prevIndex]) }}</span>
+          </button>
+          <button type="button" (click)="select(active + 1)" class="btn btn-ink">
+            <span class="hidden sm:inline">{{ shortName(cards[nextIndex]) }}</span> <i class="ti ti-arrow-right" aria-hidden="true"></i>
+          </button>
+        </div>
+      </div>
+    </article>
   </div>
 </section>

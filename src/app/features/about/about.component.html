@@ -8,22 +8,36 @@
   </div>
 </section>
 
+<!-- Bento grid: photo tiles of different sizes, title and text over the photo -->
 <section id="about-us" class="section">
-  <div class="container-x grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-    <a *ngFor="let s of sections" [routerLink]="s.link" class="card card-hover group flex flex-col">
-      <div class="h-48 overflow-hidden" [ngClass]="s.contain ? 'bg-lav-soft' : ''">
-        <img [src]="s.image" [alt]="s.title" loading="lazy"
-             class="h-full w-full transition-transform duration-500 group-hover:scale-105"
-             [ngClass]="s.contain ? 'object-contain p-3' : 'object-cover'" />
+  <div class="container-x grid auto-rows-[17rem] gap-4 sm:grid-cols-2 sm:auto-rows-[18rem] lg:grid-cols-4 lg:gap-5">
+    <a *ngFor="let s of sections; let i = index" [routerLink]="s.link"
+       class="group relative isolate flex flex-col justify-end overflow-hidden rounded-[1.5rem] p-6 sm:p-7"
+       [ngClass]="[tileSize(i), s.contain ? 'bg-lav text-ink' : 'bg-ink-deep text-white']">
+
+      <!-- photo -->
+      <img [src]="s.image" [alt]="" loading="lazy" aria-hidden="true"
+           class="absolute inset-0 -z-10 h-full w-full transition-transform duration-700 group-hover:scale-105"
+           [ngClass]="s.contain ? 'object-contain p-6 pb-28 opacity-90' : 'object-cover'" />
+      <div *ngIf="!s.contain" class="absolute inset-0 -z-10 bg-gradient-to-t from-ink-deep via-ink-deep/55 to-ink-deep/5"></div>
+
+      <!-- number + icon -->
+      <div class="absolute left-6 top-6 flex items-center gap-2 sm:left-7 sm:top-7">
+        <span class="inline-flex h-10 w-10 items-center justify-center rounded-full"
+              [ngClass]="s.contain ? 'bg-white text-ink' : 'bg-white/15 text-white backdrop-blur'">
+          <i class="ti text-xl" [ngClass]="s.icon" aria-hidden="true"></i>
+        </span>
+        <span class="text-sm font-semibold" [ngClass]="s.contain ? 'text-mute' : 'text-white/70'">0{{ i + 1 }}</span>
       </div>
-      <div class="flex flex-1 flex-col p-6">
-        <div class="flex items-center gap-3">
-          <span class="icon-box"><i class="ti" [ngClass]="s.icon" aria-hidden="true"></i></span>
-          <h2 class="text-lg font-bold leading-snug">{{ s.title }}</h2>
-        </div>
-        <p class="mt-3 text-[0.95rem] leading-relaxed text-mute">{{ s.text }}</p>
-        <span class="mt-auto pt-4 text-ink-soft"><i class="ti ti-arrow-right text-xl" aria-hidden="true"></i></span>
-      </div>
+
+      <!-- text -->
+      <h2 class="font-bold leading-tight" [ngClass]="i === 0 ? 'text-2xl sm:text-3xl' : 'text-xl'">{{ s.title }}</h2>
+      <p class="mt-2 max-w-md text-[0.95rem] leading-relaxed" [ngClass]="s.contain ? 'text-mute' : 'text-white/80'">{{ s.text }}</p>
+
+      <!-- arrow -->
+      <span class="absolute right-6 top-6 inline-flex h-10 w-10 items-center justify-center rounded-full bg-sun text-ink transition-transform duration-300 group-hover:-rotate-45 sm:right-7 sm:top-7">
+        <i class="ti ti-arrow-right text-xl" aria-hidden="true"></i>
+      </span>
     </a>
   </div>
 </section>
