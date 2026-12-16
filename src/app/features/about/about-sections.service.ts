@@ -13,6 +13,8 @@ export interface AboutSection {
   icon: string;
   contain?: boolean;
   order: number;
+  body?: string;
+  custom?: boolean;
 }
 
 @Injectable({ providedIn: 'root' })
@@ -23,6 +25,18 @@ export class AboutSectionsService {
 
   getAll(): Observable<AboutSection[]> {
     return this.http.get<AboutSection[]>(this.url);
+  }
+
+  getOne(id: string): Observable<AboutSection> {
+    return this.http.get<AboutSection>(`${this.url}/${id}`);
+  }
+
+  create(data: Partial<AboutSection>): Observable<AboutSection> {
+    return this.http.post<AboutSection>(this.url, data);
+  }
+
+  remove(id: string): Observable<unknown> {
+    return this.http.delete(`${this.url}/${id}`);
   }
 
   update(id: string, data: Partial<AboutSection>): Observable<AboutSection> {

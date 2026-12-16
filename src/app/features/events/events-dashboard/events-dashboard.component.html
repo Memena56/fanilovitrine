@@ -1,0 +1,97 @@
+<app-admin-shell active="lahasa">
+  <div class="mb-6 flex flex-wrap items-center justify-between gap-3">
+    <div>
+      <h1 class="h-section">Lahasa</h1>
+      <p class="mt-1 text-sm text-mute">Ampio, ovay, alaharo na esory ireo fandaharana. Tsindrio "Tehirizina" rehefa vita.</p>
+    </div>
+    <a [routerLink]="['/lahasa', activeSlug]" target="_blank" class="btn btn-outline"><i class="ti ti-external-link" aria-hidden="true"></i> Hijery ny pejy</a>
+  </div>
+
+  <!-- Activity tabs -->
+  <div class="mb-6 flex flex-wrap gap-2">
+    <button *ngFor="let t of tabs" type="button" (click)="select(t.slug)"
+            class="rounded-full px-4 py-2 text-sm font-semibold transition-colors"
+            [ngClass]="t.slug === activeSlug ? 'bg-ink text-white' : 'bg-white text-ink ring-1 ring-line hover:bg-lav'">
+      {{ t.label }}
+    </button>
+  </div>
+
+  <p *ngIf="error" class="card p-4 text-red-700">{{ error }}</p>
+
+  <div class="flex flex-col gap-3">
+    <div *ngFor="let item of items; let i = index" [id]="'item-' + i" class="card overflow-hidden">
+      <!-- Summary row -->
+      <div class="flex items-center gap-3 p-3 sm:p-4">
+        <span class="w-6 shrink-0 text-center text-sm font-semibold text-mute">{{ i + 1 }}</span>
+        <span class="flex h-14 w-14 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-lav-soft">
+          <img *ngIf="item.preview || item.image; else noImg" [src]="item.preview || item.image" alt=""
+               class="h-full w-full" [ngClass]="activeSlug === 'traikefa-mampitombo-talenta' ? 'object-contain p-1' : 'object-cover'" />
+          <ng-template #noImg><i class="ti ti-photo text-xl text-mute" aria-hidden="true"></i></ng-template>
+        </span>
+        <button type="button" (click)="item.open = !item.open" class="min-w-0 flex-1 text-left">
+          <span class="block truncate font-semibold" [ngClass]="item.title ? '' : 'text-mute italic'">{{ item.title || 'Lohateny vaovao' }}</span>
+          <span class="block truncate text-sm text-mute">{{ item.content || '—' }}</span>
+        </button>
+        <div class="flex shrink-0 gap-1">
+          <button type="button" class="btn btn-outline btn-icon" title="Hampakatra" (click)="move(i, -1)" [disabled]="i === 0"><i class="ti ti-arrow-up" aria-hidden="true"></i></button>
+          <button type="button" class="btn btn-outline btn-icon" title="Hampidina" (click)="move(i, 1)" [disabled]="i === items.length - 1"><i class="ti ti-arrow-down" aria-hidden="true"></i></button>
+          <button type="button" class="btn btn-outline btn-icon" [title]="item.open ? 'Hanidy' : 'Hanova'" (click)="item.open = !item.open"><i class="ti" [ngClass]="item.open ? 'ti-chevron-up' : 'ti-edit'" aria-hidden="true"></i></button>
+          <button type="button" class="btn btn-danger btn-icon" title="Hesorina" (click)="remove(i)"><i class="ti ti-trash" aria-hidden="true"></i></button>
+        </div>
+      </div>
+
+      <!-- Edit form -->
+      <div *ngIf="item.open" class="grid gap-4 border-t border-line p-4 sm:p-5 md:grid-cols-[12rem_1fr]">
+        <div>
+          <div class="text-sm font-semibold">{{ tab.imageLabel }}</div>
+          <div class="mt-1 flex aspect-square items-center justify-center overflow-hidden rounded-2xl bg-lav-soft">
+            <img *ngIf="item.preview || item.image; else noImg2" [src]="item.preview || item.image" alt=""
+                 class="h-full w-full" [ngClass]="activeSlug === 'traikefa-mampitombo-talenta' ? 'object-contain p-3' : 'object-cover'" />
+            <ng-template #noImg2><i class="ti ti-photo text-4xl text-mute" aria-hidden="true"></i></ng-template>
+          </div>
+          <label class="btn btn-outline mt-2 w-full cursor-pointer !text-sm">
+            <i class="ti ti-photo-up" aria-hidden="true"></i> {{ item.image || item.preview ? 'Hanova' : 'Hampiditra' }}
+            <input type="file" accept="image/jpeg,image/png,image/webp" class="sr-only" (change)="onFile(item, $event)" />
+          </label>
+          <button *ngIf="item.image && !item.preview" type="button" class="mt-1 w-full text-xs text-mute hover:underline" (click)="item.image = ''; changed()">Esory ny sary</button>
+        </div>
+        <div class="flex flex-col gap-3">
+          <label class="block">
+            <span class="text-sm font-semibold">Lohateny <span class="text-red-700">*</span></span>
+            <input [(ngModel)]="item.title" (ngModelChange)="changed()" maxlength="200"
+                   [placeholder]="activeSlug === 'traikefa-mampitombo-talenta' ? 'oh: Free Being Me (FBM)' : 'oh: Juliette Low Seminar (JLS)'"
+                   class="mt-1 w-full rounded-xl border border-line px-3 py-2 focus:border-ink focus:outline-none" />
+            <span class="mt-1 block text-xs text-mute">Ny anarana fohy ao anaty () no aseho amin'ny bokotra (oh: FBM).</span>
+          </label>
+          <label class="block">
+            <span class="text-sm font-semibold">Fanazavana <span class="text-red-700">*</span></span>
+            <textarea [(ngModel)]="item.content" (ngModelChange)="changed()" rows="8"
+                      class="mt-1 w-full rounded-xl border border-line px-3 py-2 focus:border-ink focus:outline-none"></textarea>
+          </label>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <button type="button" (click)="add()" class="mt-4 flex w-full items-center justify-center gap-2 rounded-2xl border-2 border-dashed border-line py-4 font-semibold text-ink-soft hover:border-ink hover:bg-white">
+    <i class="ti ti-plus" aria-hidden="true"></i> Hampiditra vaovao
+  </button>
+
+  <p *ngIf="savedNote" class="sticky bottom-4 z-20 mt-6 rounded-2xl bg-green-700 p-4 text-center font-semibold text-white shadow-xl">
+    <i class="ti ti-check" aria-hidden="true"></i> Voatahiry
+  </p>
+
+  <!-- Save bar -->
+  <div *ngIf="dirty" class="sticky bottom-4 z-20 mt-6 flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-ink-deep p-4 text-white shadow-xl">
+    <span class="text-sm">
+      <i class="ti ti-alert-circle text-sun" aria-hidden="true"></i>
+      {{ invalid ? 'Fenoy ny lohateny sy ny fanazavana rehetra.' : 'Misy fanovana tsy voatahiry.' }}
+    </span>
+    <div class="flex gap-2">
+      <button type="button" class="btn btn-outline !border-white/30 !text-white" (click)="discard()" [disabled]="saving">Aoka ihany</button>
+      <button type="button" class="btn btn-sun" (click)="save()" [disabled]="saving || invalid">
+        <i class="ti" [ngClass]="saving ? 'ti-loader-2 animate-spin' : 'ti-device-floppy'" aria-hidden="true"></i> Tehirizina
+      </button>
+    </div>
+  </div>
+</app-admin-shell>

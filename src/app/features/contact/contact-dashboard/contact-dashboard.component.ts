@@ -4,6 +4,7 @@ import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { ContactService, Contact } from '../contact.service';
 import { AuthService } from '../../../core/auth.service';
+import { ConfirmService } from '../../../shared/components/confirm-dialog/confirm.service';
 
 @Component({
   selector: 'app-contact-dashboard',
@@ -43,7 +44,8 @@ export class ContactDashboardComponent implements OnInit {
 
   constructor(
     private contactService: ContactService,
-    private authService: AuthService
+    private authService: AuthService,
+    private confirm: ConfirmService
   ) {}
 
   ngOnInit(): void {
@@ -82,8 +84,10 @@ export class ContactDashboardComponent implements OnInit {
     this.filteredContacts = filtered;
   }
 
-  toggleStatus(contact: Contact) {
+  async toggleStatus(contact: Contact) {
     const newStatus = contact.status === 'traite' ? 'non-traite' : 'traite';
+    const label = newStatus === 'traite' ? 'Traité' : 'Non traité';
+    if (!(await this.confirm.ask({ title: `Hovaina ho "${label}" ve ity tatitra ity?`, confirm: 'Eny, ovay' }))) return;
     this.contactService.updateContact(contact._id!, { status: newStatus }).subscribe({
       next: (updated) => {
         contact.status = updated.status;
@@ -93,8 +97,8 @@ export class ContactDashboardComponent implements OnInit {
     });
   }
 
-  deleteContact(contact: Contact) {
-    if (confirm('Voulez-vous vraiment supprimer ce message ?')) {
+  async deleteContact(contact: Contact) {
+    if (await this.confirm.delete('ity tatitra ity')) {
       this.contactService.deleteContact(contact._id!).subscribe({
         next: () => {
           this.contacts = this.contacts.filter(c => c._id !== contact._id);

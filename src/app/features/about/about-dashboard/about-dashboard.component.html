@@ -4,7 +4,10 @@
       <h1 class="h-section">Momba ny Fanilo</h1>
       <p class="mt-1 text-sm text-mute">Ireo sary eo amin'ny pejy "Momba ny Fanilo". Ovay ny lohateny, ny fanazavana na ny sary, dia tsindrio "Tehirizina".</p>
     </div>
-    <a routerLink="/mombamomba" target="_blank" class="btn btn-outline"><i class="ti ti-external-link" aria-hidden="true"></i> Hijery ny pejy</a>
+    <div class="flex gap-2">
+      <a routerLink="/mombamomba" target="_blank" class="btn btn-outline"><i class="ti ti-external-link" aria-hidden="true"></i> Hijery ny pejy</a>
+      <button type="button" (click)="startNew()" class="btn btn-sun"><i class="ti ti-plus" aria-hidden="true"></i> Hampiditra</button>
+    </div>
   </div>
 
   <p *ngIf="error" class="card p-4 text-red-700">{{ error }}</p>
@@ -33,7 +36,9 @@
 
       <!-- Text -->
       <div class="flex min-w-0 flex-col gap-3">
-        <div class="text-xs font-semibold uppercase tracking-wider text-mute">0{{ i + 1 }} · Mankany amin'ny {{ t.link }}</div>
+        <div class="text-xs font-semibold uppercase tracking-wider text-mute">
+          {{ i + 1 }} · <a [routerLink]="t.link" target="_blank" class="hover:underline">{{ t.custom ? 'Pejy manokana' : 'Mankany amin\'ny ' + t.link }}</a>
+        </div>
         <label class="block">
           <span class="text-sm font-semibold">Lohateny</span>
           <input [(ngModel)]="t.title" [name]="'title' + i" required maxlength="120" (ngModelChange)="t.saved = false"
@@ -42,6 +47,11 @@
         <label class="block">
           <span class="text-sm font-semibold">Fanazavana fohy</span>
           <textarea [(ngModel)]="t.text" [name]="'text' + i" rows="3" maxlength="400" (ngModelChange)="t.saved = false"
+                    class="mt-1 w-full rounded-xl border border-line px-3 py-2 focus:border-ink focus:outline-none"></textarea>
+        </label>
+        <label *ngIf="t.custom" class="block">
+          <span class="text-sm font-semibold">Votoatin'ny pejy</span>
+          <textarea [(ngModel)]="t.body" [name]="'body' + i" rows="8" maxlength="20000" (ngModelChange)="t.saved = false"
                     class="mt-1 w-full rounded-xl border border-line px-3 py-2 focus:border-ink focus:outline-none"></textarea>
         </label>
         <div class="flex items-center gap-3">
@@ -60,6 +70,58 @@
         <button type="button" class="btn btn-outline btn-icon" title="Hampidina" (click)="move(i, 1)" [disabled]="i === tiles.length - 1 || ordering">
           <i class="ti ti-arrow-down" aria-hidden="true"></i>
         </button>
+        <button type="button" class="btn btn-danger btn-icon md:mt-auto" title="Hofafana" (click)="remove(t)">
+          <i class="ti ti-trash" aria-hidden="true"></i>
+        </button>
+      </div>
+    </form>
+
+    <!-- New tile -->
+    <!-- Unsaved order -->
+    <div *ngIf="orderChanged" class="sticky bottom-4 z-20 flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-ink-deep p-4 text-white shadow-xl">
+      <span class="text-sm"><i class="ti ti-alert-circle text-sun" aria-hidden="true"></i> Niova ny filaharana, mbola tsy voatahiry.</span>
+      <div class="flex gap-2">
+        <button type="button" class="btn btn-outline !border-white/30 !text-white" (click)="cancelOrder()" [disabled]="ordering">Aoka ihany</button>
+        <button type="button" class="btn btn-sun" (click)="saveOrder()" [disabled]="ordering">
+          <i class="ti" [ngClass]="ordering ? 'ti-loader-2 animate-spin' : 'ti-device-floppy'" aria-hidden="true"></i> Tehirizina ny filaharana
+        </button>
+      </div>
+    </div>
+
+    <form *ngIf="draft" id="new-tile" (ngSubmit)="create()" class="card grid gap-5 p-4 ring-2 ring-sun sm:p-5 md:grid-cols-[14rem_1fr]">
+      <div>
+        <div class="flex aspect-[4/3] items-center justify-center overflow-hidden rounded-2xl bg-lav">
+          <img *ngIf="draft.preview; else noPic" [src]="draft.preview" alt="" class="h-full w-full object-cover" />
+          <ng-template #noPic><i class="ti ti-photo text-4xl text-mute" aria-hidden="true"></i></ng-template>
+        </div>
+        <label class="btn btn-outline mt-2 w-full cursor-pointer !text-sm">
+          <i class="ti ti-photo-up" aria-hidden="true"></i> Hisafidy sary
+          <input type="file" accept="image/jpeg,image/png,image/webp" class="sr-only" (change)="onDraftFile($event)" />
+        </label>
+      </div>
+      <div class="flex flex-col gap-3">
+        <div class="text-xs font-semibold uppercase tracking-wider text-mute">Sary vaovao · manana pejy manokana</div>
+        <label class="block">
+          <span class="text-sm font-semibold">Lohateny <span class="text-red-700">*</span></span>
+          <input [(ngModel)]="draft.title" name="newTitle" required maxlength="120"
+                 class="mt-1 w-full rounded-xl border border-line px-3 py-2 focus:border-ink focus:outline-none" />
+        </label>
+        <label class="block">
+          <span class="text-sm font-semibold">Fanazavana fohy</span>
+          <textarea [(ngModel)]="draft.text" name="newText" rows="2" maxlength="400"
+                    class="mt-1 w-full rounded-xl border border-line px-3 py-2 focus:border-ink focus:outline-none"></textarea>
+        </label>
+        <label class="block">
+          <span class="text-sm font-semibold">Votoatin'ny pejy</span>
+          <textarea [(ngModel)]="draft.body" name="newBody" rows="8" maxlength="20000"
+                    class="mt-1 w-full rounded-xl border border-line px-3 py-2 focus:border-ink focus:outline-none"></textarea>
+        </label>
+        <div class="flex gap-2">
+          <button type="submit" class="btn btn-ink" [disabled]="creating || !draft.title.trim()">
+            <i class="ti" [ngClass]="creating ? 'ti-loader-2 animate-spin' : 'ti-plus'" aria-hidden="true"></i> Ampidirina
+          </button>
+          <button type="button" class="btn btn-outline" (click)="draft = null">Aoka ihany</button>
+        </div>
       </div>
     </form>
   </div>

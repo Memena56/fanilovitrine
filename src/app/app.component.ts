@@ -55,9 +55,12 @@ export class AppComponent {
       const hiddenRoutes = ['', 'ivotoerana', '404', 'login', 'vaovao/dashboard', 'shop/articles-dashboard', 'ivotoerana/dashboard'];
       const currentRoute = this.router.url.split('?')[0].replace(/^\/+/, '');
 
-      this.showBreadCrumb = !hiddenRoutes.some(route => currentRoute === route || currentRoute.startsWith(route + '/'));
+      // Every admin page ends in "dashboard": no site header, footer or breadcrumb there.
+      const isAdmin = /(^|\/)(articles-)?dashboard(\/|$)/.test(currentRoute);
 
-      this.showHeaderFooter = !(currentRoute.startsWith('vaovao/dashboard') || currentRoute.startsWith('shop/articles-dashboard') || currentRoute.startsWith('ivotoerana/dashboard'));
+      this.showBreadCrumb = !isAdmin && !hiddenRoutes.some(route => currentRoute === route || currentRoute.startsWith(route + '/'));
+
+      this.showHeaderFooter = !isAdmin;
 
       let route = this.activatedRoute;
       while (route.firstChild) {

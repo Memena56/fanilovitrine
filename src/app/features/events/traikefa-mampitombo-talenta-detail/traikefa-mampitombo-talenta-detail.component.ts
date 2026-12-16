@@ -67,8 +67,11 @@ export class TraikefaMampitomboTalentaDetailComponent {
     }
   }
 
-  /** Short name: code in the logo file name (GPN_15cm_xxx.png -> GPN), or the title if already short. */
+  /** Short name for the logo buttons: the code in brackets in the title ("... (FBM)"),
+   *  else the code in the logo file name (GPN_15cm.png -> GPN), else the title. */
   shortName(c: Card): string {
+    const inBrackets = (c.title || '').match(/\(([A-Za-z]{2,8})\)/);
+    if (inBrackets) return inBrackets[1];
     if (c.title && c.title.length <= 10) return c.title;
     const file = (c.image || '').split('/').pop() || '';
     const code = file.split(/[_.]/)[0];

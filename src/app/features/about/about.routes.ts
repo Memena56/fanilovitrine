@@ -26,6 +26,10 @@ export const aboutRoutes: Routes = [
     { path: 'diosezy', component: AboutDiocesesComponent,
         data: { title: 'Diosezy - Fanilon\'I Madagasikara'}
     },
+    { path: 'pejy/:id',
+        loadComponent: () => import('./about-page/about-page.component').then(m => m.AboutPageComponent),
+        data: { title: 'Momba ny Fanilo - Fanilon\'I Madagasikara' }
+    },
     { path: 'dashboard', canActivate: [authGuard],
         loadComponent: () => import('./about-dashboard/about-dashboard.component').then(m => m.AboutDashboardComponent),
         data: { title: 'Momba ny Fanilo - Admin' }

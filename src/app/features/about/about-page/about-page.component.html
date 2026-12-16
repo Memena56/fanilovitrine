@@ -1,0 +1,25 @@
+<section class="bg-lav">
+  <div class="container-x py-10 md:py-14">
+    <h1 class="h-display text-ink">{{ tile?.title || (notFound ? 'Tsy hita ny pejy' : '…') }}</h1>
+    <p *ngIf="tile?.text" class="text-lead mt-4 max-w-2xl">{{ tile?.text }}</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container-x grid gap-10 lg:grid-cols-[17rem_1fr] lg:gap-14">
+    <aside class="lg:sticky lg:top-28 lg:self-start">
+      <app-about-sidebar></app-about-sidebar>
+    </aside>
+
+    <div class="min-w-0">
+      <p *ngIf="notFound" class="text-mute">
+        Tsy misy intsony ity pejy ity. <a routerLink="/mombamomba" class="font-semibold text-ink-soft hover:underline">Hiverina amin'ny Momba ny Fanilo</a>
+      </p>
+      <ng-container *ngIf="tile">
+        <img *ngIf="tile.image" [src]="tile.image" [alt]="tile.title"
+             class="mb-8 max-h-[28rem] w-full rounded-[1.5rem] object-cover" />
+        <div class="max-w-3xl whitespace-pre-line text-[1.05rem] leading-relaxed text-[#3d3a63]">{{ tile.body }}</div>
+      </ng-container>
+    </div>
+  </div>
+</section>
