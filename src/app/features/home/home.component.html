@@ -64,42 +64,6 @@
   </div>
 </section>
 
-<!-- VAOVAO -->
-<section id="news" class="section">
-  <div class="container-x">
-    <div class="mb-8 flex flex-wrap items-end justify-between gap-4">
-      <h2 class="h-section">Vaovao</h2>
-      <a routerLink="/vaovao" class="btn btn-outline">Vaovao rehetra <i class="ti ti-arrow-right" aria-hidden="true"></i></a>
-    </div>
-
-    <div *ngIf="featuredNews" class="grid gap-6 lg:grid-cols-[1.25fr_1fr]">
-      <a [routerLink]="['/vaovao', featuredNews.slug]" class="group relative block overflow-hidden rounded-3xl">
-        <img [src]="featuredNews.photo" [alt]="featuredNews.title"
-             class="h-80 w-full object-cover transition-transform duration-500 group-hover:scale-105 sm:h-[28rem]" />
-        <div class="absolute inset-0 flex flex-col justify-end bg-gradient-to-t from-ink-deep/95 via-ink-deep/40 to-transparent p-6 sm:p-8 text-white">
-          <div class="flex flex-wrap gap-2">
-            <span *ngFor="let c of featuredNews.category" class="tag !bg-sun !text-ink">{{ c }}</span>
-          </div>
-          <h3 class="mt-3 text-2xl font-bold sm:text-3xl">{{ featuredNews.title }}</h3>
-          <p class="mt-2 text-white/85 line-clamp-2">{{ featuredNews.introduction }}</p>
-        </div>
-      </a>
-
-      <div class="flex flex-col gap-4">
-        <a *ngFor="let news of otherNews" [routerLink]="['/vaovao', news.slug]"
-           class="card card-hover flex gap-4">
-          <img [src]="news.photo" [alt]="news.title" class="h-32 w-32 shrink-0 object-cover sm:w-40" loading="lazy" />
-          <div class="py-3 pr-4">
-            <span *ngIf="news.category?.length" class="tag">{{ news.category?.[0] }}</span>
-            <h3 class="mt-2 font-semibold leading-snug line-clamp-2">{{ news.title }}</h3>
-            <p class="mt-1 text-sm text-mute line-clamp-2">{{ news.introduction }}</p>
-          </div>
-        </a>
-      </div>
-    </div>
-  </div>
-</section>
-
 <!-- NY ATAONAY: horizontal slider (swipe on phones, arrows on computers) -->
 <section id="events" class="section overflow-hidden bg-lav-soft">
   <div class="container-x mb-10 text-center">
@@ -142,7 +106,43 @@
 </section>
 
 <!-- MADAGASIKARA: map band with a pin per diocese -->
-<app-home-map [members]="counters[0].target"></app-home-map>
+<app-home-map></app-home-map>
+
+<!-- VAOVAO -->
+<section id="news" class="section">
+  <div class="container-x">
+    <div class="mb-8 flex flex-wrap items-end justify-between gap-4">
+      <h2 class="h-section">Vaovao</h2>
+      <a routerLink="/vaovao" class="btn btn-outline">Vaovao rehetra <i class="ti ti-arrow-right" aria-hidden="true"></i></a>
+    </div>
+
+    <div *ngIf="featuredNews" class="grid gap-6 lg:grid-cols-[1.25fr_1fr]">
+      <a [routerLink]="['/vaovao', featuredNews.slug]" class="group relative block overflow-hidden rounded-3xl">
+        <img [src]="featuredNews.photo" [alt]="featuredNews.title"
+             class="h-80 w-full object-cover transition-transform duration-500 group-hover:scale-105 sm:h-[28rem]" />
+        <div class="absolute inset-0 flex flex-col justify-end bg-gradient-to-t from-ink-deep/95 via-ink-deep/40 to-transparent p-6 sm:p-8 text-white">
+          <div class="flex flex-wrap gap-2">
+            <span *ngFor="let c of featuredNews.category" class="tag !bg-sun !text-ink">{{ c }}</span>
+          </div>
+          <h3 class="mt-3 text-2xl font-bold sm:text-3xl">{{ featuredNews.title }}</h3>
+          <p class="mt-2 text-white/85 line-clamp-2">{{ featuredNews.introduction }}</p>
+        </div>
+      </a>
+
+      <div class="flex flex-col gap-4">
+        <a *ngFor="let news of otherNews" [routerLink]="['/vaovao', news.slug]"
+           class="card card-hover flex gap-4">
+          <img [src]="news.photo" [alt]="news.title" class="h-32 w-32 shrink-0 object-cover sm:w-40" loading="lazy" />
+          <div class="py-3 pr-4">
+            <span *ngIf="news.category?.length" class="tag">{{ news.category?.[0] }}</span>
+            <h3 class="mt-2 font-semibold leading-snug line-clamp-2">{{ news.title }}</h3>
+            <p class="mt-1 text-sm text-mute line-clamp-2">{{ news.introduction }}</p>
+          </div>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
 
 <!-- IVOTOERANA -->
 <section class="section">
