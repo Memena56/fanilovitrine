@@ -12,11 +12,13 @@ import { ConfirmDialogComponent } from '../confirm-dialog/confirm-dialog.compone
   templateUrl: './admin-shell.component.html',
 })
 export class AdminShellComponent {
-  @Input() active: 'news' | 'about' | 'lahasa' | 'shop' | 'ivo' = 'news';
+  @Input() active: 'news' | 'about' | 'leaders' | 'map' | 'lahasa' | 'shop' | 'ivo' = 'news';
 
   readonly items = [
     { key: 'news', path: '/vaovao/dashboard', icon: 'ti-news', label: 'Vaovao' },
     { key: 'about', path: '/mombamomba/dashboard', icon: 'ti-info-circle', label: 'Momba ny Fanilo' },
+    { key: 'leaders', path: '/mombamomba/mpitondra/dashboard', icon: 'ti-users', label: 'Mpitondra' },
+    { key: 'map', path: '/mombamomba/diosezy/dashboard', icon: 'ti-map-2', label: 'Sarintany' },
     { key: 'lahasa', path: '/lahasa/dashboard', icon: 'ti-briefcase', label: 'Lahasa' },
     { key: 'shop', path: '/shop/articles-dashboard', icon: 'ti-shopping-bag', label: 'My Fanilo Shop' },
     { key: 'ivo', path: '/ivotoerana/dashboard', icon: 'ti-shield-heart', label: "Ivotoeran'ny Maherifo" },

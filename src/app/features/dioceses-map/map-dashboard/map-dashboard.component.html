@@ -1,0 +1,105 @@
+<app-admin-shell active="map">
+  <div class="mb-6 flex flex-wrap items-center justify-between gap-3">
+    <div>
+      <h1 class="h-section">Sarintany</h1>
+      <p class="mt-1 text-sm text-mute">Ireo faritra sy fivondronana isaky ny diosezy, ary ny toerany eo amin'ny sarintany.</p>
+    </div>
+    <a routerLink="/mombamomba/diosezy" target="_blank" class="btn btn-outline"><i class="ti ti-external-link" aria-hidden="true"></i> Hijery ny sarintany</a>
+  </div>
+
+  <p *ngIf="error" class="card mb-4 p-4 text-red-700">{{ error }}</p>
+
+  <div class="grid gap-6 xl:grid-cols-[15rem_1fr]">
+    <!-- Dioceses -->
+    <nav class="card h-fit p-2 xl:sticky xl:top-6" aria-label="Diosezy">
+      <div class="flex gap-1 overflow-x-auto xl:max-h-[75vh] xl:flex-col xl:overflow-y-auto">
+        <button *ngFor="let d of dioceses" type="button" (click)="open(d)"
+                class="flex shrink-0 items-center justify-between gap-3 rounded-xl px-3 py-2 text-left text-sm transition-colors"
+                [ngClass]="current === d ? 'bg-ink font-semibold text-white' : 'hover:bg-lav-soft'">
+          <span>{{ d.name }}</span>
+          <span class="text-xs" [ngClass]="current === d ? 'text-white/70' : 'text-mute'">{{ d.faritra.length }} · {{ count(d) }}</span>
+        </button>
+      </div>
+      <p class="hidden px-3 pb-2 pt-3 text-xs text-mute xl:block">Isa: faritra · fivondronana</p>
+    </nav>
+
+    <div class="min-w-0">
+      <!-- Map -->
+      <div class="card overflow-hidden">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-line px-4 py-3 text-sm">
+          <span *ngIf="!placing" class="text-mute">{{ current ? 'Diosezy ' + current.name : 'Safidio ny diosezy eo ankavia.' }}</span>
+          <span *ngIf="placing" class="font-semibold text-ink"><i class="ti ti-pointer text-ink-soft" aria-hidden="true"></i> Tsindrio eo amin'ny sarintany ny toeran'i "{{ placing.name || 'faritra vaovao' }}"</span>
+          <button *ngIf="placing" type="button" class="btn btn-outline !py-1 !text-sm" (click)="placing = null">Aoka ihany</button>
+        </div>
+        <div #mapEl class="h-[22rem] w-full bg-lav-soft sm:h-[26rem]" [class.cursor-crosshair]="placing"></div>
+        <p *ngIf="pinWarning" class="border-t border-line bg-[#FFF8E1] px-4 py-3 text-sm text-[#7a5b00]"><i class="ti ti-alert-triangle" aria-hidden="true"></i> {{ pinWarning }}</p>
+      </div>
+
+      <ng-container *ngIf="current">
+        <!-- Faritra -->
+        <h2 class="mt-8 text-lg font-bold">Faritra ({{ faritra.length }})</h2>
+        <div class="mt-3 flex flex-col gap-3">
+          <div *ngFor="let f of faritra; let i = index" [id]="'faritra-' + i" class="card p-4">
+            <div class="flex flex-wrap items-center gap-2">
+              <input [(ngModel)]="f.name" (ngModelChange)="changed()" placeholder="Anaran'ny faritra" maxlength="120" [attr.aria-label]="'Anaran\'ny faritra ' + (i + 1)"
+                     class="min-w-0 flex-1 rounded-xl border border-line px-3 py-2 font-semibold focus:border-ink focus:outline-none" />
+              <button type="button" class="btn !py-2 !text-sm" [ngClass]="placing === f ? 'btn-sun' : 'btn-outline'" (click)="startPlacing(f)"
+                      [title]="f.pin ? 'Hanova ny toerana' : 'Hametraka eo amin\'ny sarintany'">
+                <i class="ti" [ngClass]="f.pin ? 'ti-map-pin-filled text-ink-soft' : 'ti-map-pin-plus'" aria-hidden="true"></i>
+                {{ f.pin ? 'Hanova toerana' : 'Hametraka pin' }}
+              </button>
+              <button *ngIf="f.pin" type="button" class="btn btn-outline btn-icon" title="Hanala ny pin" (click)="removePin(f)"><i class="ti ti-map-pin-off" aria-hidden="true"></i></button>
+              <button type="button" class="btn btn-danger btn-icon" title="Hamafa ny faritra" (click)="removeFaritra(i)"><i class="ti ti-trash" aria-hidden="true"></i></button>
+            </div>
+
+            <div class="mt-3 flex flex-wrap items-center gap-2">
+              <span *ngFor="let v of f.fivondronana; let k = index" class="inline-flex items-center gap-1 rounded-full bg-lav-soft py-1 pl-3 pr-1 text-sm">
+                {{ v }}
+                <button type="button" class="inline-flex h-6 w-6 items-center justify-center rounded-full hover:bg-white" [title]="'Hanala ' + v" (click)="removeFiv(f.fivondronana, k, 'faritra ' + f.name)">
+                  <i class="ti ti-x text-xs" aria-hidden="true"></i>
+                </button>
+              </span>
+              <form class="inline-flex" (ngSubmit)="addFiv(f.fivondronana, f.newFiv) && (f.newFiv = '')">
+                <input [(ngModel)]="f.newFiv" [name]="'fiv' + i" placeholder="+ fivondronana" maxlength="120" aria-label="Fivondronana vaovao"
+                       class="w-40 rounded-full border border-dashed border-line px-3 py-1 text-sm focus:border-ink focus:outline-none" />
+              </form>
+            </div>
+          </div>
+        </div>
+        <button type="button" (click)="addFaritra()" class="mt-3 flex w-full items-center justify-center gap-2 rounded-2xl border-2 border-dashed border-line py-3 font-semibold text-ink-soft hover:border-ink hover:bg-white">
+          <i class="ti ti-plus" aria-hidden="true"></i> Hampiditra faritra
+        </button>
+
+        <!-- Independent fivondronana -->
+        <h2 class="mt-8 text-lg font-bold">Fivondronana mahaleo tena ({{ other.length }})</h2>
+        <p class="text-sm text-mute">Fivondronana tsy ao anatin'ny faritra.</p>
+        <div class="card mt-3 flex flex-wrap items-center gap-2 p-4">
+          <span *ngFor="let v of other; let k = index" class="inline-flex items-center gap-1 rounded-full bg-lav-soft py-1 pl-3 pr-1 text-sm">
+            {{ v }}
+            <button type="button" class="inline-flex h-6 w-6 items-center justify-center rounded-full hover:bg-white" [title]="'Hanala ' + v" (click)="removeFiv(other, k, 'fivondronana mahaleo tena')">
+              <i class="ti ti-x text-xs" aria-hidden="true"></i>
+            </button>
+          </span>
+          <form class="inline-flex" (ngSubmit)="addFiv(other, newOther) && (newOther = '')">
+            <input [(ngModel)]="newOther" name="newOther" placeholder="+ fivondronana" maxlength="120" aria-label="Fivondronana mahaleo tena vaovao"
+                   class="w-40 rounded-full border border-dashed border-line px-3 py-1 text-sm focus:border-ink focus:outline-none" />
+          </form>
+        </div>
+        <p class="mt-2 text-xs text-mute">Soraty ny anarana dia tsindrio "Entrée" mba hampiditra azy.</p>
+
+        <p *ngIf="savedNote" class="sticky bottom-4 z-20 mt-6 rounded-2xl bg-green-700 p-4 text-center font-semibold text-white shadow-xl">
+          <i class="ti ti-check" aria-hidden="true"></i> Voatahiry
+        </p>
+        <div *ngIf="dirty" class="sticky bottom-4 z-20 mt-6 flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-ink-deep p-4 text-white shadow-xl">
+          <span class="text-sm"><i class="ti ti-alert-circle text-sun" aria-hidden="true"></i> {{ invalid || 'Misy fanovana tsy voatahiry.' }}</span>
+          <div class="flex gap-2">
+            <button type="button" class="btn btn-outline !border-white/30 !text-white" (click)="discard()" [disabled]="saving">Aoka ihany</button>
+            <button type="button" class="btn btn-sun" (click)="save()" [disabled]="saving || !!invalid">
+              <i class="ti" [ngClass]="saving ? 'ti-loader-2 animate-spin' : 'ti-device-floppy'" aria-hidden="true"></i> Tehirizina
+            </button>
+          </div>
+        </div>
+      </ng-container>
+    </div>
+  </div>
+</app-admin-shell>

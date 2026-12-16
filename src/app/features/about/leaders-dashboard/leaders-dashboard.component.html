@@ -1,0 +1,87 @@
+<app-admin-shell active="leaders">
+  <div class="mb-6 flex flex-wrap items-center justify-between gap-3">
+    <div>
+      <h1 class="h-section">Mpitondra</h1>
+      <p class="mt-1 text-sm text-mute">Ireo Filoha Iombonana sy Pretra Aomonie nifandimby.</p>
+    </div>
+    <div class="flex gap-2">
+      <a routerLink="/mombamomba/mpitondra" target="_blank" class="btn btn-outline"><i class="ti ti-external-link" aria-hidden="true"></i> Hijery ny pejy</a>
+      <button type="button" (click)="startNew()" class="btn btn-sun"><i class="ti ti-plus" aria-hidden="true"></i> Hampiditra</button>
+    </div>
+  </div>
+
+  <div class="mb-6 flex flex-wrap gap-2">
+    <button *ngFor="let r of roles" type="button" (click)="role = r.key; form = null"
+            class="rounded-full px-4 py-2 text-sm font-semibold transition-colors"
+            [ngClass]="r.key === role ? 'bg-ink text-white' : 'bg-white text-ink ring-1 ring-line hover:bg-lav'">
+      {{ r.label }}
+    </button>
+  </div>
+
+  <p *ngIf="error" class="card p-4 text-red-700">{{ error }}</p>
+
+  <div class="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
+    <div *ngFor="let g of list; let first = first" class="card flex items-center gap-4 p-3"
+         [ngClass]="form?.id === g._id ? 'ring-2 ring-ink' : ''">
+      <span class="h-20 w-16 shrink-0 overflow-hidden rounded-xl bg-lav">
+        <img *ngIf="g.photo; else noPhoto" [src]="thumb(g.photo)" alt="" class="h-full w-full object-cover" />
+        <ng-template #noPhoto><span class="flex h-full items-center justify-center"><i class="ti ti-user text-2xl text-mute" aria-hidden="true"></i></span></ng-template>
+      </span>
+      <div class="min-w-0 flex-1">
+        <div class="font-semibold leading-snug break-words">{{ g.name }}</div>
+        <div class="mt-1 text-sm text-mute">{{ g.startYear }} – {{ g.endYear || 'ankehitriny' }}</div>
+        <span *ngIf="first && !g.endYear" class="tag mt-1 !bg-sun !text-ink">Amin'izao</span>
+      </div>
+      <div class="flex shrink-0 flex-col gap-1">
+        <button type="button" class="btn btn-outline btn-icon" title="Hanova" (click)="edit(g)"><i class="ti ti-edit" aria-hidden="true"></i></button>
+        <button type="button" class="btn btn-danger btn-icon" title="Hofafana" (click)="remove(g)"><i class="ti ti-trash" aria-hidden="true"></i></button>
+      </div>
+    </div>
+  </div>
+</app-admin-shell>
+
+<!-- Form drawer -->
+<div *ngIf="form as f" class="fixed inset-0 z-50 flex justify-end bg-ink-deep/40" (click)="form = null">
+  <form class="h-dvh w-full max-w-md overflow-y-auto bg-white p-6 shadow-2xl sm:p-8" (click)="$event.stopPropagation()" (ngSubmit)="save()">
+    <div class="mb-6 flex items-center justify-between">
+      <h2 class="text-2xl font-bold">{{ f.id ? 'Hanova' : 'Hampiditra' }} {{ roleLabel }}</h2>
+      <button type="button" (click)="form = null" class="btn btn-outline btn-icon" aria-label="Hidy"><i class="ti ti-x text-lg" aria-hidden="true"></i></button>
+    </div>
+
+    <div class="flex items-end gap-4">
+      <span class="h-36 w-28 shrink-0 overflow-hidden rounded-2xl bg-lav">
+        <img *ngIf="f.preview || f.photo; else noPic" [src]="f.preview || thumb(f.photo)" alt="" class="h-full w-full object-cover" />
+        <ng-template #noPic><span class="flex h-full items-center justify-center"><i class="ti ti-user text-4xl text-mute" aria-hidden="true"></i></span></ng-template>
+      </span>
+      <label class="btn btn-outline cursor-pointer !text-sm">
+        <i class="ti ti-photo-up" aria-hidden="true"></i> {{ f.photo || f.preview ? 'Hanova sary' : 'Hisafidy sary' }}
+        <input type="file" accept="image/jpeg,image/png,image/webp" class="sr-only" (change)="onFile($event)" />
+      </label>
+    </div>
+    <p class="mt-2 text-xs text-mute">Sary mitsangana no tsara indrindra; ny tarehy no ampifantohina ho azy.</p>
+
+    <label class="mt-5 block">
+      <span class="text-sm font-semibold">Anarana feno <span class="text-red-700">*</span></span>
+      <input [(ngModel)]="f.name" name="name" maxlength="150" class="mt-1 w-full rounded-xl border border-line px-3 py-2 focus:border-ink focus:outline-none" />
+    </label>
+    <div class="mt-4 grid grid-cols-2 gap-3">
+      <label class="block">
+        <span class="text-sm font-semibold">Nanomboka <span class="text-red-700">*</span></span>
+        <input type="number" [(ngModel)]="f.startYear" name="start" min="1900" [max]="thisYear + 1" class="mt-1 w-full rounded-xl border border-line px-3 py-2 focus:border-ink focus:outline-none" />
+      </label>
+      <label class="block">
+        <span class="text-sm font-semibold">Niafara</span>
+        <input type="number" [(ngModel)]="f.endYear" name="end" min="1900" [max]="thisYear + 1" placeholder="ankehitriny" class="mt-1 w-full rounded-xl border border-line px-3 py-2 focus:border-ink focus:outline-none" />
+      </label>
+    </div>
+    <p class="mt-1 text-xs text-mute">Avelao ho foana ny "Niafara" raha mbola eo amin'ny toerany.</p>
+
+    <p *ngIf="formError" class="mt-4 text-sm font-semibold text-red-700">{{ formError }}</p>
+    <div class="mt-6 flex gap-2">
+      <button type="submit" class="btn btn-ink" [disabled]="saving || !!formError">
+        <i class="ti" [ngClass]="saving ? 'ti-loader-2 animate-spin' : 'ti-device-floppy'" aria-hidden="true"></i> Tehirizina
+      </button>
+      <button type="button" class="btn btn-outline" (click)="form = null">Aoka ihany</button>
+    </div>
+  </form>
+</div>

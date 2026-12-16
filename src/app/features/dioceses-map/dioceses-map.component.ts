@@ -4,6 +4,8 @@ import { HttpClient } from '@angular/common/http';
 import { ActivatedRoute } from '@angular/router';
 import { forkJoin } from 'rxjs';
 import * as L from 'leaflet';
+import { DiocesesService } from './dioceses.service';
+import { Area, faniloAreas } from './map-areas';
 
 export interface Faritra {
   name: string;
@@ -26,7 +28,8 @@ const BORDER = '#1e3a8a';    // diocese borders
 /**
  * Interactive Madagascar map: dioceses in blue, districts with Fanilo in purple,
  * a pin for each faritra; the side list shows a diocese's faritra and a faritra's fivondronana.
- * Data: src/assets/map/fanilo-dioceses.json (from the Fanilo list) and district borders
+ * Data: dioceses, faritra and fivondronana from the database (/api/dioceses, edited in admin);
+ * a district is purple when it holds a faritra pin of its own diocese. District borders
  * from geoBoundaries (BNGRC / OCHA, CC BY 3.0 IGO).
  */
 @Component({
@@ -51,7 +54,7 @@ export class DiocesesMapComponent implements AfterViewInit, OnDestroy {
   private pins = new Map<Faritra, L.Marker>();
   private homeBounds?: L.LatLngBounds;
 
-  constructor(private http: HttpClient, private zone: NgZone, private route: ActivatedRoute) {}
+  constructor(private http: HttpClient, private zone: NgZone, private route: ActivatedRoute, private diocesesService: DiocesesService) {}
 
   get totalFaritra(): number { return this.dioceses.reduce((n, d) => n + d.faritra.length, 0); }
   get totalFivondronana(): number {
@@ -85,10 +88,11 @@ export class DiocesesMapComponent implements AfterViewInit, OnDestroy {
     forkJoin({
       districts: this.http.get<GeoJSON.FeatureCollection>('/assets/map/districts.json'),
       borders: this.http.get<GeoJSON.Feature>('/assets/map/diocese-borders.json'),
-      dioceses: this.http.get<Diocese[]>('/assets/map/fanilo-dioceses.json'),
+      dioceses: this.diocesesService.getAll(),
     }).subscribe({
       next: ({ districts, borders, dioceses }) => {
         this.dioceses = dioceses;
+        this.markFanilo(districts);
         this.loading = false;
         this.zone.runOutsideAngular(() => this.draw(districts, borders));
         // Open a diocese directly, e.g. /mombamomba/diosezy?diosezy=Mahajanga (from the home page map)
@@ -101,6 +105,17 @@ export class DiocesesMapComponent implements AfterViewInit, OnDestroy {
   }
 
   ngOnDestroy(): void { this.map?.remove(); }
+
+  /** Set properties.fanilo on each district from the faritra pins. */
+  private markFanilo(districts: GeoJSON.FeatureCollection) {
+    const areas: Area[] = districts.features.map(f => ({
+      name: (f.properties as any).district,
+      diocese: (f.properties as any).diocese,
+      polys: (f.geometry as GeoJSON.MultiPolygon).coordinates as number[][][][],
+    }));
+    const purple = faniloAreas(this.dioceses, areas, (lat, lng) => [lng, lat], 0.05);
+    for (const f of districts.features) (f.properties as any).fanilo = purple.has((f.properties as any).district);
+  }
 
   private draw(districts: GeoJSON.FeatureCollection, borders: GeoJSON.Feature) {
     const map = this.map!;

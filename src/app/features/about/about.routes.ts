@@ -30,6 +30,14 @@ export const aboutRoutes: Routes = [
         loadComponent: () => import('./about-page/about-page.component').then(m => m.AboutPageComponent),
         data: { title: 'Momba ny Fanilo - Fanilon\'I Madagasikara' }
     },
+    { path: 'diosezy/dashboard', canActivate: [authGuard],
+        loadComponent: () => import('../dioceses-map/map-dashboard/map-dashboard.component').then(m => m.MapDashboardComponent),
+        data: { title: 'Sarintany - Admin' }
+    },
+    { path: 'mpitondra/dashboard', canActivate: [authGuard],
+        loadComponent: () => import('./leaders-dashboard/leaders-dashboard.component').then(m => m.LeadersDashboardComponent),
+        data: { title: 'Mpitondra - Admin' }
+    },
     { path: 'dashboard', canActivate: [authGuard],
         loadComponent: () => import('./about-dashboard/about-dashboard.component').then(m => m.AboutDashboardComponent),
         data: { title: 'Momba ny Fanilo - Admin' }
