@@ -2,7 +2,7 @@
 
 **Website:** https://fanilonimadagasikara.mg
 **Author:** All the code and the website were designed, coded and created by **Nomenjanahary Niriniaina Florencia**.
-**Last updated:** 16 December 2026
+**Last updated:** 17 December 2026
 
 ---
 
@@ -22,6 +22,7 @@
 12. [Working on the project locally](#12-working-on-the-project-locally)
 13. [Troubleshooting](#13-troubleshooting)
 14. [What to do next](#14-what-to-do-next)
+15. [Change history](#15-change-history)
 
 ---
 
@@ -34,7 +35,8 @@ The site presents Fanilon'I Madagasikara, the Catholic Guide association for gir
 - its activities (Lahasa);
 - its news (Vaovao);
 - its shop (My Fanilo Shop);
-- a confidential reporting form (Ivotoeran'ny Maherifo).
+- a confidential reporting form (Ivotoeran'ny Maherifo), where people can write or record their report;
+- videos from the association's YouTube channel, on the home page.
 
 Almost all content is stored in a database. Logged-in administrators edit it from an admin area without touching the code.
 
@@ -61,6 +63,8 @@ The project is made of two code repositories:
 | RxJS | 7.8 | API calls and data streams |
 | jwt-decode | 4 | Reading the login token |
 | Albert Sans (Google Fonts) | – | Typeface |
+| MediaRecorder (built into the browser) | – | Voice recording in the Ivotoerana form |
+| YouTube embedded player (`youtube-nocookie.com`) | – | Playing the home page videos |
 
 ### Backend (`fanilovitrineback`)
 | Technology | Version | Used for |
@@ -71,7 +75,7 @@ The project is made of two code repositories:
 | Passport + passport-jwt, `@nestjs/jwt` | – | Admin login (JWT tokens, valid 1 day) |
 | bcrypt | 6 | Password hashing |
 | class-validator / class-transformer | 0.14 / 0.5 | Checking incoming data |
-| Cloudinary + multer-storage-cloudinary | 1.41 / 4 | Photo uploads and storage |
+| Cloudinary + multer-storage-cloudinary | 1.41 / 4 | Photo uploads and storage; private storage of voice recordings |
 | helmet | 9 | Security HTTP headers |
 | `@nestjs/throttler` | 6 | Rate limiting (login and reporting form) |
 | transliteration | 2.3 | Readable URLs (slugs) from titles |
@@ -80,6 +84,8 @@ The project is made of two code repositories:
 - **Hosting:** web hosting reached by FTP. The website is static files; the API is a Node.js application under `/api`.
 - **CI/CD:** GitHub Actions. Each push to `main` builds and deploys by FTP.
 - **Images:** Cloudinary (account `daouxsiw3`). Face-centred crops via URL options (`c_fill,g_face`).
+- **Voice recordings:** the same Cloudinary account, folder `fanilovitrine/ivotoerana`, stored as private ("authenticated") files.
+- **Videos:** YouTube channel https://www.youtube.com/@seraserafanilonimadagasikara.
 - **Map data:** district borders from geoBoundaries (BNGRC / OCHA, licence CC BY 3.0 IGO); pins found with OpenStreetMap Nominatim.
 - **Search engines:** `seo.service.ts` (titles, descriptions, social cards, no indexing of admin pages) and a `sitemap.xml` generated on each deploy.
 
@@ -98,12 +104,16 @@ The project is made of two code repositories:
           │                     │
           ▼                     ▼
    MongoDB Atlas           Cloudinary
-   (texts, lists)          (photos)
+   (texts, lists)          (photos, private voice recordings)
+
+ YouTube (youtube-nocookie.com) ← home page video player, loaded straight from YouTube
 ```
 
 - The website asks the API for its content and shows it.
 - In the admin area, the website sends changes to the API with the admin's login token. The API checks the token, validates the data, and saves it to MongoDB.
 - Photos are uploaded through the API (`POST /api/upload`) to Cloudinary. Only the photo's address is saved in the database.
+- Voice recordings of Ivotoerana reports are sent with the report (`POST /api/contacts`). The API stores them in Cloudinary as private files and saves only their Cloudinary id. Admins listen through a short-lived signed address (§6.7).
+- The home page videos do not go through the API: the website shows the YouTube thumbnail and opens YouTube's player when a video is clicked (§4.6).
 
 ---
 
@@ -134,13 +144,13 @@ fanilovitrine/
 
 | Folder | Public page(s) | Admin page |
 |---|---|---|
-| `home` | `/` home page: hero, programme logos, Ny ataonay, Madagascar map band, Vaovao, Ivotoerana | – |
+| `home` | `/` home page: hero, programme logos, Ny ataonay, Madagascar map band, Vaovao, Horonantsary (YouTube videos), Ivotoerana | – |
 | `about` | `/mombamomba` (tiles), `/tantara`, `/mpitondra`, `/aim-panahy`, `/rafitra`, `/diosezy`, `/pejy/:id` (pages added from admin) | `/mombamomba/dashboard` (tiles), `/mombamomba/mpitondra/dashboard` (leaders) |
 | `dioceses-map` | Interactive map (inside `/mombamomba/diosezy`) | `/mombamomba/diosezy/dashboard` (Sarintany) |
 | `events` | `/lahasa`, `/lahasa/:slug` (Traikefa Mampitombo Talenta, Hetsika iraisam-pirenena, Fiofanana, Sahafanilo, Lasy sy An-tsaha) | `/lahasa/dashboard` |
 | `news` | `/vaovao`, `/vaovao/:slug` | `/vaovao/dashboard` |
 | `articles` + `categories` | `/shop`, `/shop/:slug` | `/shop/articles-dashboard` |
-| `contact` | `/ivotoerana` (reporting form) | `/ivotoerana/dashboard` |
+| `contact` | `/ivotoerana` (reporting form, with voice recorder in `contact/voice-recorder/`) | `/ivotoerana/dashboard` (with audio player) |
 | `login` | `/login` | – |
 | `not-found` | any unknown address | – |
 
@@ -161,6 +171,21 @@ fanilovitrine/
 - Every admin page address ends in `dashboard`. That alone hides the public header, footer and breadcrumb (`app.component.ts`).
 - Brand colours: ink `#2A255E`, ink-deep `#21205a`, ink-soft `#3b3795`, sun `#FFD600`, lav `#EEEDFE`, lav-soft `#F6F5FD`, line `#E6E4F5`, mute `#5b5880`.
 - Only the association's own texts and photos are used on the site.
+
+### 4.6 Home page videos (Horonantsary)
+- **Where:** a "Horonantsary" section on the home page, between Vaovao and Ivotoeran'ny Maherifo. A button opens the YouTube channel.
+- **Which videos:** the list is in the code, in `videos` in `src/app/features/home/home.component.ts` (YouTube id + title). To change a video, edit that list and publish (§11). It is not editable from admin yet.
+- **How it plays:** each card shows the YouTube thumbnail (`i.ytimg.com`), the YouTube play button and the channel name. Nothing from YouTube loads until a click. A click opens a big player window over the page (`youtube-nocookie.com`, YouTube's privacy-enhanced player). The window closes with ✕, Escape or a click outside it. Views still count on the channel.
+- **Layout:** 4 videos per row on a computer, 2 on a tablet, 1 on a phone.
+- The first ideas were drawn in `design-mockups/youtube-videos-mockup.html` (options A, B and C; A was chosen).
+
+### 4.7 Voice recorder (Ivotoeran'ny Maherifo)
+- **Where:** the "Zava-nitranga" step of the reporting form at `/ivotoerana`. The person can write the report, record it, or both. At least one of the two is required.
+- **Component:** `src/app/features/contact/voice-recorder/`. It uses the browser's MediaRecorder: record, stop, listen back, delete and record again. Recording stops on its own after **5 minutes**. The form cannot be sent while recording.
+- **Format:** WebM/Opus where the browser supports it, otherwise MP4 (Safari/iPhone) or Ogg, at 64 kbit/s.
+- **Microphone:** the browser asks for permission. If it is refused or not supported, a message tells the person to write the report instead.
+- **Sending:** `ContactService.createContact()` sends plain JSON for a text-only report, and form data (`audio` file + the other fields) when there is a recording.
+- **Dashboard:** in `/ivotoerana/dashboard`, a report with a recording shows "Feo voaraikitra" with its length and a **Henoy ny feo** button. The button asks the API for a signed address (`GET /contacts/:id/audio`) and plays it in an audio player. If the address has expired, click the button again.
 
 ---
 
@@ -183,7 +208,7 @@ fanilovitrineback/
     ├── about-sections/         Momba ny Fanilo tiles (+ pages added from admin)
     ├── dioceses/               Dioceses, faritra, fivondronana, pins
     ├── shop/  shop/category/   My Fanilo Shop products and categories
-    ├── contact/                Ivotoerana reports
+    ├── contact/                Ivotoerana reports (+ contact-audio.service.ts: voice recordings)
     ├── upload/  cloudinary/    Photo uploads to Cloudinary
     └── common/pagination.ts    Shared paging helper
 ```
@@ -209,7 +234,7 @@ All addresses start with `https://fanilonimadagasikara.mg/api`. 🔒 = needs the
 | Dioceses (map) | `GET /dioceses` | `PUT /dioceses/:id` |
 | Shop products | `GET /shops`, `/shops/:slug` | `POST /shops`, `PATCH /shops/:id`, `DELETE /shops/:id` |
 | Shop categories | `GET /categories`, `/categories/:id`, `/categories/tree/all` | `POST /categories`, `PUT /categories/:id`, `DELETE /categories/:id` |
-| Ivotoerana reports | – | public `POST /contacts` (max 5 per minute); 🔒 `GET /contacts`, `GET/PATCH/DELETE /contacts/:id` |
+| Ivotoerana reports | – | public `POST /contacts` (max 5 per minute; JSON, or form data with an optional `audio` file up to 10 MB); 🔒 `GET /contacts`, `GET/PATCH/DELETE /contacts/:id`, `GET /contacts/:id/audio` (signed address of the recording, valid 1 hour) |
 | Photos | – | `POST /upload` (field `files`, up to 10 files, 10 MB each, jpg/png/webp) → returns `{ urls: [...] }` |
 
 ### 5.3 Settings (`.env` on the server)
@@ -300,11 +325,19 @@ On its first start the API wrote the 22 dioceses from the website's map file int
 | `age` | number 0–120 | required |
 | `diosezy`, `faritra`, `fivondronana` | string | optional |
 | `fait` | `fampahafantarana`, `fitorohana`, `fitoriana` | required |
-| `message` | string | required |
+| `message` | string | written report; may be empty when a recording was sent |
+| `audio` | object | optional voice recording: `publicId` (Cloudinary id), `format`, `duration` (seconds), `bytes` |
 | `status` | `non-traite` (default) or `traite` | changed in admin |
 | `createdAt` | Date | automatic |
 
 These reports are sensitive. Only logged-in admins can read them.
+
+**Voice recordings** (`src/contact/contact-audio.service.ts` in the backend):
+- Stored in Cloudinary, folder `fanilovitrine/ivotoerana`, as **authenticated** files (resource type `video`, which Cloudinary uses for audio). Their normal address does not work without a signature.
+- Only the Cloudinary id is saved in the database. The recording's address is never public and is not sent back to the person who reported.
+- Admins get a signed address that expires after 1 hour, only through `GET /contacts/:id/audio`, which needs the login.
+- Deleting a report also deletes its recording from Cloudinary. A report's recording cannot be changed through an update.
+- Accepted: audio files only, one per report, up to 10 MB.
 
 ### 6.8 `users` (admins)
 `username` (unique) and `password` (stored as a bcrypt hash, never in plain text).
@@ -323,7 +356,7 @@ Sign in at `/login`. Admin pages:
 | Sarintany | `/mombamomba/diosezy/dashboard` | For each diocese: add, rename, delete faritra; place a pin by clicking on the map; add or remove fivondronana |
 | Lahasa | `/lahasa/dashboard` | Traikefa Mampitombo Talenta and Hetsika iraisam-pirenena: add, change, reorder, remove items |
 | My Fanilo Shop | `/shop/articles-dashboard` | Products and categories |
-| Ivotoeran'ny Maherifo | `/ivotoerana/dashboard` | Read reports, mark Traité / Non traité, delete |
+| Ivotoeran'ny Maherifo | `/ivotoerana/dashboard` | Read reports, listen to voice recordings (**Henoy ny feo**), mark Traité / Non traité, delete (also deletes the recording) |
 
 Rules that apply on every admin page:
 - **Confirmation before every change:** saving, deleting, changing a status and discarding changes all open a confirmation window. Deletions have a red button.
@@ -391,6 +424,7 @@ The built-in copy is a snapshot from 16 December 2026. It does **not** update it
 - **Data checking:** incoming data is validated (class-validator). The tile and diocese editors only accept the allowed fields.
 - **CORS:** only `https://fanilonimadagasikara.mg`, `https://www.fanilonimadagasikara.mg`, `http://localhost:4200` and the `.env` addresses can call the API from a browser.
 - **helmet** sets security headers. The reporting form is limited to 5 messages per minute.
+- **Voice recordings** are private Cloudinary files. Admins only get addresses that expire after 1 hour (§6.7).
 - **Secrets** live only in the server's `.env`, never in Git.
 - **Still to do:** rotate (change) the MongoDB password, `JWT_SECRET`, the Cloudinary secret and the admin password, then update `.env` on the server.
 
@@ -457,6 +491,9 @@ The local `.env` points to the **live** database: changes made locally are real.
 | Whole site without data, `/api/...` gives 503 | API stopped, often missing packages after a restart | Check the deploy logs; make sure `dist/node_modules` is on the server; restart the API |
 | Map or tiles show the old content | API down, so the fallback copy is shown | Restart the API; see §9 |
 | Login refused after several tries | Rate limit (5 per minute) | Wait one minute |
+| Video doesn't go fullscreen in an app's built-in preview | Some embedded previews block fullscreen | Use the big player window, or open the site in a normal browser |
+| "Henoy ny feo" shows an error | Signed address expired, or the API isn't running the version with `/contacts/:id/audio` | Click again; if "Cannot GET", restart the API (§11) |
+| Recorder says the microphone is refused | The browser or phone blocked the microphone | Allow the microphone for the site in the browser settings, or write the report |
 | `ng build` fails on "Inlining of fonts" | No internet access to Google Fonts during the build | Build with internet, or use the development build to check the code |
 
 ---
@@ -504,6 +541,17 @@ The built-in copy is only a safety net, so it can fall behind your admin changes
 - Review `docs/map-data-review.md` (district → diocese draft, Diego duplicates, Isotry and Mahamasina under Ambositra, faritra without pins, dioceses still empty).
 - Fix TAHINORO Berthe's end year in **Mpitondra** (shows "ankehitriny").
 - Possible next editors: Fiofanana, Sahafanilo and Lasy sy An-tsaha (their content is not editable from admin yet).
+- Possible: manage the home page YouTube videos from admin instead of in the code.
+- After the voice recorder goes live: send one short test voice report and play it in the dashboard, to check the private Cloudinary storage with the real account. Then delete the test report.
+
+---
+
+## 15. Change history
+
+| Date | Change | Repositories and branches |
+|---|---|---|
+| 16 Dec 2026 | **Home page YouTube videos (Horonantsary).** New section with 4 videos from the channel, played in a big player window (§4.6). | `fanilovitrine`: branch `home-youtube-videos`, pull request #12 (merged) |
+| 17 Dec 2026 | **Voice recorder for Ivotoeran'ny Maherifo.** Reports can be recorded as well as written; recordings are stored privately in Cloudinary and played in the dashboard (§4.7, §6.7). | `fanilovitrineback`: branch `ivotoerana-voice-recorder` (must be live before the frontend); `fanilovitrine`: branch `ivotoerana-voice-recorder`, pull request #13 (merged) |
 
 ---
 
